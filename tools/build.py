@@ -9,6 +9,7 @@ Zero runtime dependencies. Output:
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -94,6 +95,10 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
             '<a class="wiki" href="{{' + href_key + '}}" target="_blank" rel="noopener noreferrer">{{' + text_key + "}}</a>",
         )
     rendered = translate(rendered, messages)
+    # Cache-busting: GitHub Pages serves assets with max-age=600, so a new page could meet old CSS/JS.
+    for asset in ("styles.css", "app.js"):
+        digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:10]
+        rendered = rendered.replace('{{LANG_DIR}}' + asset + '"', '{{LANG_DIR}}' + asset + "?v=" + digest + '"')
     rendered = rendered.replace("{{DATA_SYMBOLS}}", symbols_json(locale))
     rendered = rendered.replace("{{PROJECTS_INDEX}}", projects_index(locale))
     rendered = rendered.replace("{{DATA_PROJECTS}}", projects_json(locale))
