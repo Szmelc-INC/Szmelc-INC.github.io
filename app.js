@@ -438,7 +438,7 @@
     }
 
     const src = $("[data-gh-src]");
-    if (src) { src.textContent = src.dataset.live; src.classList.add("on"); }
+    if (src) { src.textContent = src.dataset.lLive; src.classList.add("on"); }
   }
 
   const runStats = () => fetchStats().catch(() => { /* built-in numbers stay when rate-limited */ });

@@ -306,9 +306,9 @@
 <span class="p">$ </span><span data-cmd>szmelc install --user</span>
 <span class="p">$ </span><span data-cmd>szmelc update</span></pre>
           <pre id="tp-arch" role="tabpanel" aria-labelledby="tt-arch" tabindex="0" hidden><span class="c"># signed repository, then a normal pacman install</span>
-<span class="p">$ </span><span data-cmd>szmelc repo add saur</span>
+<span class="p">$ </span><span data-cmd>curl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash</span>
 <span class="p">$ </span><span data-cmd>sudo pacman -S szmelc</span>
-<span class="p">$ </span><span data-cmd>szmelc update</span></pre>
+<span class="p">$ </span><span data-cmd>sudo pacman -Syu</span></pre>
           <pre id="tp-windows" role="tabpanel" aria-labelledby="tt-windows" tabindex="0" hidden><span class="c"># PowerShell</span>
 <span class="p">&gt; </span><span data-cmd>irm https://szmelc-inc.github.io/szmelc-core/get.ps1 | iex</span>
 <span class="p">&gt; </span><span data-cmd>szmelc install --user</span></pre>
@@ -346,7 +346,7 @@
       <section class="panel p-github" id="panel-github" role="tabpanel" aria-labelledby="tab-github" hidden>
         <header class="phead" data-r>
           <div>
-            <p class="kicker">GitHub <span class="src" data-gh-src data-live="live" data-static="built-in">built-in</span></p>
+            <p class="kicker">GitHub <span class="src" data-gh-src data-l-live="live" data-l-static="built-in">built-in</span></p>
             <h2 class="title">Everything in the open. One org.</h2>
             <p class="sub">Code, issues and releases are public, including the experiments that should have stayed in _archive/.</p>
           </div>

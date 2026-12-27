@@ -306,9 +306,9 @@
 <span class="p">$ </span><span data-cmd>szmelc install --user</span>
 <span class="p">$ </span><span data-cmd>szmelc update</span></pre>
           <pre id="tp-arch" role="tabpanel" aria-labelledby="tt-arch" tabindex="0" hidden><span class="c">{{systems.c.arch}}</span>
-<span class="p">$ </span><span data-cmd>szmelc repo add saur</span>
+<span class="p">$ </span><span data-cmd>curl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash</span>
 <span class="p">$ </span><span data-cmd>sudo pacman -S szmelc</span>
-<span class="p">$ </span><span data-cmd>szmelc update</span></pre>
+<span class="p">$ </span><span data-cmd>sudo pacman -Syu</span></pre>
           <pre id="tp-windows" role="tabpanel" aria-labelledby="tt-windows" tabindex="0" hidden><span class="c">{{systems.c.windows}}</span>
 <span class="p">&gt; </span><span data-cmd>irm https://szmelc-inc.github.io/szmelc-core/get.ps1 | iex</span>
 <span class="p">&gt; </span><span data-cmd>szmelc install --user</span></pre>
@@ -346,7 +346,7 @@
       <section class="panel p-github" id="panel-github" role="tabpanel" aria-labelledby="tab-github" hidden>
         <header class="phead" data-r>
           <div>
-            <p class="kicker">{{github.kicker}} <span class="src" data-gh-src data-live="{{github.live}}" data-static="{{github.static}}">{{github.static}}</span></p>
+            <p class="kicker">{{github.kicker}} <span class="src" data-gh-src data-l-live="{{github.live}}" data-l-static="{{github.static}}">{{github.static}}</span></p>
             <h2 class="title">{{github.title}}</h2>
             <p class="sub">{{github.lead}}</p>
           </div>
