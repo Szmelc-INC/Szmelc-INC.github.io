@@ -1,30 +1,51 @@
 # szmelc-inc.github.io
 
-Landing page of **Szmelc.INC** — independent, open-source, no-bloat technology.
+Single-viewport landing page of **Szmelc.INC** — independent, open-source, no-bloat technology.
 
-The page is a zero-dependency single HTML file. It presents:
+Seven sections, one screen: **Szmelc · Sernik · Programs · Systems · Discord · GitHub · About**.
+Each tab has its own layout; the nav indicator glides between tabs, and content cross-fades.
 
-- who Szmelc.INC is and what it stands for,
-- the founder (Sernik),
-- mission, principles and current goals,
-- selected projects and what is already shipped,
-- what the organisation shares with the world.
+## Locales
 
-It follows the `CONVENTIONS.md` visual system (dark/light theme, greys + teal + aqua, terminal language) and uses native HTML/CSS/JS only: no framework, no build step, no external stylesheet or font.
+| Path     | Language | `lang`  | Canonical                          |
+| -------- | -------- | ------- | ---------------------------------- |
+| `/`      | English  | `en`    | `https://szmelc-inc.github.io/`    |
+| `/pl/`   | Polish   | `pl`    | `https://szmelc-inc.github.io/pl/` |
 
-Live: <https://szmelc-inc.github.io/>
+Both pages declare `hreflang` alternates, matching `og:locale` and a correct `og:url`/canonical.
+Translations live in `locales/en.json` and `locales/pl.json` as flat key → string maps.
 
-## Files
-
-- `index.html` — the landing page
-- `og-image.png` — 1200×630 social card
-
-## Local preview
-
-Open `index.html` directly, or:
+## Build
 
 ```sh
-python3 -m http.server 8767
+python3 tools/build.py
 ```
 
-Theme switches with the header button or `T`; `?theme=light` / `?theme=dark` forces a theme for previews.
+`tools/build.py` reads `src/index.template.html`, resolves `{{key}}` tokens from each locale file,
+fails on any missing key, and writes `index.html` and `pl/index.html`.
+There is no runtime dependency, no framework and no external font or stylesheet.
+
+## Structure
+
+```
+src/index.template.html   template with {{i18n}} tokens and {{LANG_DIR}} asset prefix
+locales/en.json           English (default locale)
+locales/pl.json           Polish
+tools/build.py            static generator
+styles.css                design tokens, layouts, motion
+app.js                    tabs, indicator, filters, copy, theme, GitHub stats
+favicon.svg               brand mark
+og-image.png              1200×630 social card
+```
+
+## Interaction
+
+- Tabs follow the WAI-ARIA tabs pattern: roving `tabindex`, Arrow/Home/End navigation, `aria-selected`.
+- The moving indicator is positioned from `offsetLeft`/`offsetWidth`, so it stays aligned when the nav track scrolls.
+- `T` toggles the theme; the choice persists in `localStorage`.
+- Program filters (`All / CLI / AI / Security / Web / Fun`) hide non-matching cards and announce the count.
+- Copy buttons use `navigator.clipboard` and report success through an `aria-live` region.
+- Reduced motion disables drift, spin and panel transitions.
+- Forced colors keeps borders and the selected tab visible.
+
+Live: <https://szmelc-inc.github.io/>

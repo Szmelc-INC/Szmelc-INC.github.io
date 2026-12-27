@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Build the Szmelc.INC landing page into static per-locale HTML files.
+
+Zero runtime dependencies. Output:
+  index.html      — English (default locale)
+  pl/index.html   — Polish
+  app.js          — shared behavior
+  styles.css      — shared styles
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+LOCALES = ROOT / "locales"
+OUT = ROOT
+
+I18N_RE = re.compile(r"\{\{([a-zA-Z0-9_.-]+)\}\}")
+TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR"}
+
+
+def load(locale: str) -> dict[str, str]:
+    data = json.loads((LOCALES / f"{locale}.json").read_text(encoding="utf-8"))
+    flat: dict[str, str] = {}
+    for key, value in data.items():
+        flat[key] = value
+    return flat
+
+
+def translate(template: str, messages: dict[str, str]) -> str:
+    def sub(match: re.Match[str]) -> str:
+        key = match.group(1)
+        if key in TEMPLATE_VARS:
+            return match.group(0)
+        if key not in messages:
+            raise KeyError(f"missing translation key: {key}")
+        return messages[key]
+
+    return I18N_RE.sub(sub, template)
+
+
+def escape_attr(value: str) -> str:
+    return (
+        value.replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
+def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
+    messages = load(locale)
+    template = (SRC / "index.template.html").read_text(encoding="utf-8")
+    rendered = translate(template, messages)
+
+    # Locale-specific document attributes and hreflang.
+    rendered = rendered.replace("{{LANG}}", html_lang)
+    rendered = rendered.replace("{{LOCALE}}", locale)
+    rendered = rendered.replace("{{ALT_HREF}}", alternate)
+    rendered = rendered.replace("{{ALT_LANG}}", "en" if locale == "pl" else "pl")
+    rendered = rendered.replace(
+        "{{OG_LOCALE}}", "pl_PL" if locale == "pl" else "en_US"
+    )
+    rendered = rendered.replace(
+        "{{OG_ALT_LOCALE}}", "en_US" if locale == "pl" else "pl_PL"
+    )
+    rendered = rendered.replace(
+        "{{CANONICAL}}",
+        "https://szmelc-inc.github.io/" if locale == "en" else "https://szmelc-inc.github.io/pl/",
+    )
+    rendered = rendered.replace(
+        "{{LANG_DIR}}",
+        "" if locale == "en" else "../",
+    )
+
+    leftover = [k for k in I18N_RE.findall(rendered) if k not in TEMPLATE_VARS]
+    if leftover:
+        raise KeyError(f"untranslated keys in {locale}: {sorted(set(leftover))}")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(rendered, encoding="utf-8")
+    print(f"built {out_path.relative_to(ROOT)} ({locale}, {len(rendered)} bytes)")
+
+
+def main() -> None:
+    build("en", "en", OUT / "index.html", "https://szmelc-inc.github.io/pl/")
+    build("pl", "pl", OUT / "pl" / "index.html", "https://szmelc-inc.github.io/")
+
+
+if __name__ == "__main__":
+    main()

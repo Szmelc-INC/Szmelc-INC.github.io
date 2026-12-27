@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Szmelc.INC — niezależna technologia bez bloatu</title>
+  <meta name="description" content="Szmelc.INC to niezależna organizacja open source budująca małe narzędzia dla Linuksa, terminala i AI. Poznaj Sernika, misję, systemy i projekty." />
+  <meta name="author" content="Szmelc.INC" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://szmelc-inc.github.io/pl/" />
+  <link rel="alternate" hreflang="en" href="https://szmelc-inc.github.io/" />
+  <link rel="alternate" hreflang="x-default" href="https://szmelc-inc.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Szmelc.INC" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://szmelc-inc.github.io/pl/" />
+  <meta property="og:title" content="Szmelc.INC — niezależna technologia bez bloatu" />
+  <meta property="og:description" content="Open source, Linux, hacking, hardware i software. Małe narzędzia, których sami używamy i oddajemy światu." />
+  <meta property="og:image" content="https://szmelc-inc.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Szmelc.INC — niezależna technologia bez bloatu" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://szmelc-inc.github.io/pl/" />
+  <meta name="twitter:title" content="Szmelc.INC — niezależna technologia bez bloatu" />
+  <meta name="twitter:description" content="Open source, Linux, hacking, hardware i software. Małe narzędzia, których sami używamy i oddajemy światu." />
+  <meta name="twitter:image" content="https://szmelc-inc.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="Szmelc.INC — niezależna technologia bez bloatu" />
+
+  <meta name="theme-color" content="#0c1010" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>
+    (function () {
+      var themes = ["dark", "light"];
+      var t = null;
+      try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+      if (themes.indexOf(t) < 0) {
+        t = null;
+        try { t = localStorage.getItem("szmelc-theme"); } catch (e) {}
+      }
+      if (themes.indexOf(t) < 0) {
+        t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#panel-szmelc">Przejdź do treści</a>
+  <div class="backdrop" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+  </div>
+
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="#panel-szmelc">
+        <span class="brand-mark" aria-hidden="true">S/</span>
+        <span class="brand-text">
+          <span class="brand-name">SZMELC.INC</span>
+          <span class="brand-tag">niezależna technologia</span>
+        </span>
+      </a>
+
+      <div class="nav-wrap">
+        <div class="nav-track" data-nav role="tablist" aria-label="Sekcje">
+          <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
+          <button class="nav-btn" role="tab" id="tab-szmelc" aria-controls="panel-szmelc" aria-selected="true" data-tab>
+            <span class="nav-dot" aria-hidden="true"></span>Szmelc
+          </button>
+          <button class="nav-btn" role="tab" id="tab-sernik" aria-controls="panel-sernik" aria-selected="false" tabindex="-1" data-tab>
+            <span class="nav-dot" aria-hidden="true"></span>Sernik
+          </button>
+          <button class="nav-btn" role="tab" id="tab-programs" aria-controls="panel-programs" aria-selected="false" tabindex="-1" data-tab>
+            <span class="nav-dot" aria-hidden="true"></span>Programy
+          </button>
+          <button class="nav-btn" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="false" tabindex="-1" data-tab>
+            <span class="nav-dot" aria-hidden="true"></span>Systemy
+          </button>
+          <button class="nav-btn" role="tab" id="tab-discord" aria-controls="panel-discord" aria-selected="false" tabindex="-1" data-tab>
+            <span class="nav-dot" aria-hidden="true"></span>Discord
+          </button>
+          <button class="nav-btn" role="tab" id="tab-github" aria-controls="panel-github" aria-selected="false" tabindex="-1" data-tab>
+            <span class="nav-dot" aria-hidden="true"></span>GitHub
+          </button>
+          <button class="nav-btn" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab>
+            <span class="nav-dot" aria-hidden="true"></span>O nas
+          </button>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <a class="tool-btn" href="https://szmelc-inc.github.io/" hreflang="en" lang="en" aria-label="Przełącz na angielski">EN</a>
+        <button class="tool-btn" type="button" data-theme-toggle data-dark-label="dark" data-light-label="light" aria-label="Przełącz motyw jasny i ciemny">
+          <span data-theme-label>dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- ================= SZMELC ================= -->
+      <section class="panel szmelc" id="panel-szmelc" role="tabpanel" aria-labelledby="tab-szmelc" data-panel data-active="true">
+        <div>
+          <p class="kicker">Niezależna technologia · Polska · od 2023</p>
+          <h1 class="display szmelc-title">Małe narzędzia.<br /><span class="alt">Bez bloatu.</span></h1>
+          <p class="lead">Szmelc.INC to niezależna organizacja open source założona przez Sernika. Robimy software, którego sami używamy: narzędzia terminalowe, paczki dla Arch Linuksa, eksperymenty z AI i rzeczy, które można otworzyć, rozebrać i naprawić.</p>
+          <div class="szmelc-actions">
+            <a class="btn btn-primary" href="#panel-programs" data-tab-link>Zobacz programy</a>
+            <a class="btn" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">GitHub org ↗</a>
+            <a class="btn" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">Dołącz na Discord ↗</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b data-stat-repos>124</b><span>publicznych projektów</span></div>
+            <div class="stat"><b data-stat-active>—</b><span>aktywnych teraz</span></div>
+            <div class="stat"><b data-stat-stars>55</b><span>gwiazdek na GitHubie</span></div>
+            <div class="stat"><b>2023</b><span>od</span></div>
+          </div>
+        </div>
+        <aside class="manifest" aria-label="Czym jest Szmelc">
+          <span class="manifest-label">Czym jest Szmelc</span>
+          <p>Warsztat, nie korporacja. Jedna zasada: jeśli czegoś nie da się zrozumieć w godzinę, jest za duże.</p>
+          <p>Open source. Linux. Hacking. Hardware &amp; software. No bloat.</p>
+          <code>NO · BLOAT · ONLY · SZMELC</code>
+          <a class="manifest-link" href="#panel-about" data-tab-link>Przeczytaj manifest →</a>
+        </aside>
+      </section>
+
+      <!-- ================= SERNIK ================= -->
+      <section class="panel sernik" id="panel-sernik" role="tabpanel" aria-labelledby="tab-sernik" data-panel hidden>
+        <figure class="portrait" aria-hidden="true">
+          <span class="portrait-mono">S/</span>
+          <figcaption class="portrait-tag">Sernik · sernik77</figcaption>
+        </figure>
+        <div class="sernik-bio">
+          <p class="kicker">Założyciel</p>
+          <h2 class="display">Sernik</h2>
+          <p class="lead" style="margin-top: 0.75rem">Założyciel i inżynier</p>
+          <p>Programista, badacz bezpieczeństwa i „average machine learning enjoyer” we własnym opisie. Buduje narzędzia dla Linuksa, terminala i agentów AI, a potem chowa je w Szmelcu.</p>
+          <p>Po godzinach: muzyka, syntezatory, eksperymenty dźwiękowe i rzeczy, których nikt nie potrzebował, dopóki nie zobaczył ich w terminalu.</p>
+          <blockquote class="sernik-quote">„Let him cook.”</blockquote>
+          <p class="stack-label">Stack roboczy</p>
+          <div class="stack">
+            <span class="chip">Go</span>
+            <span class="chip">Shell</span>
+            <span class="chip">C</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">Linux</span>
+            <span class="chip">Arch</span>
+            <span class="chip">Agenci AI</span>
+            <span class="chip">Audio</span>
+          </div>
+          <p class="stack-label">Linki</p>
+          <div class="stack">
+            <a class="chip" href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="chip" href="https://szmelc.com/" target="_blank" rel="noopener noreferrer">szmelc.com ↗</a>
+            <a class="chip" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROGRAMS ================= -->
+      <section class="panel programs" id="panel-programs" role="tabpanel" aria-labelledby="tab-programs" data-panel hidden>
+        <div class="programs-head">
+          <div>
+            <p class="kicker">Programy</p>
+            <h2 class="display">Narzędzia, których sami używamy.</h2>
+          </div>
+          <div class="filters" data-filters role="group" aria-label="Programy">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Wszystko</button>
+            <button class="chip" type="button" data-filter="cli" aria-pressed="false">CLI / TUI</button>
+            <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button class="chip" type="button" data-filter="security" aria-pressed="false">Bezpieczeństwo</button>
+            <button class="chip" type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button class="chip" type="button" data-filter="fun" aria-pressed="false">Zabawa</button>
+          </div>
+        </div>
+        <p class="lead">
+          Mały wybór. Wszystko jest open source i utrzymywane publicznie.
+          <span data-filter-status class="visually-hidden" aria-live="polite">Stan filtra programów</span>
+        </p>
+        <div class="program-grid">
+          <a class="program" href="https://github.com/Szmelc-INC/cdvd" data-program="cli fun" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>cdvd</h3><span class="tag">C · eyecandy</span></div>
+            <p>Screensaver z logo DVD w terminalu. Mały, głupiutki i dokładnie dlatego działa.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://github.com/Szmelc-INC/szmelc-core" data-program="cli" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>szmelc-core</h3><span class="tag">Go · instalator</span></div>
+            <p>Jeden mały program, który znajduje, instaluje i aktualizuje każdą paczkę Szmelca na każdym systemie.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://github.com/Szmelc-INC/WrAPI" data-program="ai cli" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>WrAPI</h3><span class="tag">Go · API</span></div>
+            <p>Wrapper zgodny z OpenAI na webowe czaty AI: lokalny daemon, przeglądarka bez okna i agent w piaskownicy.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://github.com/Szmelc-INC/szmelc-code" data-program="ai cli" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>szmelc-code</h3><span class="tag">TypeScript · agent</span></div>
+            <p>Terminalowy agent kodu dla lokalnych modeli i niezależnych profili. Warsztat, nie kolejny chatbot.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://github.com/Szmelc-INC/SilkRouter" data-program="cli security" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>SilkRouter</h3><span class="tag">Go · sieć</span></div>
+            <p>Pojedyncza binarka do skanowania, rankingu i routingu proxy dla komend lub całych sesji shella.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://github.com/Szmelc-INC/Password123" data-program="security ai" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>Password123</h3><span class="tag">Go · bezpieczeństwo</span></div>
+            <p>Publiczny lab kryptografii: lekcje, wektory testowe i lokalne odszyfrowywanie wyzwań w przeglądarce.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://github.com/Szmelc-INC/CONVENTIONS.md" data-program="cli" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>CONVENTIONS.md</h3><span class="tag">Markdown · standard</span></div>
+            <p>Wspólne zasady dla ludzi i agentów AI. Jedno źródło prawdy zamiast kopiowanych promptów.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://szmelc.com/synth/" data-program="web fun" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>sin(the-sizer)</h3><span class="tag">Web · audio</span></div>
+            <p>Algorytmiczny syntezator audio-wizualny w przeglądarce. Eksperyment, który został instrumentem.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://github.com/Szmelc-INC/Sernicord" data-program="web cli" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>Sernicord</h3><span class="tag">TypeScript · Discord</span></div>
+            <p>Lepszy Vencord+ dla programistów i serników.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+          <a class="program" href="https://github.com/Szmelc-INC/SVG-Alert-Studio" data-program="web" target="_blank" rel="noopener noreferrer">
+            <div class="program-top"><h3>SVG-Alert-Studio</h3><span class="tag">HTML · narzędzie</span></div>
+            <p>Generuj estetyczne karty alertów SVG do swojego README.</p>
+            <span class="program-open">Otwórz →</span>
+          </a>
+        </div>
+        <p class="lead" data-programs-empty hidden>Żaden program nie pasuje do tego filtra.</p>
+        <p><a class="btn" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">Pełny katalog na GitHubie →</a></p>
+      </section>
+
+      <!-- ================= SYSTEMS ================= -->
+      <section class="panel systems" id="panel-systems" role="tabpanel" aria-labelledby="tab-systems" data-panel hidden>
+        <div>
+          <p class="kicker">Systemy</p>
+          <h2 class="display">Jeden core. Każda maszyna.</h2>
+          <p class="lead" style="margin-top: 0.75rem">Software Szmelca jest pakowany pod Arch Linux i instalowany przez jeden mały core. Podpisane repozytorium, kanał stabilny i eksperymentalny.</p>
+          <div class="systems-grid" style="margin-top: 1.25rem">
+            <article class="system-card wide">
+              <h3><span class="dot" aria-hidden="true"></span>szmelc-core</h3>
+              <p>Znajduje, instaluje, aktualizuje i przełącza każdy program Szmelca. CLI i TUI, jedna binarka.</p>
+            </article>
+            <article class="system-card">
+              <h3><span class="dot" aria-hidden="true"></span>SAUR</h3>
+              <p>Samoaktualizujące się, podpisane repozytorium pacmana. Kanały [saur] i [saur-ex].</p>
+            </article>
+            <article class="system-card">
+              <h3><span class="dot" aria-hidden="true"></span>Arch Linux</h3>
+              <p>Szmelc żyje na Archu. Paczki trafiają do SAUR, więc instalacja to zwykłe pacman -S.</p>
+            </article>
+            <article class="system-card wide">
+              <h3><span class="dot" aria-hidden="true"></span>Linux From Something</h3>
+              <p>Etapowy, idempotentny builder systemu od zera, uruchamiany w QEMU.</p>
+            </article>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar"><span>Instalacja</span><span>bash</span></div>
+          <pre><span class="p">$</span> curl -fsSL https://szmelc-inc.github.io/szmelc-core/get | sh
+<span class="p">$</span> szmelc install szmelc-core
+<span class="c"># Arch: add [saur] once, then:</span>
+<span class="p">$</span> sudo pacman -S szmelc-core
+<span class="p">$</span> szmelc update</pre>
+          <button class="chip copy-btn" type="button" data-copy="curl -fsSL https://szmelc-inc.github.io/szmelc-core/get | sh" data-copied-label="Skopiowano">Kopiuj</button>
+        </div>
+      </section>
+
+      <!-- ================= DISCORD ================= -->
+      <section class="panel discord" id="panel-discord" role="tabpanel" aria-labelledby="tab-discord" data-panel hidden>
+        <div>
+          <p class="kicker">Społeczność</p>
+          <h2 class="display">Porozmawiaj z ludźmi.</h2>
+          <p class="lead" style="margin-top: 0.75rem">Pytania, bugi, memy i pomysły o trzeciej w nocy. Najszybszy kontakt ze Szmelcem.</p>
+          <div class="szmelc-actions">
+            <a class="btn btn-primary" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">Dołącz na Discord ↗</a>
+          </div>
+          <h3 style="margin-top: 1.75rem; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4)">Zasady domu</h3>
+          <ol class="rules">
+            <li>Zero bloatu.</li>
+            <li>Zero dramy.</li>
+            <li>Zapytaj, zanim założysz.</li>
+            <li>Pokaż repo, nie tylko screenshot.</li>
+          </ol>
+          <p class="colophon">Link z zaproszeniem: discord.gg/M45WJhJgyc</p>
+        </div>
+        <div class="discord-orb" aria-hidden="true"><span>DC</span></div>
+      </section>
+
+      <!-- ================= GITHUB ================= -->
+      <section class="panel github" id="panel-github" role="tabpanel" aria-labelledby="tab-github" data-panel hidden>
+        <div>
+          <p class="kicker">GitHub</p>
+          <h2 class="display">163 publiczne repozytoria. Jedna organizacja.</h2>
+          <p class="lead" style="margin-top: 0.75rem">Wszystko jest publiczne: kod, issues, release’y i eksperymenty, które powinny zostać w _archive/.</p>
+          <p style="margin-top: 1.25rem"><a class="btn btn-primary" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">Otwórz organizację →</a></p>
+        </div>
+        <div class="gh-stats">
+          <div class="gh-stat"><b data-gh-repos>163</b><span>repozytoriów</span></div>
+          <div class="gh-stat"><b data-gh-stars>55</b><span>gwiazdek</span></div>
+          <div class="gh-stat"><b data-gh-langs>14</b><span>języków</span></div>
+        </div>
+        <article class="card">
+          <h3>Najczęściej oceniane</h3>
+          <ul class="repo-list">
+            <li><a href="https://github.com/Szmelc-INC/cdvd" target="_blank" rel="noopener noreferrer"><span>cdvd</span><span class="stars">★ 31</span></a></li>
+            <li><a href="https://github.com/Szmelc-INC/SVG-Alert-Studio" target="_blank" rel="noopener noreferrer"><span>SVG-Alert-Studio</span><span class="stars">★ 4</span></a></li>
+            <li><a href="https://github.com/Szmelc-INC/Sernicord" target="_blank" rel="noopener noreferrer"><span>Sernicord</span><span class="stars">★ 3</span></a></li>
+            <li><a href="https://github.com/Szmelc-INC/Universal-Discord-Bot" target="_blank" rel="noopener noreferrer"><span>Universal-Discord-Bot</span><span class="stars">★ 2</span></a></li>
+            <li><a href="https://github.com/Szmelc-INC/SilkRouter" target="_blank" rel="noopener noreferrer"><span>SilkRouter</span><span class="stars">★ 2</span></a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Języki</h3>
+          <div class="lang-bars">
+            <div class="lang-bar"><span>Shell</span><span class="bar"><i style="width: 41%"></i></span><span class="val">41</span></div>
+            <div class="lang-bar"><span>Go</span><span class="bar"><i style="width: 26%"></i></span><span class="val">26</span></div>
+            <div class="lang-bar"><span>Python</span><span class="bar"><i style="width: 12%"></i></span><span class="val">12</span></div>
+            <div class="lang-bar"><span>HTML</span><span class="bar"><i style="width: 11%"></i></span><span class="val">11</span></div>
+            <div class="lang-bar"><span>JavaScript</span><span class="bar"><i style="width: 8%"></i></span><span class="val">8</span></div>
+            <div class="lang-bar"><span>TypeScript</span><span class="bar"><i style="width: 5%"></i></span><span class="val">5</span></div>
+            <div class="lang-bar"><span>C</span><span class="bar"><i style="width: 4%"></i></span><span class="val">4</span></div>
+          </div>
+        </article>
+        <p class="colophon" style="align-self: end">Liczby odświeżają się z publicznego API GitHuba, gdy jest dostępne; przy limicie zostają wartości statyczne.</p>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section class="panel about" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-panel hidden>
+        <div>
+          <p class="kicker">O nas</p>
+          <h2 class="display">Zmyślona firma, która stała się realną praktyką.</h2>
+          <p class="lead" style="margin-top: 0.75rem">Szmelc zaczął się od żartobliwej nazwy, a stał się sposobem budowania: małe programy, czytelny kod, zero zależności, których nie da się usunąć.</p>
+          <p class="lead">Nie mamy roadmapy na pięć lat. Mamy zasadę: jeśli coś jest za duże, żeby zrozumieć to w godzinę, jest za duże.</p>
+          <h3 style="margin-top: 1.5rem; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4)">Oś czasu</h3>
+          <ol class="timeline">
+            <li><time>2021</time><strong>Sernik w internecie</strong><p>Pierwsze repozytoria, eksperymenty z Linuksem, boty i rzeczy łatwiejsze do napisania niż wytłumaczenia.</p></li>
+            <li><time>2023</time><strong>Powstaje Szmelc.INC</strong><p>Jedna organizacja, jedna nazwa, jedno wspólne repo. Żart, który stał się marką.</p></li>
+            <li><time>2024</time><strong>SAUR i szmelc-core</strong><p>Realny stack instalacji i aktualizacji dla Arch Linuksa, budowany publicznie.</p></li>
+            <li><time>2026</time><strong>Ponad 120 publicznych projektów</strong><p>Narzędzia terminalowe, agenci AI, syntezatory, laby bezpieczeństwa i cdvd.</p></li>
+          </ol>
+        </div>
+        <div>
+          <article class="card">
+            <h3>Kontakt</h3>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>↗</span></a></li>
+              <li><a href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer"><span>Discord</span><span>↗</span></a></li>
+              <li><a href="mailto:szmelcinc@gmail.com"><span>E-mail</span><span>→</span></a></li>
+            </ul>
+            <p class="colophon">Zbudowane w czystym HTML, CSS i JavaScripcie. Bez trackerów, bez zewnętrznych fontów, bez build stepu do uruchomienia.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© Szmelc.INC · <a href="https://github.com/Szmelc-INC">github.com/Szmelc-INC</a></span>
+      <span class="status-line">niezależne · open source · zero bloatu</span>
+    </footer>
+  </div>
+
+  <div class="visually-hidden" aria-live="polite" data-live></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
