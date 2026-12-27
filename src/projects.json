@@ -1,0 +1,456 @@
+[
+ {
+  "slug": "conventions",
+  "name": "CONVENTIONS.md",
+  "site": "https://szmelc-inc.github.io/CONVENTIONS.md/",
+  "f": "ai web",
+  "line": "Markdown · standard",
+  "tags": [
+   "Markdown",
+   "AI agents",
+   "SKILL.md",
+   "AGENTS.md"
+  ],
+  "en": "One shared rulebook for humans and AI agents: a meta SKILL.md plus AGENTS.md, CLAUDE.md and friends, browsable as a site. Write the rule once, every agent reads the same thing.",
+  "pl": "Jeden wspólny regulamin dla ludzi i agentów AI: meta SKILL.md plus AGENTS.md, CLAUDE.md i reszta, do przeglądania jako strona. Zasadę piszesz raz, każdy agent czyta to samo.",
+  "media": [
+   {
+    "img": "assets/projects/conventions-1.webp",
+    "alt": "CONVENTIONS.md site, dark theme"
+   },
+   {
+    "img": "assets/projects/conventions-2.webp",
+    "alt": "Projects index"
+   },
+   {
+    "img": "assets/projects/conventions-3.webp",
+    "alt": "Mobile view"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/CONVENTIONS.md"
+ },
+ {
+  "slug": "wrapi",
+  "name": "WrAPI",
+  "f": "ai cli",
+  "line": "Go · API",
+  "tags": [
+   "Go",
+   "OpenAI-compatible",
+   "daemon",
+   "agents"
+  ],
+  "en": "A localhost API for AI chats that live on real web pages: Google AI Mode, ChatGPT, Lumo, Mercury and more. Ask, chain, search, let an agent work a directory, all from the terminal.",
+  "pl": "Lokalne API do czatów AI, które żyją na prawdziwych stronach: Google AI Mode, ChatGPT, Lumo, Mercury i inne. Pytaj, łańcuchuj, szukaj, puść agenta na katalog, wszystko z terminala.",
+  "media": [
+   {
+    "term": "wrapi help",
+    "out": "wrapi — localhost API for AI chats on real web pages\n\nUsage: wrapi <command> [flags]   (wrapi help <command> for details)\n\nTalking\n  say PROMPT…         ask in the current conversation (`-` reads stdin)\n  ask PROMPT…         one-shot query without context (`-` reads stdin)\n  chat                interactive chat over one conversation\n  speak [TEXT…|-]     speak text out loud: tts, then play it with pw-play, …\n  tts TEXT…           read text aloud with a site's read-aloud button and s…\n  digest FILE…        answer a question (-q) about files of any size: read …\n  pipe                JSONL bridge: {\"prompt\"} lines in, result objects out"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/WrAPI"
+ },
+ {
+  "slug": "saur",
+  "name": "SAUR",
+  "site": "https://szmelc-inc.github.io/SAUR",
+  "f": "sys",
+  "line": "Shell · pacman repo",
+  "tags": [
+   "Arch Linux",
+   "pacman",
+   "signed",
+   "CI"
+  ],
+  "en": "The Szmelc pacman repository, rebuilt from git automatically and signed. One line adds it; after that, plain pacman -Syu keeps every Szmelc package fresh.",
+  "pl": "Repozytorium pacmana Szmelca, przebudowywane automatycznie z gita i podpisane. Jedna linijka je dodaje, a potem zwykłe pacman -Syu trzyma każdą paczkę Szmelca na bieżąco.",
+  "media": [
+   {
+    "term": "curl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash",
+    "out": "# trusts the SAUR signing key, adds [saur] with SigLevel = Required,\n# then runs pacman -Syy\n$ sudo pacman -S szmelc\n$ sudo pacman -Syu      # keeps every Szmelc package fresh"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/SAUR"
+ },
+ {
+  "slug": "core",
+  "name": "szmelc-core",
+  "site": "https://szmelc-inc.github.io/szmelc-core/",
+  "f": "cli sys",
+  "line": "Go · installer",
+  "tags": [
+   "Go",
+   "CLI",
+   "TUI",
+   "cross-platform"
+  ],
+  "en": "The base of every Szmelc install: one small binary that finds, installs, updates and switches Szmelc software on any system, with whatever package manager is already there.",
+  "pl": "Fundament każdej instalacji Szmelca: jedna mała binarka, która znajduje, instaluje, aktualizuje i przełącza software Szmelca na każdym systemie, z tym menedżerem paczek, który już tam jest.",
+  "media": [
+   {
+    "img": "assets/projects/core-1.webp",
+    "alt": "szmelc-core card"
+   },
+   {
+    "term": "szmelc list",
+    "out": " Szmelc software \n  ✓  szmelc            Szmelc Core: this program\n  ·  ada-agent         Assertion-driven main loop for LLM agents\n  ✓  agentic-101       AI agents handbook + toolbox: agentic CLI/TUI, ctp t…\n  ·  asciiviz          ASCII/ANSI function visualizer with fractal presets …\n  ·  bash-armor        Bash obfuscation tool, an improved fork of Blind-Bash\n  ✓  cdvd              The bouncing DVD logo screensaver for terminals, in C\n  ✓  cr0               A better cron: dynamic job scheduler, manager and tr…\n  ·  gohz              Fast toolkit for audio analysis and splitting\n  ·  injectty          Inject commands into a TTY (TIOCSTI)\n  ✓  interlace         Agentic interface layer: point any AI at a project, …\n  ·  lfn               Linux From Nothing: staged build driver for a from-s…\n  ·  localui           Local web UI for system apps"
+   },
+   {
+    "term": "szmelc --help",
+    "out": "Szmelc Core finds, installs, updates and switches Szmelc software on any sy…\nwhatever package manager and tools are already there. Run without arguments…\nterminal to open the TUI.\n\n Usage \n  szmelc [flags]\n  szmelc <command>\n\n Find \n  detect      System, package managers, repositories and tools found here\n  info        Details of one app"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/szmelc-core"
+ },
+ {
+  "slug": "silk",
+  "name": "SilkRouter",
+  "f": "cli security",
+  "line": "Go · network",
+  "tags": [
+   "Go",
+   "proxies",
+   "SQLite",
+   "privacy"
+  ],
+  "en": "Route any command, or a whole shell, through fast proxies that it scans, ranks and keeps in a SQLite store. Privacy plumbing without the ceremony.",
+  "pl": "Puszcza dowolną komendę albo cały shell przez szybkie proxy, które sam skanuje, ocenia i trzyma w bazie SQLite. Hydraulika prywatności bez ceremonii.",
+  "media": [
+   {
+    "term": "silkrouter --help",
+    "out": "SilkRouter 4.0.0.r2.d089628 - route any command (or a whole shell) through …\n\nUSAGE\n  silkrouter [global options] <command> [options] [args]\n  silkrouter [route options] <program> [args...]          legacy px.sh styl…\n                                                          same as route\n  silkrouter -- <program> [args...]                       always route (eve…\n                                                          subcommand's name)\n  silkrouter -B | -R | -L | -F FILE                       px.sh modes: buil…\n                                                          recache, list, bu…\n                                                          -F\n"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/SilkRouter"
+ },
+ {
+  "slug": "sernicord",
+  "name": "Sernicord",
+  "f": "web fun",
+  "line": "TypeScript · Discord",
+  "tags": [
+   "TypeScript",
+   "Discord",
+   "client mod"
+  ],
+  "en": "A sharper Vencord+ for developers and serniks: the Discord client, tuned the way it should have shipped.",
+  "pl": "Ostrzejszy Vencord+ dla developerów i serników: klient Discorda podkręcony tak, jak powinien wyjść z fabryki.",
+  "media": [],
+  "gh": "https://github.com/Szmelc-INC/Sernicord"
+ },
+ {
+  "slug": "commandos",
+  "name": "CommanDOS",
+  "f": "cli sys",
+  "line": "PowerShell · Windows",
+  "tags": [
+   "PowerShell",
+   "Windows NT",
+   "x86_64"
+  ],
+  "en": "Szmelc Commander for Windows NT, written in pure PowerShell: the Szmelc toolbox, at home on the other side of the fence.",
+  "pl": "Szmelc Commander dla Windows NT, w czystym PowerShellu: skrzynka narzędzi Szmelca, jak u siebie po drugiej stronie płotu.",
+  "media": [],
+  "gh": "https://github.com/Szmelc-INC/CommanDOS"
+ },
+ {
+  "slug": "code",
+  "name": "szmelc-code",
+  "f": "ai cli",
+  "line": "TypeScript · agent",
+  "tags": [
+   "TypeScript",
+   "coding agent",
+   "local models"
+  ],
+  "en": "A terminal coding agent for local models and independent profiles: tree views, extensions, and yes, it can run Doom.",
+  "pl": "Terminalowy agent do kodowania dla lokalnych modeli i niezależnych profili: widok drzewa, rozszerzenia i tak, odpala Dooma.",
+  "media": [
+   {
+    "img": "assets/projects/code-1.webp",
+    "alt": "Interactive mode"
+   },
+   {
+    "img": "assets/projects/code-2.webp",
+    "alt": "Tree view"
+   },
+   {
+    "img": "assets/projects/code-3.webp",
+    "alt": "Doom extension"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/szmelc-code"
+ },
+ {
+  "slug": "agentic",
+  "name": "Agentic",
+  "f": "ai cli",
+  "line": "Go · agents",
+  "tags": [
+   "Go",
+   "AI agents",
+   "CLI",
+   "TUI"
+  ],
+  "en": "A handbook and toolbox for AI agents: which agents and providers you have, what state they are in, what they may do, and how to switch or restore them.",
+  "pl": "Podręcznik i skrzynka narzędzi dla agentów AI: jakie masz agenty i providerów, w jakim są stanie, co im wolno i jak je przełączyć albo przywrócić.",
+  "media": [
+   {
+    "term": "agentic --help",
+    "out": "agentic answers: what agents and providers do I have, what state are they i…\nwhat are they allowed to do, and how do I switch or restore them.\nEvery command is scriptable (--json); `agentic tui` browses the same data.\n\nUsage:\n  agentic [flags]\n  agentic [command]\n\nCommands:\n  army        ARMY: provider limits, queue, health, worker roster, quota le…\n  autopilot   Unattended worker pool over a task queue, sized by the budget…\n  backup      Backups of harness configs, session boards and agentic data: …"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Agentic-101"
+ },
+ {
+  "slug": "interlace",
+  "name": "Interlace",
+  "f": "ai cli",
+  "line": "Go · AI layer",
+  "tags": [
+   "Go",
+   "agents",
+   "SKILL.md"
+  ],
+  "en": "Point any AI at a project, a file or a program on PATH, and it figures out what it is, picks the right skills and helps you use, document and develop it.",
+  "pl": "Wskaż dowolnemu AI projekt, plik albo program z PATH, a ono samo rozpozna, co to jest, dobierze skille i pomoże tego używać, dokumentować i rozwijać.",
+  "media": [
+   {
+    "term": "interlace --help",
+    "out": "Interlace points an AI (WrAPI by default, or any OpenAI-compatible backend)\nat anything — a project, a file, a program on PATH — and helps you understa…\nuse, document and develop it. It detects the target, picks matching skills\n(Agent Skills SKILL.md), composes a compact context and asks the provider.\n\nRun without arguments in a terminal to open the TUI.\n\nUsage:\n  interlace [flags]\n  interlace [command]\n"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Interlace"
+ },
+ {
+  "slug": "password",
+  "name": "Password123",
+  "site": "https://szmelc-inc.github.io/Password123/",
+  "f": "security web",
+  "line": "Go · cryptography",
+  "tags": [
+   "Go",
+   "cryptography",
+   "age",
+   "zero-knowledge"
+  ],
+  "en": "A public, zero-knowledge cryptography lab: lessons, verified test vectors and age-encrypted challenges you decrypt in the browser.",
+  "pl": "Publiczne laboratorium kryptografii zero-knowledge: lekcje, zweryfikowane wektory testowe i zadania zaszyfrowane age, które odszyfrowujesz w przeglądarce.",
+  "media": [
+   {
+    "img": "assets/projects/password-1.webp",
+    "alt": "Password123 card"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Password123"
+ },
+ {
+  "slug": "tesserae",
+  "name": "Tesserae",
+  "f": "cli",
+  "line": "Go · TUI",
+  "tags": [
+   "Go",
+   "TUI",
+   "dashboards"
+  ],
+  "en": "Free-canvas terminal dashboards: logs, commands and HTTP sources on one screen, regex rules, and a live editor.",
+  "pl": "Terminalowe dashboardy na wolnym płótnie: logi, komendy i źródła HTTP na jednym ekranie, reguły regex i edytor na żywo.",
+  "media": [
+   {
+    "term": "tesserae --help",
+    "out": "Tesserae 1.1.0 — universal TUI dashboards and control panels\n\nUsage:\n  tesserae [options] [dashboard.toml]\n\nOptions:\n  -e, --edit          edit mode: right-click menus, drag to add/move/resize\n                      (a missing file is created on first save)\n      --check         validate the config and exit\n      --probe DUR     run all sources for DUR (e.g. 3s) without a TUI and\n                      print every variable — handy for writing parse rules\n      --themes        list theme presets"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Tesserae"
+ },
+ {
+  "slug": "pipefire",
+  "name": "PipeFire",
+  "f": "cli sys",
+  "line": "Go · audio",
+  "tags": [
+   "Go",
+   "PipeWire",
+   "CLI",
+   "TUI"
+  ],
+  "en": "One control plane for PipeWire and WirePlumber: inspect the graph, route anything to anything, snapshot, roll back and repair broken audio on the fly.",
+  "pl": "Jeden panel sterowania dla PipeWire i WirePlumbera: podgląd grafu, routing czegokolwiek gdziekolwiek, snapshoty, cofanie i naprawa padniętego audio w locie.",
+  "media": [
+   {
+    "term": "pipefire --help",
+    "out": "PipeFire unifies the PipeWire stack behind one tool: inspect the graph, rou…\nto anything, mix, switch profiles, snapshot and roll back, and repair broke…\nRun without arguments on a terminal to open the TUI.\n\n Usage \n  pipefire [flags]\n  pipefire <command>\n\n Inspect \n  device      List devices and switch their profiles\n  graph       Tree of nodes, ports and links\n  status      Summary of daemons, clock, defaults and health"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/pipefire"
+ },
+ {
+  "slug": "cronos",
+  "name": "CR0N0S",
+  "f": "cli sys",
+  "line": "Go · scheduler",
+  "tags": [
+   "Go",
+   "cron",
+   "daemon"
+  ],
+  "en": "A better cron: one-shot, cron, interval and file-watch jobs with conditions, hooks, reminders, templates and a full history ledger.",
+  "pl": "Lepszy cron: zadania jednorazowe, cykliczne, interwałowe i na zmianę pliku, z warunkami, hookami, przypomnieniami, szablonami i pełną historią.",
+  "media": [
+   {
+    "term": "cr0 --help",
+    "out": "CR0N0S (cr0) schedules one-shot, cron, interval and file-watch jobs with\nconditions (if/elif/else/while), hooks, reminders, templates and a full\nhistory ledger. Jobs are executed by \"cr0 daemon\" (see \"cr0 service\").\n\nUsage:\n  cr0 [flags]\n  cr0 [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  cron        cronie integration: import/export crontab entries\n  daemon      Run the scheduler (normally started by systemd, see 'cr0 serv…"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/CR0N0S"
+ },
+ {
+  "slug": "demomaker",
+  "name": "DemoMaker",
+  "f": "cli",
+  "line": "Go · demos",
+  "tags": [
+   "Go",
+   "demo recorder",
+   "PNG"
+  ],
+  "en": "Records human-paced CLI and TUI demos automatically and renders them into PNG showcases, so nobody stages screenshots by hand.",
+  "pl": "Automatycznie nagrywa dema CLI i TUI w ludzkim tempie i renderuje je do pokazowych PNG, żeby nikt nie ustawiał screenów ręcznie.",
+  "media": [
+   {
+    "img": "assets/projects/demomaker-1.webp",
+    "alt": "Szmelc demo"
+   },
+   {
+    "img": "assets/projects/demomaker-2.webp",
+    "alt": "TUI themes"
+   },
+   {
+    "img": "assets/projects/demomaker-3.webp",
+    "alt": "TUI tapes"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/DemoMaker"
+ },
+ {
+  "slug": "cdvd",
+  "name": "cdvd",
+  "f": "cli fun",
+  "line": "C · eyecandy",
+  "tags": [
+   "C",
+   "terminal",
+   "screensaver"
+  ],
+  "en": "The bouncing DVD logo, in your terminal, in C. Waiting for it to hit the corner is a lifestyle.",
+  "pl": "Odbijające się logo DVD, w terminalu, w C. Czekanie, aż trafi w róg, to styl życia.",
+  "media": [
+   {
+    "dvd": true
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/cdvd"
+ },
+ {
+  "slug": "synth",
+  "name": "sin(the-sizer)",
+  "site": "https://szmelc.com/synth/",
+  "f": "web fun",
+  "line": "TypeScript · audio",
+  "tags": [
+   "Web Audio",
+   "synth",
+   "generative"
+  ],
+  "en": "Algorithmic music toys in the browser: waveform synthesizers and an endless generative acid tracker.",
+  "pl": "Algorytmiczne zabawki muzyczne w przeglądarce: syntezatory przebiegów i niekończący się generatywny acid tracker.",
+  "media": [
+   {
+    "img": "assets/projects/synth-1.webp",
+    "alt": "Eternal acid tracker"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Synthesizers"
+ },
+ {
+  "slug": "svg",
+  "name": "SVG-Alert-Studio",
+  "site": "https://szmelc-inc.github.io/SVG-Alert-Studio/",
+  "f": "web",
+  "line": "HTML · tool",
+  "tags": [
+   "SVG",
+   "README",
+   "generator"
+  ],
+  "en": "Make good-looking GitHub-style alert cards as SVG and drop them into any README.",
+  "pl": "Robi ładne karty alertów w stylu GitHuba jako SVG, do wrzucenia w dowolne README.",
+  "media": [
+   {
+    "img": "assets/projects/svg-1.webp",
+    "alt": "SVG Alert Studio card"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/SVG-Alert-Studio"
+ },
+ {
+  "slug": "udb",
+  "name": "Universal-Discord-Bot",
+  "site": "https://szmelc-inc.github.io/Universal-Discord-Bot/",
+  "f": "web",
+  "line": "JavaScript · bot",
+  "tags": [
+   "Node.js",
+   "Discord",
+   "modular"
+  ],
+  "en": "A Discord bot where every feature is one file: drop a module in, it works; pull it out, nothing else breaks.",
+  "pl": "Bot na Discorda, w którym każda funkcja to jeden plik: wrzucasz moduł i działa, wyjmujesz i nic innego się nie sypie.",
+  "media": [
+   {
+    "img": "assets/projects/udb-1.webp",
+    "alt": "Universal Discord Bot card"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Universal-Discord-Bot"
+ },
+ {
+  "slug": "tme",
+  "name": "Terminal-Motion-Engine",
+  "f": "cli fun",
+  "line": "Go · ASCII video",
+  "tags": [
+   "Go",
+   "ASCII",
+   "gif",
+   "video"
+  ],
+  "en": "Plays gifs and videos in the terminal as ASCII art. Below: the Szmelc eye, rendered the same way.",
+  "pl": "Odtwarza gify i wideo w terminalu jako ASCII art. Niżej: oko Szmelca wyrenderowane tak samo.",
+  "media": [
+   {
+    "ascii": "\n                          .%%.\n                         :@@@@:\n                        -@@**@@-\n                       +@@+  +@@+\n                      *@@=    =@@*\n                    .%@@:      :@@%.\n                   :@@%.        .%@@:\n                  -@@#            #@@-\n                 +@@+              +@@+\n                *@@=                =@@*\n              .%@@-                  -@@%.\n             :@@%.  ................  .%@@:\n            =@@*  -#@@%%%%%%%%%%%%%@#-  *@@=\n           +@@*:*@@*:     .**.     :*@@*:*@@+\n          #@@@%@#-      :*@@@@*:      -#@%@@@#\n        .%@@*@@#.       *@@@@@@*       .#@@*@@%.\n       :@@%. .=%@@+.      =%%=      .+@@%=. .%@@:\n      =@@#      .+@@%+=++==**==++=+%@@+.      #@@=\n     +@@+          :******#**#******:          +@@+\n    #@@=                                        =@@#\n  .%@%.                                          .%@%.\n -@@@#=++++++++++++++++++++++++++++++++++++++++++=#@@@-\n:%%##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##%%:"
+   },
+   {
+    "ascii": "   __________   __  ___________    ______\n  / ___/__  /  /  |/  / ____/ /   / ____/\n  \\__ \\  / /  / /|_/ / __/ / /   / /     \n ___/ / / /__/ /  / / /___/ /___/ /___   \n/____/ /____/_/  /_/_____/_____/\\____/   \n                                         "
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Terminal-Motion-Engine"
+ },
+ {
+  "slug": "hyperspace",
+  "name": "Hyperspace",
+  "f": "sys",
+  "line": "Go · Hyprland",
+  "tags": [
+   "Hyprland",
+   "Lua",
+   "TUI"
+  ],
+  "en": "An all-in-one Hyprland environment: modular Lua config plus a TUI and CLI manager for binds, settings and themes.",
+  "pl": "Kompletne środowisko Hyprland: modułowy config w Lua plus menedżer TUI i CLI do bindów, ustawień i motywów.",
+  "media": [],
+  "gh": "https://github.com/Szmelc-INC/Hyperspace"
+ }
+]

@@ -104,7 +104,7 @@
           <span class="tab-ghost" data-ghost aria-hidden="true"></span>
           <button class="tab" role="tab" id="tab-szmelc" aria-controls="panel-szmelc" aria-selected="true" data-key="szmelc"><span class="tab-n" aria-hidden="true">01</span><span class="tab-l">{{nav.szmelc}}</span></button>
           <button class="tab" role="tab" id="tab-sernik" aria-controls="panel-sernik" aria-selected="false" tabindex="-1" data-key="sernik"><span class="tab-n" aria-hidden="true">02</span><span class="tab-l">{{nav.sernik}}</span></button>
-          <button class="tab" role="tab" id="tab-programs" aria-controls="panel-programs" aria-selected="false" tabindex="-1" data-key="programs"><span class="tab-n" aria-hidden="true">03</span><span class="tab-l">{{nav.programs}}</span></button>
+          <button class="tab" role="tab" id="tab-programs" aria-controls="panel-programs" aria-selected="false" tabindex="-1" data-key="projects"><span class="tab-n" aria-hidden="true">03</span><span class="tab-l">{{nav.programs}}</span></button>
           <button class="tab" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="false" tabindex="-1" data-key="systems"><span class="tab-n" aria-hidden="true">04</span><span class="tab-l">{{nav.systems}}</span></button>
           <button class="tab" role="tab" id="tab-discord" aria-controls="panel-discord" aria-selected="false" tabindex="-1" data-key="discord"><span class="tab-n" aria-hidden="true">05</span><span class="tab-l">{{nav.discord}}</span></button>
           <button class="tab" role="tab" id="tab-github" aria-controls="panel-github" aria-selected="false" tabindex="-1" data-key="github"><span class="tab-n" aria-hidden="true">06</span><span class="tab-l">{{nav.github}}</span></button>
@@ -168,19 +168,27 @@
         </div>
 
         <div class="hero-art">
-          <figure class="eye" data-r data-eye aria-hidden="true">
-            <svg class="eye-svg" viewBox="-60 -40 360 360" focusable="false">
-              <g class="eye-rays"><line x1="270.0" y1="140.0" x2="296.0" y2="140.0"/><line x1="266.8" y1="179.3" x2="278.4" y2="182.4"/><line x1="249.9" y1="215.0" x2="272.4" y2="228.0"/><line x1="227.5" y1="247.5" x2="236.0" y2="256.0"/><line x1="195.0" y1="269.9" x2="208.0" y2="292.4"/><line x1="159.3" y1="286.8" x2="162.4" y2="298.4"/><line x1="120.0" y1="290.0" x2="120.0" y2="316.0"/><line x1="80.7" y1="286.8" x2="77.6" y2="298.4"/><line x1="45.0" y1="269.9" x2="32.0" y2="292.4"/><line x1="12.5" y1="247.5" x2="4.0" y2="256.0"/><line x1="-9.9" y1="215.0" x2="-32.4" y2="228.0"/><line x1="-26.8" y1="179.3" x2="-38.4" y2="182.4"/><line x1="-30.0" y1="140.0" x2="-56.0" y2="140.0"/><line x1="-26.8" y1="100.7" x2="-38.4" y2="97.6"/><line x1="-9.9" y1="65.0" x2="-32.4" y2="52.0"/><line x1="12.5" y1="32.5" x2="4.0" y2="24.0"/><line x1="45.0" y1="10.1" x2="32.0" y2="-12.4"/><line x1="80.7" y1="-6.8" x2="77.6" y2="-18.4"/><line x1="120.0" y1="-10.0" x2="120.0" y2="-36.0"/><line x1="159.3" y1="-6.8" x2="162.4" y2="-18.4"/><line x1="195.0" y1="10.1" x2="208.0" y2="-12.4"/><line x1="227.5" y1="32.5" x2="236.0" y2="24.0"/><line x1="249.9" y1="65.0" x2="272.4" y2="52.0"/><line x1="266.8" y1="100.7" x2="278.4" y2="97.6"/></g>
-              <polygon class="eye-tri" points="120,12 232,206 8,206"/>
-              <polygon class="eye-tri2" points="120,36 211,194 29,194"/>
-              <g class="eye-bricks"><line x1="56" y1="168" x2="184" y2="168"/><line x1="43" y1="181" x2="197" y2="181"/></g>
-              <g class="eye-lid" data-lid>
-                <polygon class="eye-line" points="64,128 92,108 148,108 176,128 148,148 92,148"/>
-                <g data-pupil><polygon class="eye-iris" points="120,110 138,128 120,146 102,128"/><rect class="eye-pupil" x="114" y="122" width="12" height="12"/></g>
+          <figure class="eye" data-r data-eye>
+            <svg class="eye-svg" viewBox="-70 -50 380 380" focusable="false">
+              <defs><filter id="aura" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+              <g aria-hidden="true">
+                <circle class="eye-orbit3" cx="120" cy="140" r="138"/>
+                <circle class="eye-orbit" cx="120" cy="140" r="162"/>
+                <circle class="eye-orbit2" cx="120" cy="140" r="186"/>
+                <polygon class="eye-tri" points="120,12 232,206 8,206"/>
+                <polygon class="eye-tri2" points="120,36 211,194 29,194"/>
+                <g class="eye-bricks"><line x1="56" y1="168" x2="184" y2="168"/><line x1="43" y1="181" x2="197" y2="181"/></g>
+                <g class="eye-lid" data-lid>
+                  <polygon class="eye-line" points="64,128 92,108 148,108 176,128 148,148 92,148"/>
+                  <g data-pupil><g class="tess tess-iris" data-tess2 transform="translate(120 128)"></g><g class="tess" data-tess transform="translate(120 128)"></g></g>
+                </g>
+                <text class="eye-roman" x="120" y="190" text-anchor="middle">MMXXIII</text>
               </g>
-              <text class="eye-roman" x="120" y="190" text-anchor="middle">MMXXIII</text>
+              <g class="sigils" data-sigils></g>
             </svg>
+            <div class="sig-tip" data-sig-tip role="tooltip" id="sig-tip" hidden><b data-t-s></b><strong data-t-n></strong><p data-t-m></p><small data-t-u></small></div>
             <figcaption>{{szmelc.eyeCaption}}</figcaption>
+            <script type="application/json" data-symbols>{{DATA_SYMBOLS}}</script>
           </figure>
           <a class="link eye-link" href="#panel-about" data-tab-link>{{szmelc.cardLink}} →</a>
         </div>
@@ -249,7 +257,7 @@
         </aside>
       </section>
 
-      <!-- 03 PROGRAMS : filter bar + dense row index -->
+      <!-- 03 PROJECTS : index | carousel with auto-gallery -->
       <section class="panel p-programs" id="panel-programs" role="tabpanel" aria-labelledby="tab-programs" hidden>
         <header class="phead" data-r>
           <div>
@@ -258,9 +266,10 @@
             <p class="sub">{{programs.lead}}</p>
           </div>
           <div class="filters" role="group" aria-label="{{programs.filterLabel}}" data-filters>
-            <button type="button" data-filter="all" aria-pressed="true">{{programs.filterAll}} <small data-count="all">10</small></button>
+            <button type="button" data-filter="all" aria-pressed="true">{{programs.filterAll}} <small data-count="all"></small></button>
             <button type="button" data-filter="cli" aria-pressed="false">{{programs.filterCli}} <small data-count="cli"></small></button>
             <button type="button" data-filter="ai" aria-pressed="false">{{programs.filterAi}} <small data-count="ai"></small></button>
+            <button type="button" data-filter="sys" aria-pressed="false">{{programs.filterSys}} <small data-count="sys"></small></button>
             <button type="button" data-filter="security" aria-pressed="false">{{programs.filterSecurity}} <small data-count="security"></small></button>
             <button type="button" data-filter="web" aria-pressed="false">{{programs.filterWeb}} <small data-count="web"></small></button>
             <button type="button" data-filter="fun" aria-pressed="false">{{programs.filterFun}} <small data-count="fun"></small></button>
@@ -268,23 +277,35 @@
         </header>
         <span class="visually-hidden" aria-live="polite" data-filter-status data-label="{{programs.count}}"></span>
 
-        <ul class="prog" data-r>
-          <li data-program="cli fun"><a href="https://github.com/Szmelc-INC/cdvd" target="_blank" rel="noopener noreferrer"><span class="ix">01</span><span class="nm"><b>cdvd</b><small>{{program.cdvd.tag}}</small></span><span class="ds">{{program.cdvd.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="cli"><a href="https://github.com/Szmelc-INC/szmelc-core" target="_blank" rel="noopener noreferrer"><span class="ix">02</span><span class="nm"><b>szmelc-core</b><small>{{program.core.tag}}</small></span><span class="ds">{{program.core.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="ai cli"><a href="https://github.com/Szmelc-INC/WrAPI" target="_blank" rel="noopener noreferrer"><span class="ix">03</span><span class="nm"><b>WrAPI</b><small>{{program.wrapi.tag}}</small></span><span class="ds">{{program.wrapi.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="ai cli"><a href="https://github.com/Szmelc-INC/szmelc-code" target="_blank" rel="noopener noreferrer"><span class="ix">04</span><span class="nm"><b>szmelc-code</b><small>{{program.code.tag}}</small></span><span class="ds">{{program.code.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="cli security"><a href="https://github.com/Szmelc-INC/SilkRouter" target="_blank" rel="noopener noreferrer"><span class="ix">05</span><span class="nm"><b>SilkRouter</b><small>{{program.silk.tag}}</small></span><span class="ds">{{program.silk.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="security"><a href="https://github.com/Szmelc-INC/Password123" target="_blank" rel="noopener noreferrer"><span class="ix">06</span><span class="nm"><b>Password123</b><small>{{program.password.tag}}</small></span><span class="ds">{{program.password.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="ai"><a href="https://github.com/Szmelc-INC/CONVENTIONS.md" target="_blank" rel="noopener noreferrer"><span class="ix">07</span><span class="nm"><b>CONVENTIONS.md</b><small>{{program.conventions.tag}}</small></span><span class="ds">{{program.conventions.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="web fun"><a href="https://szmelc.com/synth/" target="_blank" rel="noopener noreferrer"><span class="ix">08</span><span class="nm"><b>sin(the-sizer)</b><small>{{program.synth.tag}}</small></span><span class="ds">{{program.synth.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="web"><a href="https://github.com/Szmelc-INC/Sernicord" target="_blank" rel="noopener noreferrer"><span class="ix">09</span><span class="nm"><b>Sernicord</b><small>{{program.sernicord.tag}}</small></span><span class="ds">{{program.sernicord.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
-          <li data-program="web"><a href="https://github.com/Szmelc-INC/SVG-Alert-Studio" target="_blank" rel="noopener noreferrer"><span class="ix">10</span><span class="nm"><b>SVG-Alert-Studio</b><small>{{program.svg.tag}}</small></span><span class="ds">{{program.svg.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+        <ul class="pjx" data-r data-pjx>
+          {{PROJECTS_INDEX}}
         </ul>
         <div class="empty" data-programs-empty hidden>
           <p>{{programs.empty}}</p>
           <button class="btn" type="button" data-filter-clear>{{programs.clear}}</button>
         </div>
-        <p class="more" data-r><a class="link" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">{{programs.more}} ↗</a></p>
+
+        <section class="car" id="car" data-r data-car aria-roledescription="carousel" aria-label="{{car.label}}"
+                 data-l-play="{{car.play}}" data-l-pause="{{car.pause}}">
+          <div class="car-stage" data-car-stage aria-live="off"></div>
+          <div class="car-rail"><span class="car-prog" data-car-prog></span><div class="car-dots" data-car-dots></div></div>
+          <div class="car-body">
+            <p class="car-meta"><span class="car-ix" data-car-ix>01 / 21</span><span data-car-line></span><span class="car-stars" data-car-stars hidden></span></p>
+            <h3 class="car-name" data-car-name aria-live="polite">CONVENTIONS.md</h3>
+            <p class="car-desc" data-car-desc></p>
+            <ul class="car-tags" data-car-tags></ul>
+            <div class="car-ctl">
+              <button type="button" class="cb" data-car-prev aria-label="{{car.prev}}">←</button>
+              <button type="button" class="cb" data-car-rand aria-label="{{car.random}}">⤨</button>
+              <button type="button" class="cb" data-car-next aria-label="{{car.next}}">→</button>
+              <button type="button" class="cb" data-car-play aria-label="{{car.pause}}" aria-pressed="true">❚❚</button>
+              <span class="car-gap"></span>
+              <a class="btn btn-fill" data-car-gh href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="btn" data-car-site href="#" target="_blank" rel="noopener noreferrer" hidden>{{car.site}} <span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <script type="application/json" data-projects>{{DATA_PROJECTS}}</script>
+        </section>
       </section>
 
       <!-- 04 SYSTEMS : pipeline rail + tabbed terminal -->
@@ -301,7 +322,8 @@
           </ol>
         </div>
 
-        <div class="term" data-r data-term>
+        <div class="sys-right">
+          <div class="term" data-r data-term>
           <div class="term-bar">
             <div class="term-tabs" role="tablist" aria-label="{{systems.termLabel}}">
               <button role="tab" id="tt-try" aria-controls="tp-try" aria-selected="true">{{systems.term.try}}</button>
@@ -327,6 +349,24 @@
 <span class="p">&gt; </span><span data-cmd>irm https://szmelc-inc.github.io/szmelc-core/get.ps1 | iex</span>
 <span class="p">&gt; </span><span data-cmd>szmelc install --user</span></pre>
           <p class="term-foot">{{systems.note}} <a class="link" href="https://szmelc-inc.github.io/SAUR/" target="_blank" rel="noopener noreferrer">{{systems.saurLink}} ↗</a></p>
+          </div>
+          <section class="os" data-r aria-labelledby="os-title">
+            <h3 class="label" id="os-title">{{systems.osTitle}}</h3>
+            <article class="os-entropy">
+              <img src="{{LANG_DIR}}assets/entropy.webp" width="128" height="128" alt="" loading="lazy" />
+              <div>
+                <h4>Entropy Linux <span class="os-tag">sunset</span></h4>
+                <p>{{systems.entropy.desc}}</p>
+                <p class="os-sunset">{{systems.entropy.sunset}}</p>
+                <p class="os-links"><a class="link" href="https://github.com/Entropy-Linux" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a class="link" href="https://sourceforge.net/projects/entropy-linux/" target="_blank" rel="noopener noreferrer">SourceForge ↗</a></p>
+              </div>
+            </article>
+            <ul class="os-next">
+              <li class="os-soon" tabindex="0"><span class="q" aria-hidden="true">???</span><b>{{systems.emergence}}</b><small>{{systems.unknown}} · {{systems.soon}}</small></li>
+              <li class="os-soon" tabindex="0"><span class="q" aria-hidden="true">???</span><b>{{systems.harness}}</b><small>{{systems.unknown}} · {{systems.soon}}</small></li>
+              <li class="os-soon" tabindex="0"><span class="q" aria-hidden="true">???</span><b>{{systems.purewin}}</b><small>{{systems.unknown}} · {{systems.soon}}</small></li>
+            </ul>
+          </section>
         </div>
       </section>
 
@@ -509,9 +549,9 @@
         <aside class="ab-team" data-r>
           <h3 class="label">{{about.team}}</h3>
           <ul class="admins">
-            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/sernik.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Sernik</b><em>@sernik77</em><small>{{about.founder}} · {{about.admin}}</small></span></a></li>
-            <li><a href="https://github.com/PolskiKocurek" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/team/PolskiKocurek.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Polski Kotek (Polish Cat)</b><em>@PolskiKocurek</em><small>{{about.admin}}</small></span></a></li>
-            <li><a href="https://github.com/hajtuszko" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/team/hajtuszko.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Henderson</b><em>@hajtuszko</em><small>{{about.admin}}</small></span></a></li>
+            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/sernik.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Sernik</b><em>@sernik77</em><small>{{about.founder}} · {{about.ceo}}</small></span></a></li>
+            <li><a href="https://github.com/PolskiKocurek" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/team/PolskiKocurek.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Polski Kotek (Polish Cat)</b><em>@PolskiKocurek</em><small>{{about.cto}}</small></span></a></li>
+            <li><a href="https://github.com/hajtuszko" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/team/hajtuszko.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Henderson</b><em>@hajtuszko</em><small>{{about.cdo}}</small></span></a></li>
           </ul>
           <h3 class="label">{{about.membersTitle}}</h3>
           <ul class="crew">
