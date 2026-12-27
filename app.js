@@ -228,26 +228,38 @@
 
   function fetchStats() {
     if (!window.fetch) return;
-    fetch("https://api.github.com/orgs/Szmelc-INC/repos?type=public&per_page=100", {
-      headers: { Accept: "application/vnd.github+json" },
-    })
-      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-      .then((repos) => {
-        const usable = repos.filter((repo) => !repo.archived && !repo.fork);
-        const now = Date.now();
-        const stars = usable.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
-        const active = usable.filter((repo) => (now - Date.parse(repo.pushed_at)) / 864e5 <= 30).length;
-        const langs = new Set(usable.map((repo) => repo.language).filter(Boolean)).size;
-        if (ghRepos) ghRepos.textContent = String(usable.length);
-        if (ghStars) ghStars.textContent = String(stars);
-        if (ghLangs) ghLangs.textContent = String(langs);
-        if (statRepos) statRepos.textContent = String(usable.length);
-        if (statStars) statStars.textContent = String(stars);
-        if (statActive) statActive.textContent = String(active);
-      })
-      .catch(() => {
-        /* Static defaults stay in place when the API is rate-limited. */
-      });
+    const perPage = 100;
+    const maxPages = 5;
+    const headers = { Accept: "application/vnd.github+json" };
+
+    const loadPage = (page) =>
+      fetch(`https://api.github.com/orgs/Szmelc-INC/repos?type=public&per_page=${perPage}&page=${page}`, { headers })
+        .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))));
+
+    (async () => {
+      const repos = [];
+      for (let page = 1; page <= maxPages; page++) {
+        const batch = await loadPage(page);
+        if (!Array.isArray(batch)) break;
+        repos.push(...batch);
+        if (batch.length < perPage) break;
+      }
+      if (!repos.length) return;
+
+      const usable = repos.filter((repo) => !repo.archived && !repo.fork);
+      const now = Date.now();
+      const stars = usable.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
+      const active = usable.filter((repo) => (now - Date.parse(repo.pushed_at)) / 864e5 <= 30).length;
+      const langs = new Set(usable.map((repo) => repo.language).filter(Boolean)).size;
+      if (ghRepos) ghRepos.textContent = String(usable.length);
+      if (ghStars) ghStars.textContent = String(stars);
+      if (ghLangs) ghLangs.textContent = String(langs);
+      if (statRepos) statRepos.textContent = String(usable.length);
+      if (statStars) statStars.textContent = String(stars);
+      if (statActive) statActive.textContent = String(active);
+    })().catch(() => {
+      /* Static defaults stay in place when the API is rate-limited. */
+    });
   }
 
   if ("requestIdleCallback" in window) {
