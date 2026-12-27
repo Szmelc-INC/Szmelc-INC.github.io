@@ -97,6 +97,7 @@
     const label = $(".tab-l", tab)?.textContent.trim() || key;
     if (stMode) stMode.textContent = label.toUpperCase();
     if (stPath) stPath.textContent = key;
+    document.dispatchEvent(new CustomEvent("szmelc:tab", { detail: key }));
     if (focus) tab.focus();
     if (push) {
       try { history.replaceState(null, "", `#${tab.getAttribute("aria-controls")}`); } catch (e) {}
@@ -338,6 +339,111 @@
       else if (e.key === "ArrowLeft") n = ttabs[(i - 1 + ttabs.length) % ttabs.length];
       if (n) { e.preventDefault(); pick(n, true); }
     });
+  }
+
+  /* ---------------- Discord widget: tabs + live data (invite API + widget.json, CORS-enabled) ---------------- */
+  const dw = $("[data-dw]");
+  if (dw) {
+    const dtabs = $$(".dw-tabs [role='tab']", dw);
+    const pickD = (t, focus) => {
+      dtabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute("aria-selected", String(on));
+        x.tabIndex = on ? 0 : -1;
+        const pane = document.getElementById(x.getAttribute("aria-controls"));
+        if (pane) {
+          pane.hidden = !on;
+          pane.classList.remove("in");
+          if (on && motionOn()) { void pane.offsetWidth; pane.classList.add("in"); }
+        }
+      });
+      if (focus) t.focus();
+      buzz(6);
+    };
+    $(".dw-tabs", dw).addEventListener("click", (e) => {
+      const t = e.target.closest("[role='tab']");
+      if (t) pickD(t);
+    });
+    $(".dw-tabs", dw).addEventListener("keydown", (e) => {
+      const i = dtabs.findIndex((x) => x.getAttribute("aria-selected") === "true");
+      const n = e.key === "ArrowRight" ? dtabs[(i + 1) % dtabs.length] : e.key === "ArrowLeft" ? dtabs[(i - 1 + dtabs.length) % dtabs.length] : null;
+      if (n) { e.preventDefault(); pickD(n, true); }
+    });
+
+    const CDN = "https://cdn.discordapp.com";
+    const EMOJI = { thinking: "🤔", cat: "🐱", scales: "⚖️", atom: "⚛️", skull: "💀", fire: "🔥", robot: "🤖", computer: "💻", brain: "🧠", eye: "👁️", heart: "❤️" };
+    const setText = (sel, v) => { if (v != null && v !== "") $$(sel, dw).forEach((el) => { el.textContent = String(v); }); };
+    const cdnImg = (el, url) => {
+      if (!el || !url) return;
+      const probe = new Image();
+      probe.onload = () => { el.src = url; };
+      probe.src = url;
+    };
+    let loaded = false;
+    async function loadDiscord() {
+      if (loaded) return;
+      loaded = true;
+      try {
+        const [inv, wid] = await Promise.all([
+          fetch("https://discord.com/api/v10/invites/M45WJhJgyc?with_counts=true").then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
+          fetch("https://discord.com/api/guilds/940431029037072416/widget.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        ]);
+        const g = inv.guild || {};
+        const prof = inv.profile || {};
+        const id = g.id;
+        setText("[data-dw-name]", g.name);
+        setText("[data-dw-desc]", g.description);
+        setText("[data-dw-members]", inv.approximate_member_count);
+        setText("[data-dw-online]", wid?.presence_count ?? inv.approximate_presence_count);
+        if (prof.tag) setText("[data-dw-tag]", prof.tag);
+        const anim = motionOn();
+        if (id && g.icon) cdnImg($("[data-dw-icon]", dw), `${CDN}/icons/${id}/${g.icon}.${g.icon.startsWith("a_") && anim ? "gif" : "webp"}?size=128`);
+        if (id && g.banner) cdnImg($("[data-dw-banner]", dw), `${CDN}/banners/${id}/${g.banner}.${g.banner.startsWith("a_") && anim ? "gif" : "webp"}?size=600`);
+        if (id && prof.badge_hash) cdnImg($("[data-dw-badge]", dw), `${CDN}/clan-badges/${id}/${prof.badge_hash}.png?size=32`);
+        if (Array.isArray(prof.traits) && prof.traits.length) {
+          const ul = $("[data-dw-traits]", dw);
+          ul.replaceChildren(...prof.traits.slice(0, 8).map((t) => {
+            const li = document.createElement("li");
+            const em = document.createElement("span");
+            em.setAttribute("aria-hidden", "true");
+            const n = t.emoji_name || "";
+            em.textContent = /^[a-z0-9_]+$/.test(n) ? (EMOJI[n] || "◆") : (n || "◆");
+            li.append(em, document.createTextNode(String(t.label || "").trim()));
+            return li;
+          }));
+        }
+        if (wid && Array.isArray(wid.members)) {
+          const people = $("[data-dw-people]", dw);
+          people.replaceChildren(...wid.members.slice(0, 60).map((m, j) => {
+            const li = document.createElement("li");
+            li.dataset.st = ["online", "idle", "dnd"].includes(m.status) ? m.status : "online";
+            if (motionOn()) { li.classList.add("in"); li.style.setProperty("--j", String(j)); }
+            const av = document.createElement("span");
+            av.className = "av";
+            const img = document.createElement("img");
+            img.alt = ""; img.width = 24; img.height = 24; img.loading = "lazy";
+            if (typeof m.avatar_url === "string" && m.avatar_url.startsWith(CDN + "/")) img.src = m.avatar_url;
+            av.append(img);
+            const nm = document.createElement("span");
+            nm.textContent = String(m.username || "?");
+            li.append(av, nm);
+            return li;
+          }));
+        }
+        if (wid && Array.isArray(wid.channels) && wid.channels.length) {
+          const v = $("[data-dw-voice]", dw);
+          v.replaceChildren(...[...wid.channels].sort((x, y) => x.position - y.position).map((ch) => {
+            const li = document.createElement("li");
+            li.textContent = String(ch.name || "");
+            return li;
+          }));
+        }
+        const src = $("[data-dw-src]", dw);
+        if (src) { src.textContent = src.dataset.lLive; src.classList.add("on"); }
+      } catch (e) { /* built-in data stays */ }
+    }
+    document.addEventListener("szmelc:tab", (e) => { if (e.detail === "discord") loadDiscord(); });
+    if (current && current.dataset.key === "discord") loadDiscord();
   }
 
   /* ---------------- copy ---------------- */
