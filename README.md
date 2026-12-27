@@ -2,7 +2,7 @@
 
 Single-viewport landing page of **Szmelc.INC** — independent, open-source, no-bloat technology.
 
-Seven sections, one screen: **Szmelc · Sernik · Projects · Systems · Discord · GitHub · About**.
+Six sections, one screen: **Szmelc · Sernik · Projects · Systems · Discord · About**. Live GitHub numbers sit in a strip at the bottom of Projects.
 Each tab has its own layout; a square ink block glides under the selected tab and panels enter with a
 direction-aware, staggered reveal. Terminal / CONVENTIONS.md look: monospace only, hard edges, hairlines,
 no rounded corners, no blur, no gradients.
@@ -67,7 +67,7 @@ Choices persist in `localStorage`.
 
 - Tabs follow the WAI-ARIA tabs pattern: roving `tabindex`, Arrow/Home/End navigation, `aria-selected`, hash
   links (`#panel-programs`); the language switch keeps the current section.
-- Keys `1`–`7` jump to a tab, `t` toggles dark/light. Both can be switched off in the Theme popover (WCAG 2.1.4).
+- Keys `1`–`6` jump to a tab, `t` toggles dark/light. Both can be switched off in the Theme popover (WCAG 2.1.4).
 - The ink block and the hover hairline are positioned from `offsetLeft`/`offsetWidth`.
 - Program filters (`All / CLI / AI / Security / Web / Fun`) show live counts, hide non-matching rows and announce the result.
 - Systems has a tabbed terminal (`try / install / arch / windows`); Copy copies only the commands.
