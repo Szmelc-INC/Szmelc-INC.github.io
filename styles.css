@@ -1190,6 +1190,16 @@ a.wiki:hover { color: var(--acc-l); border-bottom-style: solid; border-color: va
 .admins em { font-style: normal; color: var(--mute); font-size: 0.75rem; }
 .admins small { color: var(--acc-l); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .admins a:hover { background: var(--raise); padding-left: 0.625rem; }
+.admins small { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.125rem; }
+.admins .role-tag {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  padding: 0 0.375rem; border: 1px solid var(--line-3); background: var(--s1);
+  color: var(--head); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.12em; line-height: 1.5;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.role-tag::before { content: "["; color: var(--acc-l); font-weight: 400; }
+.role-tag::after { content: "]"; color: var(--acc-l); font-weight: 400; }
+.admins a:hover .role-tag { border-color: var(--acc-t); color: var(--acc-l); }
 .admins a:hover img, .crew a:hover img { filter: none; border-color: var(--acc-t); }
 .crew { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem 0.5rem; }
 .crew img { width: 2.5rem; height: 2.5rem; }
