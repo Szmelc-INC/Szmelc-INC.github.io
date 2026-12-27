@@ -138,5 +138,7 @@
   "footer.status": "niezależne · open source · zero bloatu",
   "aria.navIndicator": "Wskaźnik aktywnej sekcji",
   "aria.filterStatus": "Stan filtra programów",
-  "github.note": "Liczby odświeżają się z publicznego API GitHuba, gdy jest dostępne; przy limicie zostają wartości statyczne."
+  "github.note": "Liczby odświeżają się z publicznego API GitHuba, gdy jest dostępne; przy limicie zostają wartości statyczne.",
+  "theme.dark": "ciemny",
+  "theme.light": "jasny"
 }

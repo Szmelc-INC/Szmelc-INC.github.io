@@ -138,5 +138,7 @@
   "footer.status": "independent · open source · no bloat",
   "aria.navIndicator": "Active section indicator",
   "aria.filterStatus": "Program filter status",
-  "github.note": "Numbers refresh from the public GitHub API when available; static defaults stay when it is rate-limited."
+  "github.note": "Numbers refresh from the public GitHub API when available; static defaults stay when it is rate-limited.",
+  "theme.dark": "dark",
+  "theme.light": "light"
 }
