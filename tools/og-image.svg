@@ -5,24 +5,33 @@
   <rect width="1200" height="630" fill="#0b0b0b"/>
   <rect width="1200" height="630" fill="url(#g)"/>
   <rect width="1200" height="8" fill="#105c5c"/>
+<g transform="translate(930,150) scale(0.9)">
+    <g stroke="#3a3a3a" stroke-width="2"><line x1="270.0" y1="140.0" x2="296.0" y2="140.0"/><line x1="266.8" y1="179.3" x2="278.4" y2="182.4"/><line x1="249.9" y1="215.0" x2="272.4" y2="228.0"/><line x1="227.5" y1="247.5" x2="236.0" y2="256.0"/><line x1="195.0" y1="269.9" x2="208.0" y2="292.4"/><line x1="159.3" y1="286.8" x2="162.4" y2="298.4"/><line x1="120.0" y1="290.0" x2="120.0" y2="316.0"/><line x1="80.7" y1="286.8" x2="77.6" y2="298.4"/><line x1="45.0" y1="269.9" x2="32.0" y2="292.4"/><line x1="12.5" y1="247.5" x2="4.0" y2="256.0"/><line x1="-9.9" y1="215.0" x2="-32.4" y2="228.0"/><line x1="-26.8" y1="179.3" x2="-38.4" y2="182.4"/><line x1="-30.0" y1="140.0" x2="-56.0" y2="140.0"/><line x1="-26.8" y1="100.7" x2="-38.4" y2="97.6"/><line x1="-9.9" y1="65.0" x2="-32.4" y2="52.0"/><line x1="12.5" y1="32.5" x2="4.0" y2="24.0"/><line x1="45.0" y1="10.1" x2="32.0" y2="-12.4"/><line x1="80.7" y1="-6.8" x2="77.6" y2="-18.4"/><line x1="120.0" y1="-10.0" x2="120.0" y2="-36.0"/><line x1="159.3" y1="-6.8" x2="162.4" y2="-18.4"/><line x1="195.0" y1="10.1" x2="208.0" y2="-12.4"/><line x1="227.5" y1="32.5" x2="236.0" y2="24.0"/><line x1="249.9" y1="65.0" x2="272.4" y2="52.0"/><line x1="266.8" y1="100.7" x2="278.4" y2="97.6"/></g>
+    <polygon points="120,12 232,206 8,206" fill="#111" stroke="#1f8a8a" stroke-width="2.5"/>
+    <polygon points="120,36 211,194 29,194" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+    <line x1="56" y1="168" x2="184" y2="168" stroke="#262626"/><line x1="43" y1="181" x2="197" y2="181" stroke="#262626"/>
+    <polygon points="64,128 92,108 148,108 176,128 148,148 92,148" fill="#0b0b0b" stroke="#f4f4f4" stroke-width="2.5"/>
+    <polygon points="120,110 138,128 120,146 102,128" fill="#0f2e2e" stroke="#34a3a3" stroke-width="2"/>
+    <rect x="114" y="122" width="12" height="12" fill="#34a3a3"/>
+    <text x="120" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="4" fill="#7a7a7a">MMXXIII</text>
+  </g>
   <g font-family="JetBrains Mono, monospace">
     <rect x="72" y="64" width="56" height="56" fill="#105c5c"/>
     <rect x="128" y="70" width="6" height="56" fill="#3a3a3a"/><rect x="78" y="120" width="56" height="6" fill="#3a3a3a"/>
-    <text x="100" y="102" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" letter-spacing="-1">S/</text>
+    <g transform="translate(72,64) scale(0.875)"><polygon points="32,7 59,55 5,55" fill="none" stroke="#fff" stroke-width="4"/><polygon points="17,40 25,34 39,34 47,40 39,46 25,46" fill="none" stroke="#fff" stroke-width="3"/><polygon points="32,35 37,40 32,45 27,40" fill="#fff"/></g>
     <text x="152" y="90" font-size="26" font-weight="800" fill="#f4f4f4" letter-spacing="2">SZMELC.INC</text>
     <text x="152" y="116" font-size="15" fill="#9a9a9a" letter-spacing="3">INDEPENDENT TECHNOLOGY</text>
-    <rect x="890" y="72" width="238" height="44" fill="#105c5c"/>
-    <text x="1009" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" letter-spacing="2">[ 01 SZMELC ]</text>
-    <text x="72" y="214" font-size="18" font-weight="700" fill="#34a3a3" letter-spacing="4">—— INDEPENDENT TECHNOLOGY · POLAND · EST. 2023</text>
-    <text x="72" y="330" font-size="96" font-weight="800" fill="#4a4a4a">❯</text>
-    <text x="150" y="330" font-size="104" font-weight="800" fill="#f4f4f4" letter-spacing="-4">SMALL TOOLS.</text>
-    <text x="150" y="440" font-size="104" font-weight="800" fill="#34a3a3" letter-spacing="-4">NO BLOAT.</text>
-    <rect x="690" y="366" width="56" height="84" fill="#7fffd4"/>
+    
+    <text x="72" y="214" font-size="18" font-weight="700" fill="#34a3a3" letter-spacing="4">—— INDEPENDENT · OPEN SOURCE · NEVER FOR SALE</text>
+    <text x="72" y="330" font-size="80" font-weight="800" fill="#4a4a4a">❯</text>
+    <text x="150" y="330" font-size="84" font-weight="800" fill="#f4f4f4" letter-spacing="-3">BETTER. FASTER.</text>
+    <text x="150" y="425" font-size="84" font-weight="800" fill="#34a3a3" letter-spacing="-3">FREE.</text>
+    <rect x="418" y="363" width="46" height="68" fill="#7fffd4"/>
     <rect x="0" y="574" width="1200" height="56" fill="#0f0f0f"/>
     <rect x="0" y="574" width="1200" height="1" fill="#303030"/>
     <rect x="0" y="575" width="190" height="55" fill="#7fffd4"/>
     <text x="95" y="609" text-anchor="middle" font-size="18" font-weight="800" fill="#0b0b0b" letter-spacing="2">SZMELC</text>
     <text x="214" y="609" font-size="18" fill="#6e6e6e">~/szmelc-inc/<tspan fill="#e3e3e3">szmelc-inc.github.io</tspan></text>
-    <text x="1128" y="609" text-anchor="end" font-size="18" fill="#9a9a9a">open source · linux · no bloat</text>
+    <text x="1128" y="609" text-anchor="end" font-size="18" fill="#9a9a9a">no ads · no bloat · never for sale</text>
   </g>
 </svg>
