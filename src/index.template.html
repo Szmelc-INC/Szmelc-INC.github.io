@@ -296,12 +296,22 @@
         </header>
         <span class="visually-hidden" aria-live="polite" data-filter-status data-label="{{programs.count}}"></span>
 
-        <ul class="pjx" data-r data-pjx>
+        <div class="idx" data-r data-idx>
+          <nav class="pg" data-pg aria-label="{{programs.pages}}">
+            <button type="button" class="cb" data-pg-prev aria-label="{{programs.pagePrev}}">←</button>
+            <button type="button" class="cb" data-pg-next aria-label="{{programs.pageNext}}">→</button>
+            <p class="pg-r" data-pg-range aria-live="polite">01–24 / 64</p>
+            <span class="pg-dots" data-pg-dots aria-hidden="true"></span>
+          </nav>
+          <div class="pjw">
+            <ul class="pjx" data-pjx>
           {{PROJECTS_INDEX}}
-        </ul>
-        <div class="empty" data-programs-empty hidden>
-          <p>{{programs.empty}}</p>
-          <button class="btn" type="button" data-filter-clear>{{programs.clear}}</button>
+            </ul>
+            <div class="empty" data-programs-empty hidden>
+              <p>{{programs.empty}}</p>
+              <button class="btn" type="button" data-filter-clear>{{programs.clear}}</button>
+            </div>
+          </div>
         </div>
 
         <section class="car" id="car" data-r data-car aria-roledescription="carousel" aria-label="{{car.label}}"
@@ -309,16 +319,17 @@
           <div class="car-stage" data-car-stage aria-live="off"></div>
           <div class="car-rail"><span class="car-prog" data-car-prog></span><div class="car-dots" data-car-dots></div></div>
           <div class="car-body">
-            <p class="car-meta"><span class="car-ix" data-car-ix>01 / 21</span><span data-car-line></span><span class="car-stars" data-car-stars hidden></span></p>
-            <h3 class="car-name" data-car-name aria-live="polite">CONVENTIONS.md</h3>
+            <div class="car-top">
+              <h3 class="car-name" data-car-name aria-live="polite">CONVENTIONS.md</h3>
+              <p class="car-meta"><span class="car-ix" data-car-ix>01 / 64</span><span data-car-line></span><span class="car-stars" data-car-stars hidden></span></p>
+            </div>
             <p class="car-desc" data-car-desc></p>
-            <ul class="car-tags" data-car-tags></ul>
             <div class="car-ctl">
               <button type="button" class="cb" data-car-prev aria-label="{{car.prev}}">←</button>
               <button type="button" class="cb" data-car-rand aria-label="{{car.random}}">⤨</button>
               <button type="button" class="cb" data-car-next aria-label="{{car.next}}">→</button>
               <button type="button" class="cb" data-car-play aria-label="{{car.pause}}" aria-pressed="true">❚❚</button>
-              <span class="car-gap"></span>
+              <ul class="car-tags" data-car-tags></ul>
               <a class="btn btn-fill" data-car-gh href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">GitHub <span class="arr" aria-hidden="true">↗</span></a>
               <a class="btn" data-car-site href="#" target="_blank" rel="noopener noreferrer" hidden>{{car.site}} <span class="arr" aria-hidden="true">↗</span></a>
             </div>
