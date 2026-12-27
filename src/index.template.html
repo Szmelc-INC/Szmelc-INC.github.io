@@ -108,6 +108,7 @@
           <button class="tab" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="false" tabindex="-1" data-key="systems"><span class="tab-n" aria-hidden="true">04</span><span class="tab-l">{{nav.systems}}</span></button>
           <button class="tab" role="tab" id="tab-discord" aria-controls="panel-discord" aria-selected="false" tabindex="-1" data-key="discord"><span class="tab-n" aria-hidden="true">05</span><span class="tab-l">{{nav.discord}}</span></button>
           <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-key="about"><span class="tab-n" aria-hidden="true">06</span><span class="tab-l">{{nav.about}}</span></button>
+          <button class="tab" role="tab" id="tab-donate" aria-controls="panel-donate" aria-selected="false" tabindex="-1" data-key="donate"><span class="tab-n" aria-hidden="true">07</span><span class="tab-l">{{nav.donate}}</span></button>
         </div>
       </nav>
 
@@ -186,6 +187,7 @@
               </g>
               <g class="sigils" data-sigils></g>
             </svg>
+            <p class="cast-msg" data-cast hidden></p>
             <div class="sig-tip" data-sig-tip role="tooltip" id="sig-tip" hidden><b data-t-s></b><strong data-t-n></strong><p data-t-m></p><small data-t-u></small></div>
             <figcaption>{{szmelc.eyeCaption}}</figcaption>
             <script type="application/json" data-symbols>{{DATA_SYMBOLS}}</script>
@@ -203,6 +205,10 @@
 
       <!-- 02 SERNIK : portrait | bio | whoami -->
       <section class="panel p-sernik" id="panel-sernik" role="tabpanel" aria-labelledby="tab-sernik" hidden>
+        <div class="sn-switch" role="group" aria-label="{{stats.switch}}" data-sn-switch>
+          <button type="button" data-view="profile" aria-pressed="true">{{stats.profile}}</button>
+          <button type="button" data-view="stats" aria-pressed="false">{{stats.stats}}</button>
+        </div>
         <div class="me">
           <figure class="portrait" data-r>
             <img src="{{LANG_DIR}}assets/sernik.webp" width="460" height="460" alt="{{sernik.avatarAlt}}" decoding="async" />
@@ -255,6 +261,19 @@
             <li><a href="https://szmelc.com/" target="_blank" rel="noopener noreferrer"><span>szmelc.com</span><small>web</small><span class="arr" aria-hidden="true">↗</span></a></li>
           </ul>
         </aside>
+        <section class="sn-stats" data-sn-stats hidden aria-label="{{stats.stats}}"
+                 data-l-days="{{stats.days}}" data-l-contrib="{{stats.contribOn}}">
+          <header class="sn-hd">
+            <p class="kicker">{{stats.kicker}}</p>
+            <p class="sn-meta"><a class="link" href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer">github.com/sernik77 ↗</a> <span data-sn-since></span></p>
+          </header>
+          <dl class="sn-tiles" data-sn-tiles data-l-since="{{stats.since}}" data-l-snapshot="{{stats.snapshot}}"><div><dd data-k="total">0</dd><dt>{{stats.t.total}}</dt></div><div><dd data-k="commits">0</dd><dt>{{stats.t.commits}}</dt></div><div><dd data-k="prs">0</dd><dt>{{stats.t.prs}}</dt></div><div><dd data-k="issues">0</dd><dt>{{stats.t.issues}}</dt></div><div><dd data-k="repos">0</dd><dt>{{stats.t.repos}}</dt></div><div><dd data-k="streak">0</dd><dt>{{stats.t.streak}}</dt></div><div><dd data-k="longest">0</dd><dt>{{stats.t.longest}}</dt></div><div><dd data-k="best">0</dd><dt>{{stats.t.best}}</dt></div><div><dd data-k="followers">0</dd><dt>{{stats.t.followers}}</dt></div><div><dd data-k="stars">0</dd><dt>{{stats.t.stars}}</dt></div></dl>
+          <figure class="sn-box sn-heat"><figcaption>{{stats.calendar}} <span data-sn-total></span></figcaption><div class="sn-heat-wrap" data-sn-heat></div><div class="sn-tip" data-sn-tip hidden></div></figure>
+          <figure class="sn-box"><figcaption>{{stats.rhythm}}</figcaption><div data-sn-wave></div></figure>
+          <figure class="sn-box"><figcaption>{{stats.weekday}}</figcaption><div class="sn-wd" data-sn-wd></div></figure>
+          <figure class="sn-box"><figcaption>{{stats.langs}}</figcaption><div data-sn-langs></div></figure>
+          <script type="application/json" data-ghstats>{{DATA_GHSTATS}}</script>
+        </section>
       </section>
 
       <!-- 03 PROJECTS : index | carousel with auto-gallery -->
@@ -559,6 +578,52 @@
           </ul>
         </aside>
       </section>
+      <!-- 07 DONATE : pledge + counter + hire | ways to give | goals -->
+      <section class="panel p-donate" id="panel-donate" role="tabpanel" aria-labelledby="tab-donate" hidden>
+        <div class="dn-pledge">
+          <p class="kicker" data-r>{{donate.kicker}}</p>
+          <h2 class="title" data-r>{{donate.title}}</h2>
+          <p class="sub" data-r>{{donate.p1}}</p>
+          <p class="sub" data-r>{{donate.p2}}</p>
+          <div class="dn-counter" data-r>
+            <span class="dn-cur" data-dn-cur>$</span><b data-dn-raised>0</b>
+            <p>{{donate.raised}}<small data-dn-updated></small></p>
+          </div>
+          <div class="dn-hire" data-r>
+            <h3>{{donate.hireTitle}}</h3>
+            <p>{{donate.hireText}}</p>
+            <div class="actions">
+              <a class="btn btn-fill" href="mailto:eval.atob@gmail.com?subject=Commission%20%2F%20Szmelc">{{donate.hireCta}} <span class="arr" aria-hidden="true">→</span></a>
+              <button class="btn" type="button" data-copy="sx66" data-label="Discord: sx66" data-done="{{systems.copied}}"><em>Discord: sx66</em></button>
+            </div>
+          </div>
+        </div>
+
+        <section class="dn-ways" data-r aria-labelledby="dn-ways-t">
+          <h3 class="label first" id="dn-ways-t">{{donate.waysTitle}}</h3>
+          <ul class="ways" data-dn-ways>
+            <li data-way="patronite"><span class="way-ico" aria-hidden="true">P</span><div><b>Patronite</b><small>{{donate.patronite}}</small></div><a class="btn" data-way-link href="#" target="_blank" rel="noopener noreferrer" hidden>{{donate.open}} <span class="arr" aria-hidden="true">↗</span></a><em class="soon" data-way-soon>{{donate.soon}}</em></li>
+            <li data-way="kofi"><span class="way-ico" aria-hidden="true">K</span><div><b>Ko-fi</b><small>{{donate.kofi}}</small></div><a class="btn" data-way-link href="#" target="_blank" rel="noopener noreferrer" hidden>{{donate.open}} <span class="arr" aria-hidden="true">↗</span></a><em class="soon" data-way-soon>{{donate.soon}}</em></li>
+            <li data-way="bank" class="way-bank"><span class="way-ico" aria-hidden="true">$</span><div><b>{{donate.bankTitle}}</b><small>{{donate.bank}}</small></div><em class="soon" data-way-soon>{{donate.soon}}</em>
+              <dl class="bank" data-bank hidden data-l-holder="{{donate.bankHolder}}" data-l-iban="{{donate.bankIban}}" data-l-swift="{{donate.bankSwift}}" data-l-title="{{donate.bankRef}}" data-l-copy="{{systems.copy}}" data-l-done="{{systems.copied}}"></dl></li>
+          </ul>
+          <p class="dn-note">{{donate.soonNote}}</p>
+          <h3 class="label">{{donate.sponsorsTitle}}</h3>
+          <div class="dn-sponsors" data-dn-sponsors><p>{{donate.sponsorsEmpty}}</p><a class="link" href="mailto:szmelcinc@gmail.com?subject=Sponsoring%20Szmelc">{{donate.sponsorsCta}} →</a></div>
+        </section>
+
+        <section class="dn-goals" data-r aria-labelledby="dn-goals-t">
+          <h3 class="label first" id="dn-goals-t">{{donate.goalsTitle}}</h3>
+          <ul class="goals" data-dn-goals data-l-month="{{donate.perMonth}}" data-l-of="{{donate.of}}">
+            <li data-goal="ram"><b>{{donate.g.ram}}</b><small>{{donate.g.ramDesc}}</small><span class="bar"><i></i></span><p class="gv"></p></li>
+            <li data-goal="gpu"><b>{{donate.g.gpu}}</b><small>{{donate.g.gpuDesc}}</small><span class="bar"><i></i></span><p class="gv"></p></li>
+            <li data-goal="claude"><b>{{donate.g.claude}}</b><small>{{donate.g.claudeDesc}}</small><span class="bar"><i></i></span><p class="gv"></p></li>
+          </ul>
+          <p class="dn-note">{{donate.goalsNote}}</p>
+        </section>
+        <script type="application/json" data-donate>{{DATA_DONATE}}</script>
+      </section>
+
     </main>
 
     <!-- ================= STATUS LINE ================= -->

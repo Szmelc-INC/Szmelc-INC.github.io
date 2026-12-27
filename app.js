@@ -65,6 +65,32 @@
       ok: () => { tone({ f: 880, t: 0.07, type: "triangle", vol: 0.025 }); tone({ f: 1318.5, t: 0.11, type: "triangle", vol: 0.022, delay: 0.07 }); },
       whoosh: (dir = 1) => noise(dir > 0 ? { from: 500, to: 2600 } : { from: 2600, to: 500 }),
       toggle: (v) => tone({ f: v ? 990 : 560, f2: v ? 1320 : 420, t: 0.06, type: "triangle", vol: 0.022 }),
+      note: (f) => { tone({ f, t: 0.9, vol: 0.03 }); tone({ f: f * 2, t: 0.5, type: "triangle", vol: 0.008, delay: 0.004 }); },
+      fizzle: () => tone({ f: 330, f2: 110, t: 0.35, type: "sawtooth", vol: 0.012 }),
+      fanfare: (notes) => notes.forEach((f, i) => { tone({ f, t: 0.7, vol: 0.026, delay: i * 0.11 }); tone({ f: f * 1.5, t: 0.6, type: "triangle", vol: 0.01, delay: i * 0.11 + 0.02 }); }),
+      // A low, fundamental hum. level 0..1; it only sounds once audio is unlocked by a click.
+      drone: (() => {
+        let nodes = null;
+        return (level) => {
+          const c = ready();
+          if (!c) { if (nodes) nodes.g.gain.setTargetAtTime(0, ctx.currentTime, 0.2); return; }
+          if (!nodes) {
+            const g = c.createGain(); g.gain.value = 0;
+            const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 240; lp.Q.value = 0.7;
+            const lfo = c.createOscillator(), lfoG = c.createGain(); lfo.frequency.value = 0.27; lfoG.gain.value = 0.35;
+            const wob = c.createGain(); wob.gain.value = 1;
+            lfo.connect(lfoG).connect(wob.gain);
+            [[55, "sine", 1], [82.41, "sine", 0.55], [110.6, "triangle", 0.25], [54.6, "sine", 0.6]].forEach(([f, type, v]) => {
+              const o = c.createOscillator(), og = c.createGain(); o.type = type; o.frequency.value = f; og.gain.value = v;
+              o.connect(og).connect(lp); o.start();
+            });
+            lp.connect(wob).connect(g).connect(master); lfo.start();
+            nodes = { g, lp };
+          }
+          nodes.g.gain.setTargetAtTime(Math.max(0, Math.min(1, level)) * 0.05, c.currentTime, 0.35);
+          nodes.lp.frequency.setTargetAtTime(180 + level * 420, c.currentTime, 0.4);
+        };
+      })(),
     };
   })();
 
@@ -287,6 +313,19 @@
 
     // Seals: one per symbol on a ring around the triangle; hover or focus stops the ring and explains.
     const R = 162, CX = 120, CY = 140;
+    // No purple: teal, aqua, mint, green, lime, yellow, amber, orange, red, coral, rose, sky, cyan, blue, steel, gold, white.
+    const SEAL_COLORS = ["#2fd4c4", "#7fffd4", "#9cf5b8", "#4ade80", "#bef264", "#fde047", "#fbbf24", "#fb923c", "#f87171", "#ff8f7a", "#fb7185", "#7dd3fc", "#22d3ee", "#60a5fa", "#94a3b8", "#e3c16f", "#f4f4f4"];
+    // A minor pentatonic, low to high: every seal has its own note.
+    const NOTES = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093];
+    const YT = "https://www.youtube.com/watch?v=";
+    const COMBOS = [
+      { seq: ["∞", "0", "∞"], id: "QHc3LWZcHi0", title: "AlgoRytmy — Nieskończoność i zero" },
+      { seq: ["Ψ", "∫", "Ψ"], id: "AzGHUTuEFW8", title: "AlgoRytmy — Fale Prawdopodobieństwa" },
+      { seq: ["Σ", "λ", "Ψ"], id: "3vRO3TSjrxc", title: "AlgoRytmy — Superpozycja" },
+      { seq: ["Σ", "∫", "∂", "∇"], id: "LoZFi-R0xvE", title: "AlgoRytmy — Matematyka" },
+      { seq: ["Δ", "Δ"], id: "KgrNmv6FySA", title: "AlgoRytmy — Delta-V" },
+    ];
+    let seq = [], seqTimer = 0;
     const seals = symbols.map((sym, i) => {
       const g = document.createElementNS(SVGNS, "g");
       g.setAttribute("class", "sig");
@@ -301,8 +340,8 @@
       tx.setAttribute("class", "sig-t");
       tx.setAttribute("text-anchor", "middle");
       tx.setAttribute("dominant-baseline", "central");
-      tx.setAttribute("filter", "url(#aura)");
       tx.textContent = sym.s;
+      g.style.setProperty("--c", SEAL_COLORS[i % SEAL_COLORS.length]);
       g.append(hit, tx);
       sigG.appendChild(g);
       return { g, sym, base: (i / symbols.length) * Math.PI * 2 };
@@ -342,9 +381,46 @@
       o.g.addEventListener("pointerleave", () => hideTip(o));
       o.g.addEventListener("focus", () => showTip(o));
       o.g.addEventListener("blur", () => hideTip(o));
-      o.g.addEventListener("click", () => (active === o ? hideTip(o) : showTip(o)));
+      o.g.addEventListener("click", () => cast(o));
+      o.g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cast(o); } });
       o.g.addEventListener("keydown", (e) => { if (e.key === "Escape") { hideTip(o); o.g.blur(); } });
     });
+
+    const lit = new Set();
+    const clearLit = () => { lit.forEach((o) => o.g.classList.remove("lit")); lit.clear(); seq = []; };
+    const isPrefix = (s) => COMBOS.some((c) => s.every((x, k) => c.seq[k] === x));
+    const cast = (o) => {
+      clearTimeout(seqTimer);
+      const i = seals.indexOf(o);
+      sfx.note(NOTES[i % NOTES.length]);
+      buzz(10, null);
+      seq.push(o.sym.s);
+      if (!isPrefix(seq)) {                       // broken spell: fizzle, keep the last seal if it starts a new one
+        sfx.fizzle();
+        lit.forEach((x) => { if (x !== o) x.g.classList.remove("lit"); });
+        [...lit].forEach((x) => { if (x !== o) lit.delete(x); });
+        seq = isPrefix([o.sym.s]) ? [o.sym.s] : [];
+      }
+      o.g.classList.add("lit"); lit.add(o);
+      if (!seq.length) { setTimeout(() => { if (!seq.length) { o.g.classList.remove("lit"); lit.delete(o); } }, 500); return; }
+      const hit = COMBOS.find((c) => c.seq.length === seq.length && c.seq.every((x, k) => x === seq[k]));
+      if (hit) {
+        window.open(YT + hit.id, "_blank", "noopener");   // must run inside the click
+        sfx.fanfare(hit.seq.map((s) => NOTES[symbols.findIndex((x) => x.s === s)] || 440));
+        eye.classList.remove("cast"); void eye.offsetWidth; eye.classList.add("cast");
+        const box = $("[data-cast]", eye);
+        if (box) { box.textContent = "▶ " + hit.title; box.hidden = false; clearTimeout(box._t); box._t = setTimeout(() => { box.hidden = true; }, 4200); }
+        announce(hit.title);
+        setTimeout(clearLit, 1600);
+        return;
+      }
+      seqTimer = setTimeout(clearLit, 6000);       // an unfinished spell fades after a while
+    };
+
+    // The drone: closer to the eye, and longer, means louder and brighter.
+    let dwell = 0, prox = 0, ptrX = -1e4, ptrY = -1e4;
+    window.addEventListener("pointermove", (e) => { ptrX = e.clientX; ptrY = e.clientY; }, { passive: true });
+    document.addEventListener("pointerleave", () => { ptrX = ptrY = -1e4; });
 
     let last = performance.now();
     const frame = (now) => {
@@ -358,6 +434,14 @@
           drawTess(now);
         }
         placeSeals();
+        const r = eye.getBoundingClientRect();
+        const d = Math.hypot(ptrX - (r.left + r.width / 2), ptrY - (r.top + r.height * 0.45));
+        prox = Math.max(0, Math.min(1, 1 - d / (r.width * 0.62)));
+        dwell = prox > 0.45 ? Math.min(1, dwell + dt / 6000) : Math.max(0, dwell - dt / 2500);
+        sfx.drone(prox * prox * (0.35 + 0.65 * dwell));
+        eye.style.setProperty("--power", (prox * (0.4 + 0.6 * dwell)).toFixed(3));
+      } else {
+        sfx.drone(0);
       }
       requestAnimationFrame(frame);
     };
@@ -563,7 +647,7 @@
       if (m.dvd) { const f = el("div", "fr fr-dvd"); const b = el("span", "dvd-box"); b.append(el("span", "dvd", "DVD")); f.append(b); return f; }
       return el("div", "fr");
     };
-    const durationOf = (m) => m.term ? 1400 + (m.term.length * 28) + (m.out || "").split("\n").length * 140 + 2600 : m.dvd ? 6000 : m.ascii ? 4200 : m.card ? 3000 : 4200;
+    const durationOf = (m, f) => f && f.roll ? f.roll + 1800 : m.term ? 1400 + (m.term.length * 28) + (m.out || "").split("\n").length * 140 + 2600 : m.dvd ? 6000 : m.ascii ? 4200 : m.card ? 3000 : 4200;
 
     const typeTerm = (f) => {
       clearTimeout(typeTimer);
@@ -595,6 +679,23 @@
       typeCmd();
     };
 
+    // Images fill the width; a tall one rolls slowly from top to bottom, like end credits.
+    const rollImage = (f) => {
+      const im = $("img", f.el);
+      if (!im || !f.el.classList.contains("on")) return;
+      f.anim?.cancel();
+      const over = im.offsetHeight - f.el.clientHeight;
+      im.classList.toggle("short", over <= 0);
+      if (over > 8 && motionOn()) {
+        const ms = Math.min(12000, Math.max(4000, (over / 26) * 1000));
+        f.roll = ms + 1400;
+        f.anim = im.animate([{ transform: "translateY(0)" }, { transform: "translateY(0)", offset: 0.12 }, { transform: `translateY(${-over}px)`, offset: 0.92 }, { transform: `translateY(${-over}px)` }],
+          { duration: f.roll, easing: "linear", fill: "forwards" });
+      } else {
+        f.roll = 0;
+      }
+      if (frames[fi] === f) schedule();
+    };
     const showFrame = (k, animate = true) => {
       clearTimeout(timer);
       if (!frames.length) return;
@@ -606,7 +707,12 @@
         if (on) {
           TRANS.forEach((t) => f.el.classList.remove("t-" + t));
           if (animate && motionOn()) { void f.el.offsetWidth; f.el.classList.add("t-" + TRANS[tcount++ % TRANS.length]); }
-          const im = $("img", f.el); if (im && !im.src) im.src = im.dataset.src;
+          const im = $("img", f.el);
+          if (im) {
+            if (!im.src) im.src = im.dataset.src;
+            const prep = () => rollImage(f);
+            if (im.complete && im.naturalWidth) prep(); else im.onload = prep;
+          }
           if (f.m.term) typeTerm(f.el);
         }
       });
@@ -619,7 +725,7 @@
       clearTimeout(timer);
       prog.style.transition = "none"; prog.style.transform = "scaleX(0)";
       if (!playing || hold || !motionOn() || car.offsetParent === null) return;
-      const d = durationOf(frames[fi].m);
+      const d = durationOf(frames[fi].m, frames[fi]);
       void prog.offsetWidth;
       prog.style.transition = `transform ${d}ms linear`; prog.style.transform = "scaleX(1)";
       timer = setTimeout(() => {
@@ -746,6 +852,111 @@
       else if (e.key === "ArrowLeft") n = ttabs[(i - 1 + ttabs.length) % ttabs.length];
       if (n) { e.preventDefault(); pick(n, true); }
     });
+  }
+
+  /* ---------------- Sernik: profile / GitHub stats switch and visualizations ---------------- */
+  const snPanel = $("#panel-sernik");
+  const snStats = $("[data-sn-stats]");
+  if (snPanel && snStats) {
+    let G = null;
+    try { G = JSON.parse($("[data-ghstats]", snStats).textContent); } catch (e) {}
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const lang = root.lang || "en";
+    const nf = new Intl.NumberFormat(lang);
+    const df = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric" });
+    const mk = (tag, attrs = {}) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+    let drawn = false;
+    const draw = () => {
+      if (drawn || !G) return;
+      drawn = true;
+      const tl = $("[data-sn-tiles]", snStats);
+      const vals = { total: G.total, commits: G.commits, prs: G.prs, issues: G.issues, repos: G.contributedRepos, streak: G.currentStreak, longest: G.longestStreak, best: G.bestDay.count, followers: G.followers, stars: G.stars };
+      $$("[data-k]", tl).forEach((el, i) => {
+        const v = vals[el.dataset.k] ?? 0;
+        if (!motionOn()) { el.textContent = nf.format(v); return; }
+        const t0 = performance.now() + i * 60, dur = 900;
+        const step = (now) => { const p = Math.max(0, Math.min(1, (now - t0) / dur)); el.textContent = nf.format(Math.round(v * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      });
+      $("[data-sn-since]", snStats).textContent = `· ${tl.dataset.lSince} ${G.since} · ${tl.dataset.lSnapshot} ${G.generated}`;
+      $("[data-sn-total]", snStats).textContent = `· ${nf.format(G.total)}`;
+
+      // contribution calendar: weeks as columns, Monday on top
+      const days = G.days.map(([d, c]) => ({ d, c }));
+      const first = new Date(days[0].d + "T00:00:00");
+      const offset = (first.getDay() + 6) % 7;
+      const cells = Array(offset).fill(null).concat(days);
+      const weeks = Math.ceil(cells.length / 7), S = 11, GAP = 2;
+      const nz = days.map((x) => x.c).filter(Boolean).sort((a, b) => a - b);
+      const q = (p) => nz.length ? nz[Math.min(nz.length - 1, Math.floor(p * nz.length))] : 1;
+      const cuts = [q(0.25), q(0.5), q(0.75), q(0.93)];
+      const level = (c) => c === 0 ? 0 : 1 + cuts.filter((x) => c > x).length;
+      const svg = mk("svg", { viewBox: `0 0 ${weeks * (S + GAP)} ${7 * (S + GAP)}`, class: "heat", role: "img" });
+      cells.forEach((x, i) => {
+        if (!x) return;
+        const w = Math.floor(i / 7), dday = i % 7;
+        const r = mk("rect", { x: w * (S + GAP), y: dday * (S + GAP), width: S, height: S, class: "l" + level(x.c) });
+        r.style.setProperty("--d", `${w * 12}ms`);
+        r.dataset.d = x.d; r.dataset.c = x.c;
+        svg.appendChild(r);
+      });
+      const heat = $("[data-sn-heat]", snStats); heat.appendChild(svg);
+      const tip = $("[data-sn-tip]", snStats);
+      svg.addEventListener("pointerover", (e) => {
+        const r = e.target.closest("rect"); if (!r) return;
+        tip.textContent = `${nf.format(+r.dataset.c)} ${snStats.dataset.lContrib} ${df.format(new Date(r.dataset.d + "T00:00:00"))}`;
+        tip.hidden = false;
+        const fr = heat.getBoundingClientRect(), rr = r.getBoundingClientRect();
+        tip.style.left = `${Math.max(0, Math.min(fr.width - tip.offsetWidth, rr.left - fr.left - tip.offsetWidth / 2))}px`;
+        tip.style.top = `${rr.top - fr.top - tip.offsetHeight - 6}px`;
+      });
+      svg.addEventListener("pointerleave", () => { tip.hidden = true; });
+
+      // weekly rhythm: a stepped waveform with a hatched fill
+      const wk = []; for (let i = 0; i < cells.length; i += 7) wk.push(cells.slice(i, i + 7).reduce((s, x) => s + (x ? x.c : 0), 0));
+      const W = 300, H = 90, mx = Math.max(...wk, 1), bw = W / wk.length;
+      let dpath = `M0 ${H}`;
+      wk.forEach((v, i) => { const y = H - (v / mx) * (H - 6); dpath += ` L${(i * bw).toFixed(1)} ${y.toFixed(1)} L${((i + 1) * bw).toFixed(1)} ${y.toFixed(1)}`; });
+      const wsvg = mk("svg", { viewBox: `0 0 ${W} ${H}`, class: "wave", preserveAspectRatio: "none" });
+      const defs = mk("defs"); const pat = mk("pattern", { id: "hatch", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+      pat.appendChild(mk("line", { x1: 0, y1: 0, x2: 0, y2: 4, class: "hatch" })); defs.appendChild(pat); wsvg.appendChild(defs);
+      wsvg.appendChild(mk("path", { d: dpath + ` L${W} ${H} Z`, class: "wave-fill" }));
+      wsvg.appendChild(mk("path", { d: dpath.replace(/^M0 \d+ L/, "M"), class: "wave-line" }));
+      const lastY = H - (wk[wk.length - 1] / mx) * (H - 6);
+      wsvg.appendChild(mk("rect", { x: W - 5, y: lastY - 2.5, width: 5, height: 5, class: "wave-dot" }));
+      $("[data-sn-wave]", snStats).appendChild(wsvg);
+
+      // weekday bars
+      const names = snStats.dataset.lDays.split(","), wmx = Math.max(...G.weekday, 1);
+      $("[data-sn-wd]", snStats).replaceChildren(...G.weekday.map((v, i) => {
+        const col = document.createElement("div"); col.className = "wd";
+        const bar = document.createElement("i"); bar.style.setProperty("--v", (v / wmx).toFixed(3)); bar.style.setProperty("--d", `${i * 60}ms`); bar.title = nf.format(v);
+        const lab = document.createElement("span"); lab.textContent = names[i] || "";
+        const num = document.createElement("b"); num.textContent = nf.format(v);
+        col.append(num, bar, lab); return col;
+      }));
+
+      // languages: one stacked bar plus a legend
+      const tot = G.langs.reduce((s, [, n]) => s + n, 0) || 1;
+      const COLORS = ["#2fd4c4", "#7fffd4", "#fbbf24", "#60a5fa", "#f87171", "#9cf5b8", "#e3c16f", "#94a3b8"];
+      const stack = document.createElement("div"); stack.className = "lang-stack";
+      const legend = document.createElement("ul"); legend.className = "lang-legend";
+      G.langs.forEach(([n, c], i) => {
+        const seg = document.createElement("i"); seg.style.flex = String(c); seg.style.background = COLORS[i % COLORS.length]; seg.title = `${n}: ${c}`; stack.appendChild(seg);
+        const li = document.createElement("li"); const sw = document.createElement("i"); sw.style.background = COLORS[i % COLORS.length];
+        li.append(sw, document.createTextNode(`${n} `)); const b = document.createElement("b"); b.textContent = `${Math.round((c / tot) * 100)}%`; li.append(b); legend.appendChild(li);
+      });
+      $("[data-sn-langs]", snStats).replaceChildren(stack, legend);
+    };
+    const sw = $("[data-sn-switch]", snPanel);
+    const setView = (v) => {
+      const stats = v === "stats";
+      snPanel.classList.toggle("show-stats", stats);
+      snStats.hidden = !stats;
+      $$("button", sw).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+      if (stats) { draw(); if (motionOn()) { snStats.classList.remove("enter"); void snStats.offsetWidth; snStats.classList.add("enter"); } }
+    };
+    sw.addEventListener("click", (e) => { const b = e.target.closest("button[data-view]"); if (b) { setView(b.dataset.view); buzz(6, null); sfx.toggle(b.dataset.view === "stats"); } });
   }
 
   /* ---------------- Discord widget: tabs + live data (invite API + widget.json, CORS-enabled) ---------------- */
@@ -886,6 +1097,54 @@
     };
     document.addEventListener("szmelc:tab", (e) => { if (e.detail === "discord") loadDu(); });
     if (current && current.dataset.key === "discord") loadDu();
+  }
+
+  /* ---------------- Support tab: counter, channels, goals from src/donate.json ---------------- */
+  const dn = $("#panel-donate");
+  if (dn) {
+    let D = null;
+    try { D = JSON.parse($("[data-donate]", dn).textContent); } catch (e) {}
+    if (D) {
+      const lang = root.lang || "en";
+      const money = new Intl.NumberFormat(lang, { style: "currency", currency: D.currency || "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
+      const parts = money.formatToParts(0);
+      $("[data-dn-cur]", dn).textContent = (parts.find((p) => p.type === "currency") || { value: "$" }).value;
+      const raisedEl = $("[data-dn-raised]", dn);
+      raisedEl.textContent = new Intl.NumberFormat(lang).format(D.raised || 0);
+      $("[data-dn-updated]", dn).textContent = D.updated ? ` · ${D.updated}` : "";
+      $$("[data-way]", dn).forEach((li) => {
+        const k = li.dataset.way;
+        if (k === "bank") {
+          const b = D.bank || {}, dl = $("[data-bank]", li);
+          if (b.iban) {
+            const rows = [["holder", b.holder], ["iban", b.iban], ["swift", b.swift], ["title", b.title]].filter(([, v]) => v);
+            dl.replaceChildren(...rows.flatMap(([key, v]) => {
+              const dt = document.createElement("dt"); dt.textContent = dl.dataset["l" + key[0].toUpperCase() + key.slice(1)] || key;
+              const dd = document.createElement("dd");
+              const btn = document.createElement("button"); btn.type = "button"; btn.dataset.copy = v; btn.dataset.label = v; btn.dataset.done = dl.dataset.lDone;
+              const em = document.createElement("em"); em.textContent = v; btn.append(em); dd.append(btn);
+              return [dt, dd];
+            }));
+            dl.hidden = false; $("[data-way-soon]", li).hidden = true; li.classList.add("ready");
+          }
+          return;
+        }
+        const url = (D.links || {})[k];
+        if (url && /^https:\/\//.test(url)) {
+          const a = $("[data-way-link]", li); a.href = url; a.hidden = false;
+          $("[data-way-soon]", li).hidden = true; li.classList.add("ready");
+        }
+      });
+      const gl = $("[data-dn-goals]", dn);
+      (D.goals || []).forEach((g) => {
+        const li = $(`[data-goal="${g.id}"]`, gl); if (!li) return;
+        const pct = g.target ? Math.min(100, (g.raised / g.target) * 100) : 0;
+        li.style.setProperty("--p", `${pct}%`);
+        $(".gv", li).textContent = `${money.format(g.raised || 0)} ${gl.dataset.lOf} ${money.format(g.target)}${g.monthly ? " " + gl.dataset.lMonth : ""} · ${Math.round(pct)}%`;
+      });
+      const pulse = () => { if (motionOn()) { dn.classList.remove("count"); void dn.offsetWidth; dn.classList.add("count"); } };
+      document.addEventListener("szmelc:tab", (e) => { if (e.detail === "donate") pulse(); });
+    }
   }
 
   /* ---------------- copy ---------------- */

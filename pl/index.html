@@ -37,7 +37,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180" />
-  <link rel="stylesheet" href="../styles.css?v=480a7c90fc" />
+  <link rel="stylesheet" href="../styles.css?v=396d97c78d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -108,6 +108,7 @@
           <button class="tab" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="false" tabindex="-1" data-key="systems"><span class="tab-n" aria-hidden="true">04</span><span class="tab-l">Systemy</span></button>
           <button class="tab" role="tab" id="tab-discord" aria-controls="panel-discord" aria-selected="false" tabindex="-1" data-key="discord"><span class="tab-n" aria-hidden="true">05</span><span class="tab-l">Discord</span></button>
           <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-key="about"><span class="tab-n" aria-hidden="true">06</span><span class="tab-l">O nas</span></button>
+          <button class="tab" role="tab" id="tab-donate" aria-controls="panel-donate" aria-selected="false" tabindex="-1" data-key="donate"><span class="tab-n" aria-hidden="true">07</span><span class="tab-l">Wesprzyj</span></button>
         </div>
       </nav>
 
@@ -144,7 +145,7 @@
       <div class="toggles">
         <label class="tg"><span>Ruch</span><input type="checkbox" role="switch" data-set-motion /><em data-on="włączony" data-off="ograniczony"></em></label>
         <label class="tg"><span>Dźwięk (m)</span><input type="checkbox" role="switch" data-set-sound /><em data-on="włączony" data-off="wyciszony"></em></label>
-        <label class="tg"><span>Klawisze 1–6, t</span><input type="checkbox" role="switch" data-set-keys /><em data-on="włączone" data-off="wyłączone"></em></label>
+        <label class="tg"><span>Klawisze 1–7, t, m</span><input type="checkbox" role="switch" data-set-keys /><em data-on="włączone" data-off="wyłączone"></em></label>
       </div>
     </div>
 
@@ -186,9 +187,10 @@
               </g>
               <g class="sigils" data-sigils></g>
             </svg>
+            <p class="cast-msg" data-cast hidden></p>
             <div class="sig-tip" data-sig-tip role="tooltip" id="sig-tip" hidden><b data-t-s></b><strong data-t-n></strong><p data-t-m></p><small data-t-u></small></div>
             <figcaption>Novus ordo szmelclorum</figcaption>
-            <script type="application/json" data-symbols>[{"s":"Δ","n":"Delta","m":"Zmiana lub różnica: Δx = x₂ − x₁. Także operator Laplace'a i wyróżnik trójmianu kwadratowego.","u":"Analiza, fizyka, metody numeryczne, finanse (delta opcji)."},{"s":"Ψ","n":"Psi","m":"Funkcja falowa układu kwantowego; |Ψ|² to gęstość prawdopodobieństwa.","u":"Mechanika kwantowa, równanie Schrödingera."},{"s":"φ","n":"Fi","m":"Złoty podział, (1 + √5) / 2 ≈ 1,618. Także funkcja Eulera i kąt we współrzędnych biegunowych.","u":"Geometria, teoria liczb, kryptografia (RSA używa φ(n))."},{"s":"η","n":"Eta","m":"Sprawność, lepkość i learning rate: wielkość kroku w spadku gradientu.","u":"Uczenie maszynowe, termodynamika, mechanika płynów."},{"s":"Σ","n":"Sigma (suma)","m":"Sumuje ciąg wyrazów: Σ aᵢ. Mała σ to odchylenie standardowe.","u":"Szeregi, statystyka, każda pętla, która coś zlicza."},{"s":"∫","n":"Całka","m":"Akumuluje wielkość na przedziale: pole pod wykresem, odwrotność różniczkowania.","u":"Fizyka, rachunek prawdopodobieństwa, przetwarzanie sygnałów."},{"s":"∂","n":"Pochodna cząstkowa","m":"Jak zmienia się funkcja, gdy rusza się tylko jedna z jej zmiennych.","u":"Analiza wielu zmiennych, równania różniczkowe cząstkowe, backpropagation."},{"s":"∇","n":"Nabla","m":"Gradient: wektor wskazujący kierunek najszybszego wzrostu funkcji. Także dywergencja i rotacja.","u":"Optymalizacja, elektromagnetyzm, spadek gradientu."},{"s":"π","n":"Pi","m":"Stosunek obwodu okręgu do jego średnicy, ≈ 3,14159; liczba niewymierna i przestępna.","u":"Geometria, analiza Fouriera, rachunek prawdopodobieństwa (rozkład normalny)."},{"s":"∞","n":"Nieskończoność","m":"Brak ograniczenia: granice rosnące bez końca, szeregi bez ostatniego wyrazu.","u":"Analiza, teoria mnogości, definicja granicy."},{"s":"ℵ","n":"Alef","m":"Moce zbiorów nieskończonych: ℵ₀ to moc liczb naturalnych, a niektóre nieskończoności są większe.","u":"Teoria mnogości, logika, przekątna Cantora."},{"s":"λ","n":"Lambda","m":"Wartość własna, długość fali, stała rozpadu albo funkcja anonimowa w rachunku lambda.","u":"Algebra liniowa, fizyka, programowanie funkcyjne."},{"s":"ε","n":"Epsilon","m":"Dowolnie mała liczba dodatnia: serce definicji granicy ε–δ.","u":"Analiza, precyzja numeryczna, prywatność różnicowa."},{"s":"ζ","n":"Dzeta","m":"Funkcja dzeta Riemanna ζ(s) = Σ 1/nˢ; położenie jej zer to hipoteza Riemanna.","u":"Teoria liczb, rozkład liczb pierwszych."},{"s":"Ω","n":"Omega","m":"Przestrzeń zdarzeń, om albo dolne ograniczenie wzrostu w notacji Ω.","u":"Rachunek prawdopodobieństwa, elektronika, analiza algorytmów."},{"s":"∃","n":"Istnieje","m":"Kwantyfikator egzystencjalny: co najmniej jeden obiekt spełnia zdanie.","u":"Logika, dowody, teoria typów."}]</script>
+            <script type="application/json" data-symbols>[{"s":"Δ","n":"Delta","m":"Zmiana lub różnica: Δx = x₂ − x₁. Także operator Laplace'a i wyróżnik trójmianu kwadratowego.","u":"Analiza, fizyka, metody numeryczne, finanse (delta opcji)."},{"s":"Ψ","n":"Psi","m":"Funkcja falowa układu kwantowego; |Ψ|² to gęstość prawdopodobieństwa.","u":"Mechanika kwantowa, równanie Schrödingera."},{"s":"φ","n":"Fi","m":"Złoty podział, (1 + √5) / 2 ≈ 1,618. Także funkcja Eulera i kąt we współrzędnych biegunowych.","u":"Geometria, teoria liczb, kryptografia (RSA używa φ(n))."},{"s":"η","n":"Eta","m":"Sprawność, lepkość i learning rate: wielkość kroku w spadku gradientu.","u":"Uczenie maszynowe, termodynamika, mechanika płynów."},{"s":"Σ","n":"Sigma (suma)","m":"Sumuje ciąg wyrazów: Σ aᵢ. Mała σ to odchylenie standardowe.","u":"Szeregi, statystyka, każda pętla, która coś zlicza."},{"s":"∫","n":"Całka","m":"Akumuluje wielkość na przedziale: pole pod wykresem, odwrotność różniczkowania.","u":"Fizyka, rachunek prawdopodobieństwa, przetwarzanie sygnałów."},{"s":"∂","n":"Pochodna cząstkowa","m":"Jak zmienia się funkcja, gdy rusza się tylko jedna z jej zmiennych.","u":"Analiza wielu zmiennych, równania różniczkowe cząstkowe, backpropagation."},{"s":"∇","n":"Nabla","m":"Gradient: wektor wskazujący kierunek najszybszego wzrostu funkcji. Także dywergencja i rotacja.","u":"Optymalizacja, elektromagnetyzm, spadek gradientu."},{"s":"π","n":"Pi","m":"Stosunek obwodu okręgu do jego średnicy, ≈ 3,14159; liczba niewymierna i przestępna.","u":"Geometria, analiza Fouriera, rachunek prawdopodobieństwa (rozkład normalny)."},{"s":"∞","n":"Nieskończoność","m":"Brak ograniczenia: granice rosnące bez końca, szeregi bez ostatniego wyrazu.","u":"Analiza, teoria mnogości, definicja granicy."},{"s":"0","n":"Zero","m":"Nic, które się liczy: element neutralny dodawania, x + 0 = x, i początek każdej osi.","u":"Arytmetyka, współrzędne, system binarny, moc zbioru pustego."},{"s":"ℵ","n":"Alef","m":"Moce zbiorów nieskończonych: ℵ₀ to moc liczb naturalnych, a niektóre nieskończoności są większe.","u":"Teoria mnogości, logika, przekątna Cantora."},{"s":"λ","n":"Lambda","m":"Wartość własna, długość fali, stała rozpadu albo funkcja anonimowa w rachunku lambda.","u":"Algebra liniowa, fizyka, programowanie funkcyjne."},{"s":"ε","n":"Epsilon","m":"Dowolnie mała liczba dodatnia: serce definicji granicy ε–δ.","u":"Analiza, precyzja numeryczna, prywatność różnicowa."},{"s":"ζ","n":"Dzeta","m":"Funkcja dzeta Riemanna ζ(s) = Σ 1/nˢ; położenie jej zer to hipoteza Riemanna.","u":"Teoria liczb, rozkład liczb pierwszych."},{"s":"Ω","n":"Omega","m":"Przestrzeń zdarzeń, om albo dolne ograniczenie wzrostu w notacji Ω.","u":"Rachunek prawdopodobieństwa, elektronika, analiza algorytmów."},{"s":"∃","n":"Istnieje","m":"Kwantyfikator egzystencjalny: co najmniej jeden obiekt spełnia zdanie.","u":"Logika, dowody, teoria typów."}]</script>
           </figure>
           <a class="link eye-link" href="#panel-about" data-tab-link>Przeczytaj manifest →</a>
         </div>
@@ -203,6 +205,10 @@
 
       <!-- 02 SERNIK : portrait | bio | whoami -->
       <section class="panel p-sernik" id="panel-sernik" role="tabpanel" aria-labelledby="tab-sernik" hidden>
+        <div class="sn-switch" role="group" aria-label="Profil albo statystyki" data-sn-switch>
+          <button type="button" data-view="profile" aria-pressed="true">Profil</button>
+          <button type="button" data-view="stats" aria-pressed="false">Statystyki</button>
+        </div>
         <div class="me">
           <figure class="portrait" data-r>
             <img src="../assets/sernik.webp" width="460" height="460" alt="Sernik, założyciel Szmelc.INC" decoding="async" />
@@ -255,6 +261,19 @@
             <li><a href="https://szmelc.com/" target="_blank" rel="noopener noreferrer"><span>szmelc.com</span><small>web</small><span class="arr" aria-hidden="true">↗</span></a></li>
           </ul>
         </aside>
+        <section class="sn-stats" data-sn-stats hidden aria-label="Statystyki"
+                 data-l-days="pon,wt,śr,czw,pt,sob,nd" data-l-contrib="kontrybucji dnia">
+          <header class="sn-hd">
+            <p class="kicker">GitHub · ostatnie 12 miesięcy</p>
+            <p class="sn-meta"><a class="link" href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer">github.com/sernik77 ↗</a> <span data-sn-since></span></p>
+          </header>
+          <dl class="sn-tiles" data-sn-tiles data-l-since="na GitHubie od" data-l-snapshot="stan z"><div><dd data-k="total">0</dd><dt>kontrybucji</dt></div><div><dd data-k="commits">0</dd><dt>commitów</dt></div><div><dd data-k="prs">0</dd><dt>pull requestów</dt></div><div><dd data-k="issues">0</dd><dt>issues</dt></div><div><dd data-k="repos">0</dd><dt>repo z commitami</dt></div><div><dd data-k="streak">0</dd><dt>dni serii teraz</dt></div><div><dd data-k="longest">0</dd><dt>najdłuższa seria</dt></div><div><dd data-k="best">0</dd><dt>rekord dnia</dt></div><div><dd data-k="followers">0</dd><dt>obserwujących</dt></div><div><dd data-k="stars">0</dd><dt>gwiazdek, wszystkie org</dt></div></dl>
+          <figure class="sn-box sn-heat"><figcaption>Kalendarz kontrybucji <span data-sn-total></span></figcaption><div class="sn-heat-wrap" data-sn-heat></div><div class="sn-tip" data-sn-tip hidden></div></figure>
+          <figure class="sn-box"><figcaption>Rytm tygodniowy</figcaption><div data-sn-wave></div></figure>
+          <figure class="sn-box"><figcaption>Dni tygodnia</figcaption><div class="sn-wd" data-sn-wd></div></figure>
+          <figure class="sn-box"><figcaption>Języki (publiczne repo)</figcaption><div data-sn-langs></div></figure>
+          <script type="application/json" data-ghstats>{"generated":"2026-12-27","since":"2021-11-26","followers":24,"repos":14,"total":3940,"commits":2236,"prs":741,"issues":37,"reviews":0,"contributedRepos":68,"longestStreak":13,"currentStreak":13,"bestDay":{"date":"2026-12-25","count":576},"weekday":[165,472,663,641,808,703,488],"months":[["2025-12",0],["2026-01",48],["2026-02",35],["2026-03",67],["2026-04",0],["2026-05",14],["2026-06",127],["2026-07",140],["2026-08",79],["2026-09",83],["2026-10",95],["2026-11",966],["2026-12",2286]],"days":[["2025-12-28",0],["2025-12-29",0],["2025-12-30",0],["2025-12-31",0],["2026-01-01",0],["2026-01-02",3],["2026-01-03",15],["2026-01-04",4],["2026-01-05",0],["2026-01-06",4],["2026-01-07",0],["2026-01-08",0],["2026-01-09",0],["2026-01-10",0],["2026-01-11",0],["2026-01-12",0],["2026-01-13",1],["2026-01-14",8],["2026-01-15",0],["2026-01-16",4],["2026-01-17",0],["2026-01-18",0],["2026-01-19",0],["2026-01-20",0],["2026-01-21",0],["2026-01-22",0],["2026-01-23",0],["2026-01-24",0],["2026-01-25",0],["2026-01-26",0],["2026-01-27",0],["2026-01-28",0],["2026-01-29",0],["2026-01-30",0],["2026-01-31",9],["2026-02-01",1],["2026-02-02",3],["2026-02-03",0],["2026-02-04",5],["2026-02-05",0],["2026-02-06",0],["2026-02-07",0],["2026-02-08",0],["2026-02-09",0],["2026-02-10",0],["2026-02-11",0],["2026-02-12",0],["2026-02-13",0],["2026-02-14",2],["2026-02-15",0],["2026-02-16",1],["2026-02-17",0],["2026-02-18",0],["2026-02-19",0],["2026-02-20",0],["2026-02-21",0],["2026-02-22",0],["2026-02-23",0],["2026-02-24",0],["2026-02-25",0],["2026-02-26",0],["2026-02-27",15],["2026-02-28",8],["2026-03-01",26],["2026-03-02",14],["2026-03-03",1],["2026-03-04",10],["2026-03-05",5],["2026-03-06",0],["2026-03-07",0],["2026-03-08",0],["2026-03-09",0],["2026-03-10",0],["2026-03-11",0],["2026-03-12",0],["2026-03-13",0],["2026-03-14",0],["2026-03-15",0],["2026-03-16",0],["2026-03-17",0],["2026-03-18",0],["2026-03-19",0],["2026-03-20",0],["2026-03-21",0],["2026-03-22",0],["2026-03-23",0],["2026-03-24",0],["2026-03-25",0],["2026-03-26",0],["2026-03-27",11],["2026-03-28",0],["2026-03-29",0],["2026-03-30",0],["2026-03-31",0],["2026-04-01",0],["2026-04-02",0],["2026-04-03",0],["2026-04-04",0],["2026-04-05",0],["2026-04-06",0],["2026-04-07",0],["2026-04-08",0],["2026-04-09",0],["2026-04-10",0],["2026-04-11",0],["2026-04-12",0],["2026-04-13",0],["2026-04-14",0],["2026-04-15",0],["2026-04-16",0],["2026-04-17",0],["2026-04-18",0],["2026-04-19",0],["2026-04-20",0],["2026-04-21",0],["2026-04-22",0],["2026-04-23",0],["2026-04-24",0],["2026-04-25",0],["2026-04-26",0],["2026-04-27",0],["2026-04-28",0],["2026-04-29",0],["2026-04-30",0],["2026-05-01",0],["2026-05-02",0],["2026-05-03",0],["2026-05-04",0],["2026-05-05",0],["2026-05-06",0],["2026-05-07",0],["2026-05-08",0],["2026-05-09",0],["2026-05-10",0],["2026-05-11",0],["2026-05-12",0],["2026-05-13",0],["2026-05-14",0],["2026-05-15",0],["2026-05-16",0],["2026-05-17",0],["2026-05-18",0],["2026-05-19",0],["2026-05-20",0],["2026-05-21",0],["2026-05-22",0],["2026-05-23",0],["2026-05-24",0],["2026-05-25",0],["2026-05-26",0],["2026-05-27",11],["2026-05-28",3],["2026-05-29",0],["2026-05-30",0],["2026-05-31",0],["2026-06-01",8],["2026-06-02",17],["2026-06-03",0],["2026-06-04",0],["2026-06-05",19],["2026-06-06",0],["2026-06-07",0],["2026-06-08",0],["2026-06-09",0],["2026-06-10",1],["2026-06-11",41],["2026-06-12",9],["2026-06-13",0],["2026-06-14",0],["2026-06-15",0],["2026-06-16",0],["2026-06-17",0],["2026-06-18",0],["2026-06-19",2],["2026-06-20",4],["2026-06-21",0],["2026-06-22",2],["2026-06-23",24],["2026-06-24",0],["2026-06-25",0],["2026-06-26",0],["2026-06-27",0],["2026-06-28",0],["2026-06-29",0],["2026-06-30",0],["2026-07-01",0],["2026-07-02",21],["2026-07-03",4],["2026-07-04",4],["2026-07-05",0],["2026-07-06",0],["2026-07-07",0],["2026-07-08",0],["2026-07-09",0],["2026-07-10",1],["2026-07-11",0],["2026-07-12",0],["2026-07-13",0],["2026-07-14",0],["2026-07-15",0],["2026-07-16",2],["2026-07-17",0],["2026-07-18",0],["2026-07-19",0],["2026-07-20",0],["2026-07-21",67],["2026-07-22",17],["2026-07-23",0],["2026-07-24",5],["2026-07-25",0],["2026-07-26",0],["2026-07-27",0],["2026-07-28",0],["2026-07-29",0],["2026-07-30",18],["2026-07-31",1],["2026-08-01",6],["2026-08-02",2],["2026-08-03",0],["2026-08-04",0],["2026-08-05",0],["2026-08-06",6],["2026-08-07",0],["2026-08-08",0],["2026-08-09",0],["2026-08-10",17],["2026-08-11",11],["2026-08-12",1],["2026-08-13",3],["2026-08-14",0],["2026-08-15",0],["2026-08-16",15],["2026-08-17",10],["2026-08-18",0],["2026-08-19",0],["2026-08-20",5],["2026-08-21",0],["2026-08-22",0],["2026-08-23",0],["2026-08-24",0],["2026-08-25",0],["2026-08-26",2],["2026-08-27",0],["2026-08-28",1],["2026-08-29",0],["2026-08-30",0],["2026-08-31",0],["2026-09-01",0],["2026-09-02",1],["2026-09-03",0],["2026-09-04",36],["2026-09-05",1],["2026-09-06",11],["2026-09-07",3],["2026-09-08",5],["2026-09-09",0],["2026-09-10",0],["2026-09-11",0],["2026-09-12",0],["2026-09-13",3],["2026-09-14",0],["2026-09-15",0],["2026-09-16",0],["2026-09-17",0],["2026-09-18",0],["2026-09-19",5],["2026-09-20",0],["2026-09-21",0],["2026-09-22",6],["2026-09-23",0],["2026-09-24",0],["2026-09-25",0],["2026-09-26",0],["2026-09-27",0],["2026-09-28",10],["2026-09-29",0],["2026-09-30",2],["2026-10-01",0],["2026-10-02",0],["2026-10-03",0],["2026-10-04",0],["2026-10-05",0],["2026-10-06",0],["2026-10-07",21],["2026-10-08",22],["2026-10-09",4],["2026-10-10",0],["2026-10-11",0],["2026-10-12",0],["2026-10-13",0],["2026-10-14",0],["2026-10-15",0],["2026-10-16",0],["2026-10-17",0],["2026-10-18",0],["2026-10-19",0],["2026-10-20",0],["2026-10-21",0],["2026-10-22",0],["2026-10-23",0],["2026-10-24",8],["2026-10-25",0],["2026-10-26",0],["2026-10-27",0],["2026-10-28",6],["2026-10-29",10],["2026-10-30",0],["2026-10-31",24],["2026-11-01",46],["2026-11-02",26],["2026-11-03",0],["2026-11-04",3],["2026-11-05",1],["2026-11-06",0],["2026-11-07",0],["2026-11-08",0],["2026-11-09",9],["2026-11-10",70],["2026-11-11",5],["2026-11-12",3],["2026-11-13",60],["2026-11-14",7],["2026-11-15",52],["2026-11-16",26],["2026-11-17",141],["2026-11-18",12],["2026-11-19",1],["2026-11-20",6],["2026-11-21",10],["2026-11-22",0],["2026-11-23",0],["2026-11-24",2],["2026-11-25",61],["2026-11-26",325],["2026-11-27",39],["2026-11-28",51],["2026-11-29",0],["2026-11-30",10],["2026-12-01",86],["2026-12-02",19],["2026-12-03",2],["2026-12-04",0],["2026-12-05",0],["2026-12-06",0],["2026-12-07",3],["2026-12-08",1],["2026-12-09",13],["2026-12-10",118],["2026-12-11",11],["2026-12-12",48],["2026-12-13",0],["2026-12-14",0],["2026-12-15",18],["2026-12-16",456],["2026-12-17",36],["2026-12-18",1],["2026-12-19",18],["2026-12-20",106],["2026-12-21",23],["2026-12-22",18],["2026-12-23",9],["2026-12-24",19],["2026-12-25",576],["2026-12-26",483],["2026-12-27",222]],"langs":[["Shell",22],["Go",19],["HTML",8],["JavaScript",5],["C",4],["TypeScript",3],["Python",3],["PHP",2]],"stars":67}</script>
+        </section>
       </section>
 
       <!-- 03 PROJECTS : index | carousel with auto-gallery -->
@@ -582,13 +601,59 @@
           </ul>
         </aside>
       </section>
+      <!-- 07 DONATE : pledge + counter + hire | ways to give | goals -->
+      <section class="panel p-donate" id="panel-donate" role="tabpanel" aria-labelledby="tab-donate" hidden>
+        <div class="dn-pledge">
+          <p class="kicker" data-r>Wesprzyj</p>
+          <h2 class="title" data-r>Za darmo znaczy za darmo.</h2>
+          <p class="sub" data-r>Wszystko, co robi Szmelc, jest darmowe i takie zostanie: bez reklam, bez paywalli, bez wersji premium, bez zbierania danych. To obietnica, nie promocja na start.</p>
+          <p class="sub" data-r>Dlatego jedzie na dwóch rzeczach: czasie, kasie i uporze Sernika oraz na ludziach, którzy się dorzucają. Fani trzymają światło włączone; sponsorzy też są mile widziani, byle bez sznurków.</p>
+          <div class="dn-counter" data-r>
+            <span class="dn-cur" data-dn-cur>$</span><b data-dn-raised>0</b>
+            <p>zebrane do tej pory, ze wszystkich kanałów<small data-dn-updated></small></p>
+          </div>
+          <div class="dn-hire" data-r>
+            <h3>Jeszcze lepiej: wynajmij mnie</h3>
+            <p>Wolę zarobić. Architektura systemów, inżynieria oprogramowania i security: daj mi zlecenie zamiast prezentu.</p>
+            <div class="actions">
+              <a class="btn btn-fill" href="mailto:eval.atob@gmail.com?subject=Commission%20%2F%20Szmelc">Wynajmij Sernika <span class="arr" aria-hidden="true">→</span></a>
+              <button class="btn" type="button" data-copy="sx66" data-label="Discord: sx66" data-done="Skopiowano"><em>Discord: sx66</em></button>
+            </div>
+          </div>
+        </div>
+
+        <section class="dn-ways" data-r aria-labelledby="dn-ways-t">
+          <h3 class="label first" id="dn-ways-t">Jak się dorzucić</h3>
+          <ul class="ways" data-dn-ways>
+            <li data-way="patronite"><span class="way-ico" aria-hidden="true">P</span><div><b>Patronite</b><small>wsparcie co miesiąc, polska platforma</small></div><a class="btn" data-way-link href="#" target="_blank" rel="noopener noreferrer" hidden>Otwórz <span class="arr" aria-hidden="true">↗</span></a><em class="soon" data-way-soon>wkrótce</em></li>
+            <li data-way="kofi"><span class="way-ico" aria-hidden="true">K</span><div><b>Ko-fi</b><small>jednorazowo, na kawę</small></div><a class="btn" data-way-link href="#" target="_blank" rel="noopener noreferrer" hidden>Otwórz <span class="arr" aria-hidden="true">↗</span></a><em class="soon" data-way-soon>wkrótce</em></li>
+            <li data-way="bank" class="way-bank"><span class="way-ico" aria-hidden="true">$</span><div><b>Przelew</b><small>dowolna kwota, prosto na konto</small></div><em class="soon" data-way-soon>wkrótce</em>
+              <dl class="bank" data-bank hidden data-l-holder="odbiorca" data-l-iban="IBAN" data-l-swift="SWIFT" data-l-title="tytuł" data-l-copy="Kopiuj" data-l-done="Skopiowano"></dl></li>
+          </ul>
+          <p class="dn-note">Kanały oznaczone „wkrótce” są w trakcie zakładania. Do tego czasu pytaj na Discordzie.</p>
+          <h3 class="label">Sponsorzy</h3>
+          <div class="dn-sponsors" data-dn-sponsors><p>Jeszcze nikogo. Tu może stać twoja nazwa, bez żadnych sznurków.</p><a class="link" href="mailto:szmelcinc@gmail.com?subject=Sponsoring%20Szmelc">Pogadajmy o sponsoringu →</a></div>
+        </section>
+
+        <section class="dn-goals" data-r aria-labelledby="dn-goals-t">
+          <h3 class="label first" id="dn-goals-t">Na co zbieram</h3>
+          <ul class="goals" data-dn-goals data-l-month="/ miesiąc" data-l-of="z">
+            <li data-goal="ram"><b>64 GB DDR5 do serwera</b><small>miejsce na lokalne modele, buildy i agentów</small><span class="bar"><i></i></span><p class="gv"></p></li>
+            <li data-goal="gpu"><b>Drugi AMD Radeon AI Pro R9700</b><small>32 GB VRAM, bliźniak tego, który już siedzi w budzie</small><span class="bar"><i></i></span><p class="gv"></p></li>
+            <li data-goal="claude"><b>Claude Max, $100 / miesiąc</b><small>zamiast planu za $20: więcej godzin agentów dla Szmelca</small><span class="bar"><i></i></span><p class="gv"></p></li>
+          </ul>
+          <p class="dn-note">Cele to orientacyjne ceny, aktualizowane ręcznie.</p>
+        </section>
+        <script type="application/json" data-donate>{"currency":"USD","raised":0,"updated":"2026-12-27","links":{"patronite":"","kofi":"","github":""},"bank":{"holder":"","iban":"","swift":"","title":"Szmelc donation"},"goals":[{"id":"ram","target":650,"raised":0},{"id":"gpu","target":1299,"raised":0},{"id":"claude","target":100,"raised":0,"monthly":true}],"sponsors":[]}</script>
+      </section>
+
     </main>
 
     <!-- ================= STATUS LINE ================= -->
     <footer class="status">
       <span class="st-mode" data-st-mode>SZMELC</span>
       <span class="st-path"><span class="st-dim">~/szmelc-inc/</span><span data-st-path>szmelc</span></span>
-      <span class="st-hint">←/→ zakładki · 1–6 skok · t motyw · m dźwięk</span>
+      <span class="st-hint">←/→ zakładki · 1–7 skok · t motyw · m dźwięk</span>
       <span class="st-fill"></span>
       <span class="st-cell">otwarcie · uczciwie · bez reklam · nigdy na sprzedaż</span>
       <span class="st-cell"><a href="https://github.com/Szmelc-INC">© Szmelc.INC</a></span>
@@ -598,6 +663,6 @@
   </div>
 
   <div class="visually-hidden" aria-live="polite" data-live></div>
-  <script src="../app.js?v=ff8c8e02ee" defer></script>
+  <script src="../app.js?v=8e9bb7abfe" defer></script>
 </body>
 </html>
