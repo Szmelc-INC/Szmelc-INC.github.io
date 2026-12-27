@@ -319,7 +319,7 @@
     const NOTES = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093];
     const YT = "https://www.youtube.com/watch?v=";
     const COMBOS = [
-      { seq: ["∞", "0", "∞"], id: "QHc3LWZcHi0", title: "AlgoRytmy — Nieskończoność i zero" },
+      { seq: ["∞", "0", "0", "0"], id: "QHc3LWZcHi0", title: "AlgoRytmy — Nieskończoność i zero" },
       { seq: ["Ψ", "∫", "Ψ"], id: "AzGHUTuEFW8", title: "AlgoRytmy — Fale Prawdopodobieństwa" },
       { seq: ["Σ", "λ", "Ψ"], id: "3vRO3TSjrxc", title: "AlgoRytmy — Superpozycja" },
       { seq: ["Σ", "∫", "∂", "∇"], id: "LoZFi-R0xvE", title: "AlgoRytmy — Matematyka" },
