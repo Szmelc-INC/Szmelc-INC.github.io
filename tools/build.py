@@ -9,6 +9,7 @@ Zero runtime dependencies. Output:
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 from pathlib import Path
@@ -20,7 +21,7 @@ OUT = ROOT
 
 I18N_RE = re.compile(r"\{\{([a-zA-Z0-9_.-]+)\}\}")
 INLINE_LINKS = {"MUH": ("wiki.muh", "sernik.muh")}
-TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR"}
+TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR", "DATA_SYMBOLS", "PROJECTS_INDEX", "DATA_PROJECTS"}
 
 
 def load(locale: str) -> dict[str, str]:
@@ -52,6 +53,36 @@ def escape_attr(value: str) -> str:
     )
 
 
+def safe_json(data) -> str:
+    """JSON for an inline <script type="application/json">: no '</' sequences."""
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def symbols_json(locale: str) -> str:
+    raw = json.loads((SRC / "symbols.json").read_text(encoding="utf-8"))
+    return safe_json([{"s": x["s"], "n": x[locale][0], "m": x[locale][1], "u": x[locale][2]} for x in raw])
+
+
+def load_projects() -> list[dict]:
+    return json.loads((SRC / "projects.json").read_text(encoding="utf-8"))
+
+
+def projects_json(locale: str) -> str:
+    keep = ("slug", "name", "line", "tags", "gh", "site", "f", "media")
+    return safe_json([{**{k: p[k] for k in keep if k in p}, "desc": p[locale]} for p in load_projects()])
+
+
+def projects_index(locale: str) -> str:
+    rows = []
+    for i, p in enumerate(load_projects()):
+        rows.append(
+            f'<li data-program="{html.escape(p["f"])}"><button type="button" class="pj" data-pick="{i}" aria-controls="car">'
+            f'<span class="ix">{i + 1:02d}</span><span class="nm"><b>{html.escape(p["name"])}</b>'
+            f'<small>{html.escape(p["line"])}</small></span><span class="arr" aria-hidden="true">›</span></button></li>'
+        )
+    return "\n          ".join(rows)
+
+
 def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
     messages = load(locale)
     template = (SRC / "index.template.html").read_text(encoding="utf-8")
@@ -63,6 +94,9 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
             '<a class="wiki" href="{{' + href_key + '}}" target="_blank" rel="noopener noreferrer">{{' + text_key + "}}</a>",
         )
     rendered = translate(rendered, messages)
+    rendered = rendered.replace("{{DATA_SYMBOLS}}", symbols_json(locale))
+    rendered = rendered.replace("{{PROJECTS_INDEX}}", projects_index(locale))
+    rendered = rendered.replace("{{DATA_PROJECTS}}", projects_json(locale))
 
     # Locale-specific document attributes and hreflang.
     rendered = rendered.replace("{{DISCORD_QR}}", (SRC / "discord-qr.svg").read_text(encoding="utf-8").strip())

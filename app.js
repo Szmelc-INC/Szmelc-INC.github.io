@@ -187,11 +187,134 @@
     $$("[data-scramble]", panel).forEach((el, i) => setTimeout(() => scramble(el), 120 + i * 160));
   }
 
-  /* ---------------- the eye: pupil follows the pointer, blinks now and then ---------------- */
+  /* ---------------- the eye: tesseract pupil, orbiting math seals, blinks ---------------- */
   const eye = $("[data-eye]");
   if (eye) {
+    const SVGNS = "http://www.w3.org/2000/svg";
     const pupil = $("[data-pupil]", eye);
     const lid = $("[data-lid]", eye);
+    const tessG = $("[data-tess]", eye);
+    const sigG = $("[data-sigils]", eye);
+    const tip = $("[data-sig-tip]", eye);
+    let symbols = [];
+    try { symbols = JSON.parse($("[data-symbols]", eye).textContent); } catch (e) {}
+
+    // Tesseracts: 16 vertices of {-1,1}^4, 32 edges between vertices that differ in one coordinate.
+    // Two of them, one inside the other: the small one is the pupil, the big one the iris.
+    const V = [];
+    for (let i = 0; i < 16; i++) V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
+    const E = [];
+    for (let i = 0; i < 16; i++) for (let k = 0; k < 4; k++) { const j = i ^ (1 << k); if (i < j) E.push([i, j, k]); }
+    const makeTess = (g, scale, sa, sb, dir) => {
+      const lines = E.map(([, , k]) => {
+        const l = document.createElementNS(SVGNS, "line");
+        l.setAttribute("class", k === 3 ? "tw" : "tx");
+        g.appendChild(l);
+        return l;
+      });
+      return (t) => {
+        const a = dir * t * sa, b = dir * t * sb, c = 0.42;
+        const ca = Math.cos(a), sA = Math.sin(a), cb = Math.cos(b), sB = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
+        const P = V.map(([x, y, z, w]) => {
+          [x, w] = [x * ca - w * sA, x * sA + w * ca];        // rotate in the XW plane
+          [y, z] = [y * cb - z * sB, y * sB + z * cb];        // rotate in the YZ plane
+          const k4 = 2.6 / (3.2 - w);                         // 4D -> 3D perspective
+          x *= k4; y *= k4; z *= k4;
+          [y, z] = [y * cc - z * sc, y * sc + z * cc];        // tilt for depth
+          const k3 = 3.4 / (5 - z);                           // 3D -> 2D perspective
+          return [x * k3 * scale, y * k3 * scale];
+        });
+        E.forEach(([i, j], n) => {
+          const l = lines[n];
+          l.setAttribute("x1", P[i][0].toFixed(2)); l.setAttribute("y1", P[i][1].toFixed(2));
+          l.setAttribute("x2", P[j][0].toFixed(2)); l.setAttribute("y2", P[j][1].toFixed(2));
+        });
+      };
+    };
+    const tessPupil = makeTess(tessG, 7.5, 0.00055, 0.00031, 1);
+    const tessIris = makeTess($("[data-tess2]", eye), 15, 0.00023, 0.00041, -1);
+    const drawTess = (t) => { tessIris(t); tessPupil(t); };
+
+    // Seals: one per symbol on a ring around the triangle; hover or focus stops the ring and explains.
+    const R = 162, CX = 120, CY = 140;
+    const seals = symbols.map((sym, i) => {
+      const g = document.createElementNS(SVGNS, "g");
+      g.setAttribute("class", "sig");
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      g.setAttribute("aria-label", `${sym.s} ${sym.n}: ${sym.m}`);
+      g.setAttribute("aria-describedby", "sig-tip");
+      const hit = document.createElementNS(SVGNS, "rect");
+      hit.setAttribute("x", "-17"); hit.setAttribute("y", "-17"); hit.setAttribute("width", "34"); hit.setAttribute("height", "34");
+      hit.setAttribute("class", "sig-hit");
+      const tx = document.createElementNS(SVGNS, "text");
+      tx.setAttribute("class", "sig-t");
+      tx.setAttribute("text-anchor", "middle");
+      tx.setAttribute("dominant-baseline", "central");
+      tx.setAttribute("filter", "url(#aura)");
+      tx.textContent = sym.s;
+      g.append(hit, tx);
+      sigG.appendChild(g);
+      return { g, sym, base: (i / symbols.length) * Math.PI * 2 };
+    });
+    let ring = 0, paused = false, active = null;
+    let clock = 0;
+    const placeSeals = () => {
+      seals.forEach((o, i) => {
+        const ang = o.base + ring;
+        const bob = o === active ? 0 : Math.sin(clock / 900 + i * 1.7) * 4;   // slow floating
+        o.g.setAttribute("transform", `translate(${(CX + (R + bob) * Math.cos(ang)).toFixed(2)} ${(CY + (R + bob) * Math.sin(ang)).toFixed(2)})`);
+      });
+    };
+    const showTip = (o) => {
+      active = o; paused = true;
+      seals.forEach((x) => x.g.classList.toggle("on", x === o));
+      $("[data-t-s]", tip).textContent = o.sym.s;
+      $("[data-t-n]", tip).textContent = o.sym.n;
+      $("[data-t-m]", tip).textContent = o.sym.m;
+      $("[data-t-u]", tip).textContent = o.sym.u;
+      tip.hidden = false;
+      const fr = eye.getBoundingClientRect(), sr = o.g.getBoundingClientRect();
+      const cx = sr.left + sr.width / 2 - fr.left, cy = sr.top + sr.height / 2 - fr.top;
+      const left = Math.max(0, Math.min(fr.width - tip.offsetWidth, cx - tip.offsetWidth / 2));
+      const below = cy < fr.height / 2;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${below ? cy + sr.height / 2 + 8 : cy - sr.height / 2 - 8 - tip.offsetHeight}px`;
+      buzz(5);
+    };
+    const hideTip = (o) => {
+      if (active !== o) return;
+      active = null; paused = false; tip.hidden = true;
+      o.g.classList.remove("on");
+    };
+    seals.forEach((o) => {
+      o.g.addEventListener("pointerenter", () => showTip(o));
+      o.g.addEventListener("pointerleave", () => hideTip(o));
+      o.g.addEventListener("focus", () => showTip(o));
+      o.g.addEventListener("blur", () => hideTip(o));
+      o.g.addEventListener("click", () => (active === o ? hideTip(o) : showTip(o)));
+      o.g.addEventListener("keydown", (e) => { if (e.key === "Escape") { hideTip(o); o.g.blur(); } });
+    });
+
+    let last = performance.now();
+    const frame = (now) => {
+      const dt = Math.min(64, now - last);
+      last = now;
+      const visible = eye.offsetParent !== null && !document.hidden;
+      if (visible) {
+        if (motionOn()) {
+          if (!paused) ring += dt * (Math.PI * 2 / 120000);   // one turn per two minutes
+          clock += dt;
+          drawTess(now);
+        }
+        placeSeals();
+      }
+      requestAnimationFrame(frame);
+    };
+    drawTess(2400);
+    placeSeals();
+    requestAnimationFrame(frame);
+
     let raf = 0, px = 0, py = 0;
     window.addEventListener("pointermove", (e) => {
       px = e.clientX; py = e.clientY;
@@ -201,17 +324,16 @@
         const r = eye.getBoundingClientRect();
         const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * 0.5);
         const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 400);
-        pupil.style.transform = `translate(${((dx / d) * 12 * k).toFixed(1)}px, ${((dy / d) * 6 * k).toFixed(1)}px)`;
+        pupil.style.transform = `translate(${((dx / d) * 10 * k).toFixed(1)}px, ${((dy / d) * 4 * k).toFixed(1)}px)`;
       });
     }, { passive: true });
     const blink = () => {
-      if (motionOn() && !document.hidden && eye.offsetParent !== null) {
+      if (motionOn() && !document.hidden && eye.offsetParent !== null && !paused) {
         lid.classList.remove("blink"); void lid.getBBox(); lid.classList.add("blink");
       }
-      setTimeout(blink, 3500 + Math.random() * 5000);
+      setTimeout(blink, 4000 + Math.random() * 5000);
     };
-    setTimeout(blink, 2500);
-    eye.addEventListener("click", () => { lid.classList.remove("blink"); void lid.getBBox(); lid.classList.add("blink"); buzz(10); });
+    setTimeout(blink, 3000);
   }
 
   /* ---------------- display settings ---------------- */
@@ -302,12 +424,201 @@
     $$("button[data-filter]", filterBar).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
     if (empty) empty.hidden = shown > 0;
     if (fStatus) fStatus.textContent = `${shown} ${fStatus.dataset.label || ""}`;
+    document.dispatchEvent(new CustomEvent("szmelc:filter", { detail: f }));
   }
   filterBar?.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-filter]");
     if (b) { applyFilter(b.dataset.filter); buzz(6); }
   });
   $("[data-filter-clear]")?.addEventListener("click", () => applyFilter("all"));
+
+  /* ---------------- projects carousel: one project at a time, frames auto-advance ---------------- */
+  const car = $("[data-car]");
+  if (car) {
+    let P = [];
+    try { P = JSON.parse($("[data-projects]", car).textContent); } catch (e) {}
+    const stage = $("[data-car-stage]", car), dotsEl = $("[data-car-dots]", car), prog = $("[data-car-prog]", car);
+    const playBtn = $("[data-car-play]", car);
+    const idxRows = $$("[data-pick]");
+    const stars = {};
+    const TRANS = ["fade", "wipe", "slide", "scan"];
+    let cur = -1, fi = 0, frames = [], timer = 0, playing = true, hold = false, tcount = 0, typeTimer = 0;
+    const visible = () => idxRows.filter((b) => !b.closest("li").hidden).map((b) => Number(b.dataset.pick));
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+    const frameEl = (p, m) => {
+      if (m.card) {
+        const f = el("div", "fr fr-card");
+        f.append(el("span", "fr-k", "Szmelc-INC /"), el("b", "fr-n", p.name), el("p", "fr-l", p.line), el("span", "fr-tri"));
+        return f;
+      }
+      if (m.img) {
+        const f = el("div", "fr fr-img");
+        const im = el("img"); im.alt = m.alt || p.name; im.decoding = "async"; im.dataset.src = m.img;
+        f.append(im);
+        return f;
+      }
+      if (m.term) {
+        const f = el("pre", "fr fr-term");
+        f.dataset.cmd = m.term; f.dataset.out = m.out || "";
+        return f;
+      }
+      if (m.ascii) { const f = el("pre", "fr fr-ascii", m.ascii); return f; }
+      if (m.dvd) { const f = el("div", "fr fr-dvd"); const b = el("span", "dvd-box"); b.append(el("span", "dvd", "DVD")); f.append(b); return f; }
+      return el("div", "fr");
+    };
+    const durationOf = (m) => m.term ? 1400 + (m.term.length * 28) + (m.out || "").split("\n").length * 140 + 2600 : m.dvd ? 6000 : m.ascii ? 4200 : m.card ? 3000 : 4200;
+
+    const typeTerm = (f) => {
+      clearTimeout(typeTimer);
+      const cmd = f.dataset.cmd, out = f.dataset.out.split("\n");
+      f.replaceChildren();
+      const line = (txt, cls) => { const s = el("span", cls, txt); f.append(s, document.createTextNode("\n")); return s; };
+      if (!motionOn()) {
+        const first = el("span", "tl"); first.append(el("span", "p", "$ "), document.createTextNode(cmd)); f.append(first, document.createTextNode("\n"));
+        out.forEach((l) => l.startsWith("$ ") ? (() => { const s = el("span", "tl"); s.append(el("span", "p", "$ "), document.createTextNode(l.slice(2))); f.append(s, document.createTextNode("\n")); })() : line(l, l.startsWith("#") ? "c" : ""));
+        return;
+      }
+      const head = el("span", "tl"); head.append(el("span", "p", "$ "));
+      const typed = document.createTextNode(""); head.append(typed, el("span", "caret"));
+      f.append(head, document.createTextNode("\n"));
+      let k = 0, j = 0;
+      const typeCmd = () => {
+        if (k < cmd.length) { typed.data += cmd[k++]; typeTimer = setTimeout(typeCmd, 18 + Math.random() * 30); return; }
+        $(".caret", head)?.remove();
+        typeTimer = setTimeout(outLine, 260);
+      };
+      const outLine = () => {
+        if (j >= out.length) return;
+        const l = out[j++];
+        if (l.startsWith("$ ")) { const s = el("span", "tl"); s.append(el("span", "p", "$ "), document.createTextNode(l.slice(2))); f.append(s, document.createTextNode("\n")); }
+        else line(l, l.startsWith("#") ? "c" : "");
+        f.scrollTop = f.scrollHeight;
+        typeTimer = setTimeout(outLine, 110);
+      };
+      typeCmd();
+    };
+
+    const showFrame = (k, animate = true) => {
+      clearTimeout(timer);
+      if (!frames.length) return;
+      fi = (k + frames.length) % frames.length;
+      frames.forEach((f, n) => {
+        const on = n === fi;
+        f.el.classList.toggle("on", on);
+        f.el.setAttribute("aria-hidden", String(!on));
+        if (on) {
+          TRANS.forEach((t) => f.el.classList.remove("t-" + t));
+          if (animate && motionOn()) { void f.el.offsetWidth; f.el.classList.add("t-" + TRANS[tcount++ % TRANS.length]); }
+          const im = $("img", f.el); if (im && !im.src) im.src = im.dataset.src;
+          if (f.m.term) typeTerm(f.el);
+        }
+      });
+      $$("button", dotsEl).forEach((d, n) => d.setAttribute("aria-current", String(n === fi)));
+      // preload the next image
+      const nx = frames[(fi + 1) % frames.length]; const nim = nx && $("img", nx.el); if (nim && !nim.src) nim.src = nim.dataset.src;
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      prog.style.transition = "none"; prog.style.transform = "scaleX(0)";
+      if (!playing || hold || !motionOn() || car.offsetParent === null) return;
+      const d = durationOf(frames[fi].m);
+      void prog.offsetWidth;
+      prog.style.transition = `transform ${d}ms linear`; prog.style.transform = "scaleX(1)";
+      timer = setTimeout(() => {
+        if (fi + 1 < frames.length) showFrame(fi + 1);
+        else step(1, true);
+      }, d);
+    };
+
+    const go = (i, dir = 1, auto = false) => {
+      if (!P[i]) return;
+      cur = i;
+      const p = P[i];
+      $("[data-car-name]", car).textContent = p.name;
+      $("[data-car-desc]", car).textContent = p.desc;
+      $("[data-car-line]", car).textContent = p.line;
+      const vis = visible(), pos = vis.indexOf(i);
+      $("[data-car-ix]", car).textContent = `${String((pos < 0 ? i : pos) + 1).padStart(2, "0")} / ${String(vis.length || P.length).padStart(2, "0")}`;
+      $("[data-car-tags]", car).replaceChildren(...p.tags.map((t) => el("li", "", t)));
+      const gh = $("[data-car-gh]", car); gh.href = p.gh;
+      const site = $("[data-car-site]", car); if (p.site) { site.href = p.site; site.hidden = false; } else site.hidden = true;
+      const repo = p.gh.split("/").pop(), st = $("[data-car-stars]", car);
+      if (stars[repo] > 0) { st.textContent = `★ ${stars[repo]}`; st.hidden = false; } else st.hidden = true;
+      idxRows.forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.pick) === i)));
+      const media = [{ card: true }, ...(p.media || [])];
+      stage.replaceChildren();
+      frames = media.map((m) => { const f = frameEl(p, m); stage.append(f); return { el: f, m }; });
+      dotsEl.replaceChildren(...frames.map((f, n) => {
+        const d = el("button"); d.type = "button"; d.setAttribute("aria-label", `${n + 1} / ${frames.length}`);
+        d.addEventListener("click", () => { showFrame(n); buzz(5); });
+        return d;
+      }));
+      car.classList.remove("swap-l", "swap-r"); void car.offsetWidth;
+      if (motionOn()) car.classList.add(dir < 0 ? "swap-l" : "swap-r");
+      showFrame(0, !auto || true);
+    };
+    const step = (dir, auto = false) => {
+      const vis = visible(); if (!vis.length) return;
+      const pos = vis.indexOf(cur);
+      go(vis[((pos < 0 ? -1 : pos) + dir + vis.length) % vis.length], dir, auto);
+      if (!auto) buzz(6);
+    };
+    const random = () => {
+      const vis = visible().filter((i) => i !== cur); if (!vis.length) return;
+      go(vis[(Math.random() * vis.length) | 0], 1); buzz(8);
+    };
+    const setPlaying = (on) => {
+      playing = on;
+      playBtn.setAttribute("aria-pressed", String(on));
+      playBtn.textContent = on ? "❚❚" : "▶";
+      playBtn.setAttribute("aria-label", on ? car.dataset.lPause : car.dataset.lPlay);
+      schedule();
+    };
+
+    $("[data-car-prev]", car).addEventListener("click", () => step(-1));
+    $("[data-car-next]", car).addEventListener("click", () => step(1));
+    $("[data-car-rand]", car).addEventListener("click", random);
+    playBtn.addEventListener("click", () => setPlaying(!playing));
+    idxRows.forEach((b) => b.addEventListener("click", () => {
+      const i = Number(b.dataset.pick);
+      go(i, i < cur ? -1 : 1);
+      buzz(6);
+      if (window.matchMedia("(max-width: 56rem)").matches) car.scrollIntoView({ block: "start", behavior: motionOn() ? "smooth" : "auto" });
+    }));
+    car.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    });
+    stage.addEventListener("pointerenter", () => { hold = true; schedule(); });
+    stage.addEventListener("pointerleave", () => { hold = false; schedule(); });
+    car.addEventListener("focusin", () => { hold = true; schedule(); });
+    car.addEventListener("focusout", (e) => { if (!car.contains(e.relatedTarget)) { hold = false; schedule(); } });
+    let sx = null;
+    stage.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+    stage.addEventListener("pointerup", (e) => {
+      if (sx == null) return;
+      const dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+      else showFrame(fi + 1);
+    });
+    document.addEventListener("szmelc:filter", () => {
+      const vis = visible();
+      if (vis.length && !vis.includes(cur)) go(vis[0]);
+      else if (cur >= 0) go(cur);
+    });
+    document.addEventListener("szmelc:repos", (e) => {
+      (e.detail || []).forEach((r) => { stars[r.name] = r.stargazers_count; });
+      if (cur >= 0) {
+        const repo = P[cur].gh.split("/").pop(), st = $("[data-car-stars]", car);
+        if (stars[repo] > 0) { st.textContent = `★ ${stars[repo]}`; st.hidden = false; }
+      }
+    });
+    document.addEventListener("szmelc:tab", (e) => { if (e.detail === "projects") schedule(); else { clearTimeout(timer); clearTimeout(typeTimer); } });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else schedule(); });
+    if (P.length) go(0, 1, true);
+  }
 
   /* ---------------- terminal tabs ---------------- */
   const term = $("[data-term]");
@@ -566,6 +877,7 @@
       if (batch.length < 100) break;
     }
     const usable = repos.filter((r) => !r.archived && !r.fork);
+    document.dispatchEvent(new CustomEvent("szmelc:repos", { detail: repos }));
     if (!usable.length) return;
     const now = Date.now();
     const stats = {

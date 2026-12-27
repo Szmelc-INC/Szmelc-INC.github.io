@@ -2,7 +2,7 @@
 
 Single-viewport landing page of **Szmelc.INC** — independent, open-source, no-bloat technology.
 
-Seven sections, one screen: **Szmelc · Sernik · Programs · Systems · Discord · GitHub · About**.
+Seven sections, one screen: **Szmelc · Sernik · Projects · Systems · Discord · GitHub · About**.
 Each tab has its own layout; a square ink block glides under the selected tab and panels enter with a
 direction-aware, staggered reveal. Terminal / CONVENTIONS.md look: monospace only, hard edges, hairlines,
 no rounded corners, no blur, no gradients.
@@ -35,12 +35,26 @@ locales/en.json           English (default locale)
 locales/pl.json           Polish
 tools/build.py            static generator (also checks that every locale has exactly the keys of en.json)
 tools/og-image.svg        source of og-image.png (rsvg-convert -w 1200 -h 630)
+src/projects.json         Projects tab: index + carousel data (EN/PL text, tags, links, media frames)
+src/symbols.json          math seals orbiting the eye (symbol, name, meaning, uses; EN/PL)
+assets/                   self-hosted images (avatars, Discord art, project screenshots)
 src/discord-qr.svg        Discord invite QR, inlined at build time ({{DISCORD_QR}})
 styles.css                design tokens, layouts, motion
 app.js                    tabs, indicator, filters, copy, theme, GitHub stats
 favicon.svg               brand mark (favicon-32.png, apple-touch-icon.png rendered from it)
 og-image.png              1200×630 social card
 ```
+
+## Projects carousel
+
+`src/projects.json` drives both the index and the carousel. Each project has `media` frames, shown after an
+automatic title card and auto-advanced with rotating transitions (fade, wipe, slide, scan):
+
+- `{"img": "assets/projects/x.webp", "alt": "…"}`: a screenshot (960 px webp, lazy-loaded).
+- `{"term": "command", "out": "output lines"}`: typed out like an asciinema recording; `$ ` lines are typed too.
+- `{"ascii": "…"}`: ASCII art; `{"dvd": true}`: the bouncing DVD box.
+
+Buttons: previous, random, next, play/pause, GitHub, website. Arrow keys and swipe work; hovering the image pauses.
 
 ## Themes
 
