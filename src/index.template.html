@@ -195,12 +195,23 @@
 
       <!-- 02 SERNIK : portrait | bio | whoami -->
       <section class="panel p-sernik" id="panel-sernik" role="tabpanel" aria-labelledby="tab-sernik" hidden>
-        <figure class="portrait" data-r aria-hidden="true">
-          <span class="portrait-grid"></span>
-          <span class="portrait-mono">S/</span>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <figcaption>sernik77</figcaption>
-        </figure>
+        <div class="me">
+          <figure class="portrait" data-r>
+            <img src="{{LANG_DIR}}assets/sernik.webp" width="460" height="460" alt="{{sernik.avatarAlt}}" decoding="async" />
+            <span class="portrait-grid" aria-hidden="true"></span>
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+            <figcaption>sernik77</figcaption>
+          </figure>
+          <div class="facts" data-r>
+            <p class="prompt"><span class="pr" aria-hidden="true">❯</span> {{sernik.factsTitle}}</p>
+            <dl class="kv">
+              <dt>{{sernik.fact.handle}}</dt><dd>sernik77</dd>
+              <dt>{{sernik.fact.align}}</dt><dd>{{sernik.fact.alignValue}}</dd>
+              <dt>{{sernik.fact.ethics}}</dt><dd>{{sernik.fact.ethicsValue}}</dd>
+              <dt>{{sernik.fact.philo}}</dt><dd>{{sernik.fact.philoValue}}</dd>
+            </dl>
+          </div>
+        </div>
 
         <div class="bio">
           <p class="kicker" data-r>{{sernik.kicker}}</p>
@@ -209,28 +220,30 @@
           <p data-r>{{sernik.bio1}}</p>
           <p data-r>{{sernik.bio3}}</p>
           <blockquote class="quote" data-r><p>{{sernik.quote}}</p></blockquote>
+          <div data-r>
+            <h3 class="label">{{sernik.interests}}</h3>
+            <ul class="tags">
+              <li class="hot">{{sernik.i.math}}</li><li>{{sernik.i.ml}}</li><li>{{sernik.i.ds}}</li><li>{{sernik.i.cs}}</li><li>{{sernik.i.phys}}</li>
+              <li>{{sernik.i.quantum}}</li><li>{{sernik.i.astro}}</li><li>{{sernik.i.bio}}</li><li>{{sernik.i.chem}}</li>
+            </ul>
+          </div>
         </div>
 
         <aside class="whoami" data-r>
-          <p class="prompt"><span class="pr" aria-hidden="true">❯</span> {{sernik.factsTitle}}</p>
-          <dl class="kv">
-            <dt>{{sernik.fact.handle}}</dt><dd>sernik77</dd>
-            <dt>{{sernik.fact.align}}</dt><dd>{{sernik.fact.alignValue}}</dd>
-            <dt>{{sernik.fact.ethics}}</dt><dd>{{sernik.fact.ethicsValue}}</dd>
-            <dt>{{sernik.fact.philo}}</dt><dd>{{sernik.fact.philoValue}}</dd>
-            <dt>{{sernik.fact.base}}</dt><dd>{{sernik.fact.baseValue}}</dd>
-            <dt>{{sernik.fact.since}}</dt><dd>2021</dd>
-          </dl>
-          <h3 class="label">{{sernik.interests}}</h3>
-          <ul class="tags">
-            <li class="hot">{{sernik.i.math}}</li><li>{{sernik.i.ml}}</li><li>{{sernik.i.ds}}</li><li>{{sernik.i.cs}}</li><li>{{sernik.i.phys}}</li>
-            <li>{{sernik.i.quantum}}</li><li>{{sernik.i.astro}}</li><li>{{sernik.i.bio}}</li><li>{{sernik.i.chem}}</li>
+          <h3 class="label first">{{sernik.contact}}</h3>
+          <p class="best">{{sernik.contactBest}}</p>
+          <ul class="contact">
+            <li class="hot"><button type="button" data-copy="sx66" data-label="sx66" data-done="{{systems.copied}}" aria-label="{{systems.copy}}: sx66"><b>Discord</b><span><em>sx66</em><small>{{sernik.dcNote}}</small></span><i aria-hidden="true">⧉</i></button></li>
+            <li><a href="mailto:eval.atob@gmail.com"><b>Mail</b><span><em>eval.atob@gmail.com</em><small>{{sernik.mail.pro}}</small></span><i aria-hidden="true">→</i></a></li>
+            <li><a href="mailto:serainox@gmail.com"><b>Mail</b><span><em>serainox@gmail.com</em><small>{{sernik.mail.casual}}</small></span><i aria-hidden="true">→</i></a></li>
+            <li><a href="mailto:szmelcinc@gmail.com"><b>Mail</b><span><em>szmelcinc@gmail.com</em><small>{{sernik.mail.szmelc}}</small></span><i aria-hidden="true">→</i></a></li>
           </ul>
           <h3 class="label">{{sernik.links}}</h3>
-          <ul class="rows">
-            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>github.com/sernik77</small><span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://szmelc.com/" target="_blank" rel="noopener noreferrer"><span>szmelc.com</span><small>szmelc.com</small><span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer"><span>Discord</span><small>discord.gg/M45WJhJgyc</small><span class="arr" aria-hidden="true">↗</span></a></li>
+          <ul class="rows me-links">
+            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>sernik77</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.youtube.com/@LinuxMajster" target="_blank" rel="noopener noreferrer"><span>{{sernik.yt}}</span><small>@LinuxMajster</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLYxEMAtBV9z-gjAwixYQPH6VBiGHVLZaj" target="_blank" rel="noopener noreferrer"><span>{{sernik.music}}</span><small>{{sernik.musicNote}}</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://szmelc.com/" target="_blank" rel="noopener noreferrer"><span>szmelc.com</span><small>web</small><span class="arr" aria-hidden="true">↗</span></a></li>
           </ul>
         </aside>
       </section>
@@ -316,15 +329,17 @@
         </div>
       </section>
 
-      <!-- 05 DISCORD : big statement + QR invite -->
+      <!-- 05 DISCORD : statement + notices | live server widget -->
       <section class="panel p-discord" id="panel-discord" role="tabpanel" aria-labelledby="tab-discord" hidden>
         <div class="dc-text">
           <p class="kicker" data-r>{{discord.kicker}}</p>
           <h2 class="title big" data-r>{{discord.title}}</h2>
           <p class="sub" data-r>{{discord.lead}}</p>
-          <div class="actions" data-r>
-            <a class="btn btn-fill" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">{{discord.cta}} <span class="arr" aria-hidden="true">↗</span></a>
-          </div>
+          <ul class="notices" data-r>
+            <li class="n18"><b>18+</b><span>{{discord.n18}}</span></li>
+            <li><b>PL</b><span>{{discord.nPl}}</span></li>
+            <li><b>WWW</b><span>{{discord.nWorld}}</span></li>
+          </ul>
           <h3 class="label" data-r>{{discord.rulesTitle}}</h3>
           <ol class="rules" data-r>
             <li>{{discord.rule1}}</li>
@@ -333,13 +348,53 @@
             <li>{{discord.rule4}}</li>
           </ol>
         </div>
-        <div class="invite" data-r>
-          <div class="qr">{{DISCORD_QR}}</div>
-          <p class="invite-k">{{discord.qr}}</p>
-          <button class="invite-url" type="button" data-copy="https://discord.gg/M45WJhJgyc" data-label="{{discord.copyInvite}}" data-done="{{systems.copied}}" aria-label="{{discord.copyInvite}}: discord.gg/M45WJhJgyc">
-            <span>discord.gg/<b>M45WJhJgyc</b></span><em>{{discord.copyInvite}}</em>
-          </button>
-        </div>
+
+        <article class="dw" data-r data-dw aria-label="{{discord.widgetLabel}}">
+          <div class="dw-banner">
+            <img src="{{LANG_DIR}}assets/discord-banner.webp" width="959" height="539" alt="" loading="lazy" decoding="async" data-dw-banner />
+          </div>
+          <header class="dw-head">
+            <img class="dw-icon" src="{{LANG_DIR}}assets/discord-icon.webp" width="256" height="256" alt="" data-dw-icon />
+            <div class="dw-id">
+              <h3><span data-dw-name>𝐒𝐳𝐦𝐞𝐥𝐜™</span> <span class="dw-tag"><img src="{{LANG_DIR}}assets/discord-badge.webp" width="16" height="16" alt="" data-dw-badge /><span data-dw-tag>AI™</span></span></h3>
+              <p data-dw-desc>𝙋𝙡𝙖𝙣𝙩𝙖𝙘𝙟𝙖 𝙀𝙟𝘼𝙟 𝙎𝙡𝙤𝙥𝙖! （詠ボス）</p>
+            </div>
+          </header>
+          <p class="dw-stats">
+            <span class="on"><i aria-hidden="true"></i><b data-dw-online>14</b> {{discord.online}}</span>
+            <span><i aria-hidden="true"></i><b data-dw-members>118</b> {{discord.members}}</span>
+            <span class="src" data-dw-src data-l-live="{{discord.live}}">{{discord.static}}</span>
+          </p>
+          <ul class="dw-traits" data-dw-traits>
+            <li><span aria-hidden="true">🤔</span>𝙎𝙕𝙈𝙀𝙇©</li>
+            <li><span aria-hidden="true">🐱</span>Kotalitaryzm</li>
+            <li><span aria-hidden="true">⚖️</span>Anarcho Liberalizm</li>
+            <li><span aria-hidden="true">⚛️</span>𝚂𝚣𝚖𝚎𝚕𝚌™</li>
+            <li><span aria-hidden="true">💀</span>Czarna Komedia</li>
+          </ul>
+          <div class="dw-tabs" role="tablist" aria-label="{{discord.widgetLabel}}">
+            <button role="tab" id="dt-online" aria-controls="dp-online" aria-selected="true">{{discord.tabOnline}} <small data-dw-online>14</small></button>
+            <button role="tab" id="dt-voice" aria-controls="dp-voice" aria-selected="false" tabindex="-1">{{discord.tabVoice}}</button>
+            <button role="tab" id="dt-qr" aria-controls="dp-qr" aria-selected="false" tabindex="-1">{{discord.tabQr}}</button>
+          </div>
+          <div class="dw-pane" id="dp-online" role="tabpanel" aria-labelledby="dt-online" tabindex="0">
+            <ul class="dw-people" data-dw-people><li class="dw-empty">discord.gg/M45WJhJgyc</li></ul>
+          </div>
+          <div class="dw-pane" id="dp-voice" role="tabpanel" aria-labelledby="dt-voice" tabindex="0" hidden>
+            <ul class="dw-voice" data-dw-voice><li>Gwiezdna Flota</li><li>meow</li><li>voice🎙️</li></ul>
+          </div>
+          <div class="dw-pane dw-qrpane" id="dp-qr" role="tabpanel" aria-labelledby="dt-qr" tabindex="0" hidden>
+            <div class="qr">{{DISCORD_QR}}</div>
+            <p>{{discord.qrScan}}</p>
+          </div>
+          <footer class="dw-foot">
+            <a class="btn btn-fill" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">{{discord.cta}} <span class="arr" aria-hidden="true">↗</span></a>
+            <button class="invite-url" type="button" data-copy="https://discord.gg/M45WJhJgyc" data-label="{{discord.copyInvite}}" data-done="{{systems.copied}}" aria-label="{{discord.copyInvite}}: discord.gg/M45WJhJgyc">
+              <span>discord.gg/<b>M45WJhJgyc</b></span><em>{{discord.copyInvite}}</em>
+            </button>
+          </footer>
+          <p class="dw-note">{{discord.approval}}</p>
+        </article>
       </section>
 
       <!-- 06 GITHUB : live dashboard -->
@@ -426,12 +481,26 @@
             <li><code>2021</code><strong>{{timeline.2021.title}}</strong><p>{{timeline.2021.text}}</p></li>
           </ol>
         </div>
-        <aside class="ab-contact" data-r>
-          <h3 class="label">{{about.contactTitle}}</h3>
-          <ul class="rows">
-            <li><a href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer"><span>{{about.contact.github}}</span><small>github.com/Szmelc-INC</small><span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer"><span>{{about.contact.discord}}</span><small>discord.gg/M45WJhJgyc</small><span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a href="mailto:szmelcinc@gmail.com"><span>{{about.contact.email}}</span><small>szmelcinc@gmail.com</small><span class="arr" aria-hidden="true">→</span></a></li>
+        <aside class="ab-team" data-r>
+          <h3 class="label">{{about.team}}</h3>
+          <ul class="admins">
+            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/sernik.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Sernik</b><em>@sernik77</em><small>{{about.founder}} · {{about.admin}}</small></span></a></li>
+            <li><a href="https://github.com/hajtuszko" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/team/hajtuszko.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Henderson</b><em>@hajtuszko</em><small>{{about.admin}}</small></span></a></li>
+            <li><a href="https://github.com/PolskiKocurek" target="_blank" rel="noopener noreferrer"><img src="{{LANG_DIR}}assets/team/PolskiKocurek.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Polski Kotek (Polish Cat)</b><em>@PolskiKocurek</em><small>{{about.admin}}</small></span></a></li>
+          </ul>
+          <h3 class="label">{{about.membersTitle}}</h3>
+          <ul class="crew">
+            <li><a href="https://github.com/kameqdev" target="_blank" rel="noopener noreferrer" title="Kameq (@kameqdev)"><img src="{{LANG_DIR}}assets/team/kameqdev.webp" width="96" height="96" alt="" loading="lazy" /><span>Kameq</span></a></li>
+            <li><a href="https://github.com/PSz00" target="_blank" rel="noopener noreferrer" title="P.Sz (@PSz00)"><img src="{{LANG_DIR}}assets/team/PSz00.webp" width="96" height="96" alt="" loading="lazy" /><span>P.Sz</span></a></li>
+            <li><a href="https://github.com/s1csty9" target="_blank" rel="noopener noreferrer" title="s1c (@s1csty9)"><img src="{{LANG_DIR}}assets/team/s1csty9.webp" width="96" height="96" alt="" loading="lazy" /><span>s1c</span></a></li>
+            <li><a href="https://github.com/MajsterTynek" target="_blank" rel="noopener noreferrer" title="MajsterTynek (@MajsterTynek)"><img src="{{LANG_DIR}}assets/team/MajsterTynek.webp" width="96" height="96" alt="" loading="lazy" /><span>MajsterTynek</span></a></li>
+            <li><a href="https://github.com/MisterChrzaszcz" target="_blank" rel="noopener noreferrer" title="MisterChrzaszcz (@MisterChrzaszcz)"><img src="{{LANG_DIR}}assets/team/MisterChrzaszcz.webp" width="96" height="96" alt="" loading="lazy" /><span>MisterChrzaszcz</span></a></li>
+            <li><a href="https://github.com/kapitanzjeb" target="_blank" rel="noopener noreferrer" title="kapitanzjeb (@kapitanzjeb)"><img src="{{LANG_DIR}}assets/team/kapitanzjeb.webp" width="96" height="96" alt="" loading="lazy" /><span>kapitanzjeb</span></a></li>
+            <li><a href="https://github.com/Iudaeus-Daemonicus" target="_blank" rel="noopener noreferrer" title="Iudaeus-Daemonicus (@Iudaeus-Daemonicus)"><img src="{{LANG_DIR}}assets/team/Iudaeus-Daemonicus.webp" width="96" height="96" alt="" loading="lazy" /><span>Iudaeus-Daemonicus</span></a></li>
+            <li><a href="https://github.com/unknowwn-glitch" target="_blank" rel="noopener noreferrer" title="unknowwn-glitch (@unknowwn-glitch)"><img src="{{LANG_DIR}}assets/team/unknowwn-glitch.webp" width="96" height="96" alt="" loading="lazy" /><span>unknowwn-glitch</span></a></li>
+          </ul>
+          <ul class="rows team-more">
+            <li><a href="#panel-sernik" data-tab-link><span>{{about.contactTitle}}</span><small>{{about.contactMore}}</small><span class="arr" aria-hidden="true">→</span></a></li>
           </ul>
         </aside>
       </section>

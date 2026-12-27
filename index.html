@@ -195,12 +195,23 @@
 
       <!-- 02 SERNIK : portrait | bio | whoami -->
       <section class="panel p-sernik" id="panel-sernik" role="tabpanel" aria-labelledby="tab-sernik" hidden>
-        <figure class="portrait" data-r aria-hidden="true">
-          <span class="portrait-grid"></span>
-          <span class="portrait-mono">S/</span>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <figcaption>sernik77</figcaption>
-        </figure>
+        <div class="me">
+          <figure class="portrait" data-r>
+            <img src="assets/sernik.webp" width="460" height="460" alt="Sernik, founder of Szmelc.INC" decoding="async" />
+            <span class="portrait-grid" aria-hidden="true"></span>
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+            <figcaption>sernik77</figcaption>
+          </figure>
+          <div class="facts" data-r>
+            <p class="prompt"><span class="pr" aria-hidden="true">❯</span> whoami</p>
+            <dl class="kv">
+              <dt>handle</dt><dd>sernik77</dd>
+              <dt>alignment</dt><dd>chaotic good</dd>
+              <dt>ethics</dt><dd>effective altruism</dd>
+              <dt>philosophy</dt><dd>absurdism</dd>
+            </dl>
+          </div>
+        </div>
 
         <div class="bio">
           <p class="kicker" data-r>Founder</p>
@@ -209,28 +220,30 @@
           <p data-r>Systems architect, software engineer and security researcher, professionally. He designs and builds Szmelc end to end: installers and package repositories, AI agents, security labs and everything in between.</p>
           <p data-r>Long-term, mathematics comes first: he wants to become a mathematician. The universe is a mathematical structure, and mathematics is the lowest-level programming language; everything that exists, or could, is written in it.</p>
           <blockquote class="quote" data-r><p>Nothing has meaning, so everything does.</p></blockquote>
+          <div data-r>
+            <h3 class="label">Interests</h3>
+            <ul class="tags">
+              <li class="hot">Mathematics</li><li>Machine learning</li><li>Data science</li><li>Computer science</li><li>Physics</li>
+              <li>Quantum</li><li>Astrophysics</li><li>Biology</li><li>Chemistry</li>
+            </ul>
+          </div>
         </div>
 
         <aside class="whoami" data-r>
-          <p class="prompt"><span class="pr" aria-hidden="true">❯</span> whoami</p>
-          <dl class="kv">
-            <dt>handle</dt><dd>sernik77</dd>
-            <dt>alignment</dt><dd>chaotic good</dd>
-            <dt>ethics</dt><dd>effective altruism</dd>
-            <dt>philosophy</dt><dd>absurdism</dd>
-            <dt>base</dt><dd>Poland · Arch Linux</dd>
-            <dt>online since</dt><dd>2021</dd>
-          </dl>
-          <h3 class="label">Interests</h3>
-          <ul class="tags">
-            <li class="hot">Mathematics</li><li>Machine learning</li><li>Data science</li><li>Computer science</li><li>Physics</li>
-            <li>Quantum</li><li>Astrophysics</li><li>Biology</li><li>Chemistry</li>
+          <h3 class="label first">Contact</h3>
+          <p class="best">Fastest: add me on Discord or drop into the Szmelc server.</p>
+          <ul class="contact">
+            <li class="hot"><button type="button" data-copy="sx66" data-label="sx66" data-done="Copied" aria-label="Copy: sx66"><b>Discord</b><span><em>sx66</em><small>Discord handle</small></span><i aria-hidden="true">⧉</i></button></li>
+            <li><a href="mailto:eval.atob@gmail.com"><b>Mail</b><span><em>eval.atob@gmail.com</em><small>professional mail only</small></span><i aria-hidden="true">→</i></a></li>
+            <li><a href="mailto:serainox@gmail.com"><b>Mail</b><span><em>serainox@gmail.com</em><small>casual, to me</small></span><i aria-hidden="true">→</i></a></li>
+            <li><a href="mailto:szmelcinc@gmail.com"><b>Mail</b><span><em>szmelcinc@gmail.com</em><small>Szmelc matters and questions about Szmelc</small></span><i aria-hidden="true">→</i></a></li>
           </ul>
           <h3 class="label">Links</h3>
-          <ul class="rows">
-            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>github.com/sernik77</small><span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://szmelc.com/" target="_blank" rel="noopener noreferrer"><span>szmelc.com</span><small>szmelc.com</small><span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer"><span>Discord</span><small>discord.gg/M45WJhJgyc</small><span class="arr" aria-hidden="true">↗</span></a></li>
+          <ul class="rows me-links">
+            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>sernik77</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.youtube.com/@LinuxMajster" target="_blank" rel="noopener noreferrer"><span>YouTube</span><small>@LinuxMajster</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLYxEMAtBV9z-gjAwixYQPH6VBiGHVLZaj" target="_blank" rel="noopener noreferrer"><span>Music [AlgoRytmy]</span><small>YouTube playlist</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://szmelc.com/" target="_blank" rel="noopener noreferrer"><span>szmelc.com</span><small>web</small><span class="arr" aria-hidden="true">↗</span></a></li>
           </ul>
         </aside>
       </section>
@@ -316,15 +329,17 @@
         </div>
       </section>
 
-      <!-- 05 DISCORD : big statement + QR invite -->
+      <!-- 05 DISCORD : statement + notices | live server widget -->
       <section class="panel p-discord" id="panel-discord" role="tabpanel" aria-labelledby="tab-discord" hidden>
         <div class="dc-text">
           <p class="kicker" data-r>Community</p>
           <h2 class="title big" data-r>Talk to humans.</h2>
-          <p class="sub" data-r>Questions, bugs, memes and the occasional 3 a.m. idea. The fastest way to reach Szmelc.</p>
-          <div class="actions" data-r>
-            <a class="btn btn-fill" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">Join the Discord <span class="arr" aria-hidden="true">↗</span></a>
-          </div>
+          <p class="sub" data-r>Questions, bugs, memes and the occasional 3 a.m. idea. The fastest way to reach Szmelc and Sernik.</p>
+          <ul class="notices" data-r>
+            <li class="n18"><b>18+</b><span>18+ and NSFW: technology plus shitpost memes.</span></li>
+            <li><b>PL</b><span>Primarily Polish-speaking.</span></li>
+            <li><b>WWW</b><span>People from all over the world are welcome. You do not need to speak Polish: consider yourself invited.</span></li>
+          </ul>
           <h3 class="label" data-r>House rules</h3>
           <ol class="rules" data-r>
             <li>No bloat.</li>
@@ -333,13 +348,53 @@
             <li>Show the repo, not just the screenshot.</li>
           </ol>
         </div>
-        <div class="invite" data-r>
-          <div class="qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="0" width="7" height="1" style="--d:200ms"/><rect x="10" y="0" width="5" height="1" style="--d:80ms"/><rect x="18" y="0" width="7" height="1" style="--d:240ms"/><rect x="0" y="1" width="1" height="1" style="--d:400ms"/><rect x="6" y="1" width="1" height="1" style="--d:0ms"/><rect x="9" y="1" width="2" height="1" style="--d:40ms"/><rect x="13" y="1" width="2" height="1" style="--d:320ms"/><rect x="16" y="1" width="1" height="1" style="--d:40ms"/><rect x="18" y="1" width="1" height="1" style="--d:200ms"/><rect x="24" y="1" width="1" height="1" style="--d:360ms"/><rect x="0" y="2" width="1" height="1" style="--d:0ms"/><rect x="2" y="2" width="3" height="1" style="--d:320ms"/><rect x="6" y="2" width="1" height="1" style="--d:120ms"/><rect x="11" y="2" width="2" height="1" style="--d:0ms"/><rect x="14" y="2" width="1" height="1" style="--d:40ms"/><rect x="16" y="2" width="1" height="1" style="--d:240ms"/><rect x="18" y="2" width="1" height="1" style="--d:240ms"/><rect x="20" y="2" width="3" height="1" style="--d:40ms"/><rect x="24" y="2" width="1" height="1" style="--d:120ms"/><rect x="0" y="3" width="1" height="1" style="--d:40ms"/><rect x="2" y="3" width="3" height="1" style="--d:320ms"/><rect x="6" y="3" width="1" height="1" style="--d:240ms"/><rect x="8" y="3" width="1" height="1" style="--d:0ms"/><rect x="12" y="3" width="3" height="1" style="--d:360ms"/><rect x="16" y="3" width="1" height="1" style="--d:40ms"/><rect x="18" y="3" width="1" height="1" style="--d:120ms"/><rect x="20" y="3" width="3" height="1" style="--d:400ms"/><rect x="24" y="3" width="1" height="1" style="--d:400ms"/><rect x="0" y="4" width="1" height="1" style="--d:360ms"/><rect x="2" y="4" width="3" height="1" style="--d:0ms"/><rect x="6" y="4" width="1" height="1" style="--d:360ms"/><rect x="8" y="4" width="2" height="1" style="--d:360ms"/><rect x="11" y="4" width="1" height="1" style="--d:240ms"/><rect x="13" y="4" width="1" height="1" style="--d:0ms"/><rect x="16" y="4" width="1" height="1" style="--d:120ms"/><rect x="18" y="4" width="1" height="1" style="--d:0ms"/><rect x="20" y="4" width="3" height="1" style="--d:320ms"/><rect x="24" y="4" width="1" height="1" style="--d:80ms"/><rect x="0" y="5" width="1" height="1" style="--d:160ms"/><rect x="6" y="5" width="1" height="1" style="--d:240ms"/><rect x="13" y="5" width="2" height="1" style="--d:80ms"/><rect x="18" y="5" width="1" height="1" style="--d:320ms"/><rect x="24" y="5" width="1" height="1" style="--d:40ms"/><rect x="0" y="6" width="7" height="1" style="--d:360ms"/><rect x="8" y="6" width="1" height="1" style="--d:160ms"/><rect x="10" y="6" width="1" height="1" style="--d:320ms"/><rect x="12" y="6" width="1" height="1" style="--d:400ms"/><rect x="14" y="6" width="1" height="1" style="--d:80ms"/><rect x="16" y="6" width="1" height="1" style="--d:40ms"/><rect x="18" y="6" width="7" height="1" style="--d:360ms"/><rect x="10" y="7" width="1" height="1" style="--d:360ms"/><rect x="12" y="7" width="1" height="1" style="--d:400ms"/><rect x="14" y="7" width="3" height="1" style="--d:120ms"/><rect x="0" y="8" width="2" height="1" style="--d:200ms"/><rect x="5" y="8" width="3" height="1" style="--d:40ms"/><rect x="9" y="8" width="1" height="1" style="--d:320ms"/><rect x="11" y="8" width="1" height="1" style="--d:440ms"/><rect x="14" y="8" width="1" height="1" style="--d:40ms"/><rect x="20" y="8" width="2" height="1" style="--d:360ms"/><rect x="0" y="9" width="1" height="1" style="--d:0ms"/><rect x="3" y="9" width="3" height="1" style="--d:360ms"/><rect x="7" y="9" width="3" height="1" style="--d:120ms"/><rect x="11" y="9" width="1" height="1" style="--d:280ms"/><rect x="13" y="9" width="4" height="1" style="--d:400ms"/><rect x="19" y="9" width="5" height="1" style="--d:320ms"/><rect x="1" y="10" width="3" height="1" style="--d:240ms"/><rect x="6" y="10" width="3" height="1" style="--d:480ms"/><rect x="10" y="10" width="1" height="1" style="--d:200ms"/><rect x="14" y="10" width="2" height="1" style="--d:280ms"/><rect x="21" y="10" width="1" height="1" style="--d:360ms"/><rect x="23" y="10" width="2" height="1" style="--d:280ms"/><rect x="0" y="11" width="3" height="1" style="--d:200ms"/><rect x="5" y="11" width="1" height="1" style="--d:160ms"/><rect x="7" y="11" width="1" height="1" style="--d:120ms"/><rect x="9" y="11" width="1" height="1" style="--d:480ms"/><rect x="11" y="11" width="1" height="1" style="--d:80ms"/><rect x="14" y="11" width="1" height="1" style="--d:440ms"/><rect x="16" y="11" width="4" height="1" style="--d:480ms"/><rect x="21" y="11" width="1" height="1" style="--d:120ms"/><rect x="24" y="11" width="1" height="1" style="--d:40ms"/><rect x="1" y="12" width="1" height="1" style="--d:360ms"/><rect x="4" y="12" width="1" height="1" style="--d:160ms"/><rect x="6" y="12" width="1" height="1" style="--d:320ms"/><rect x="8" y="12" width="2" height="1" style="--d:280ms"/><rect x="11" y="12" width="2" height="1" style="--d:200ms"/><rect x="14" y="12" width="3" height="1" style="--d:440ms"/><rect x="18" y="12" width="2" height="1" style="--d:280ms"/><rect x="24" y="12" width="1" height="1" style="--d:160ms"/><rect x="0" y="13" width="6" height="1" style="--d:360ms"/><rect x="9" y="13" width="1" height="1" style="--d:40ms"/><rect x="11" y="13" width="1" height="1" style="--d:40ms"/><rect x="14" y="13" width="4" height="1" style="--d:320ms"/><rect x="19" y="13" width="1" height="1" style="--d:240ms"/><rect x="23" y="13" width="1" height="1" style="--d:80ms"/><rect x="0" y="14" width="1" height="1" style="--d:480ms"/><rect x="2" y="14" width="1" height="1" style="--d:200ms"/><rect x="4" y="14" width="1" height="1" style="--d:80ms"/><rect x="6" y="14" width="2" height="1" style="--d:280ms"/><rect x="10" y="14" width="1" height="1" style="--d:240ms"/><rect x="12" y="14" width="1" height="1" style="--d:0ms"/><rect x="14" y="14" width="2" height="1" style="--d:400ms"/><rect x="18" y="14" width="4" height="1" style="--d:40ms"/><rect x="23" y="14" width="2" height="1" style="--d:480ms"/><rect x="0" y="15" width="1" height="1" style="--d:320ms"/><rect x="2" y="15" width="1" height="1" style="--d:360ms"/><rect x="4" y="15" width="1" height="1" style="--d:480ms"/><rect x="7" y="15" width="2" height="1" style="--d:200ms"/><rect x="11" y="15" width="2" height="1" style="--d:200ms"/><rect x="14" y="15" width="4" height="1" style="--d:440ms"/><rect x="19" y="15" width="1" height="1" style="--d:200ms"/><rect x="21" y="15" width="2" height="1" style="--d:360ms"/><rect x="24" y="15" width="1" height="1" style="--d:280ms"/><rect x="0" y="16" width="1" height="1" style="--d:360ms"/><rect x="4" y="16" width="4" height="1" style="--d:480ms"/><rect x="9" y="16" width="1" height="1" style="--d:280ms"/><rect x="11" y="16" width="3" height="1" style="--d:40ms"/><rect x="15" y="16" width="6" height="1" style="--d:40ms"/><rect x="22" y="16" width="1" height="1" style="--d:160ms"/><rect x="8" y="17" width="2" height="1" style="--d:280ms"/><rect x="14" y="17" width="3" height="1" style="--d:440ms"/><rect x="20" y="17" width="1" height="1" style="--d:400ms"/><rect x="0" y="18" width="7" height="1" style="--d:40ms"/><rect x="8" y="18" width="1" height="1" style="--d:0ms"/><rect x="10" y="18" width="4" height="1" style="--d:440ms"/><rect x="16" y="18" width="1" height="1" style="--d:440ms"/><rect x="18" y="18" width="1" height="1" style="--d:160ms"/><rect x="20" y="18" width="1" height="1" style="--d:400ms"/><rect x="24" y="18" width="1" height="1" style="--d:360ms"/><rect x="0" y="19" width="1" height="1" style="--d:400ms"/><rect x="6" y="19" width="1" height="1" style="--d:280ms"/><rect x="8" y="19" width="1" height="1" style="--d:160ms"/><rect x="10" y="19" width="1" height="1" style="--d:440ms"/><rect x="12" y="19" width="1" height="1" style="--d:240ms"/><rect x="14" y="19" width="3" height="1" style="--d:400ms"/><rect x="20" y="19" width="1" height="1" style="--d:200ms"/><rect x="23" y="19" width="2" height="1" style="--d:0ms"/><rect x="0" y="20" width="1" height="1" style="--d:280ms"/><rect x="2" y="20" width="3" height="1" style="--d:200ms"/><rect x="6" y="20" width="1" height="1" style="--d:80ms"/><rect x="9" y="20" width="4" height="1" style="--d:360ms"/><rect x="14" y="20" width="7" height="1" style="--d:40ms"/><rect x="22" y="20" width="2" height="1" style="--d:280ms"/><rect x="0" y="21" width="1" height="1" style="--d:0ms"/><rect x="2" y="21" width="3" height="1" style="--d:120ms"/><rect x="6" y="21" width="1" height="1" style="--d:480ms"/><rect x="10" y="21" width="2" height="1" style="--d:160ms"/><rect x="15" y="21" width="1" height="1" style="--d:80ms"/><rect x="17" y="21" width="2" height="1" style="--d:440ms"/><rect x="23" y="21" width="2" height="1" style="--d:120ms"/><rect x="0" y="22" width="1" height="1" style="--d:240ms"/><rect x="2" y="22" width="3" height="1" style="--d:240ms"/><rect x="6" y="22" width="1" height="1" style="--d:280ms"/><rect x="9" y="22" width="1" height="1" style="--d:40ms"/><rect x="12" y="22" width="3" height="1" style="--d:80ms"/><rect x="16" y="22" width="1" height="1" style="--d:280ms"/><rect x="21" y="22" width="2" height="1" style="--d:240ms"/><rect x="24" y="22" width="1" height="1" style="--d:320ms"/><rect x="0" y="23" width="1" height="1" style="--d:160ms"/><rect x="6" y="23" width="1" height="1" style="--d:80ms"/><rect x="8" y="23" width="1" height="1" style="--d:240ms"/><rect x="11" y="23" width="2" height="1" style="--d:320ms"/><rect x="14" y="23" width="1" height="1" style="--d:160ms"/><rect x="16" y="23" width="1" height="1" style="--d:440ms"/><rect x="18" y="23" width="3" height="1" style="--d:240ms"/><rect x="24" y="23" width="1" height="1" style="--d:200ms"/><rect x="0" y="24" width="7" height="1" style="--d:400ms"/><rect x="8" y="24" width="2" height="1" style="--d:240ms"/><rect x="12" y="24" width="2" height="1" style="--d:120ms"/><rect x="16" y="24" width="1" height="1" style="--d:80ms"/><rect x="21" y="24" width="1" height="1" style="--d:40ms"/><rect x="24" y="24" width="1" height="1" style="--d:80ms"/></svg></div>
-          <p class="invite-k">Scan to join</p>
-          <button class="invite-url" type="button" data-copy="https://discord.gg/M45WJhJgyc" data-label="Copy invite" data-done="Copied" aria-label="Copy invite: discord.gg/M45WJhJgyc">
-            <span>discord.gg/<b>M45WJhJgyc</b></span><em>Copy invite</em>
-          </button>
-        </div>
+
+        <article class="dw" data-r data-dw aria-label="Szmelc Discord server">
+          <div class="dw-banner">
+            <img src="assets/discord-banner.webp" width="959" height="539" alt="" loading="lazy" decoding="async" data-dw-banner />
+          </div>
+          <header class="dw-head">
+            <img class="dw-icon" src="assets/discord-icon.webp" width="256" height="256" alt="" data-dw-icon />
+            <div class="dw-id">
+              <h3><span data-dw-name>𝐒𝐳𝐦𝐞𝐥𝐜™</span> <span class="dw-tag"><img src="assets/discord-badge.webp" width="16" height="16" alt="" data-dw-badge /><span data-dw-tag>AI™</span></span></h3>
+              <p data-dw-desc>𝙋𝙡𝙖𝙣𝙩𝙖𝙘𝙟𝙖 𝙀𝙟𝘼𝙟 𝙎𝙡𝙤𝙥𝙖! （詠ボス）</p>
+            </div>
+          </header>
+          <p class="dw-stats">
+            <span class="on"><i aria-hidden="true"></i><b data-dw-online>14</b> online</span>
+            <span><i aria-hidden="true"></i><b data-dw-members>118</b> members</span>
+            <span class="src" data-dw-src data-l-live="live">built-in</span>
+          </p>
+          <ul class="dw-traits" data-dw-traits>
+            <li><span aria-hidden="true">🤔</span>𝙎𝙕𝙈𝙀𝙇©</li>
+            <li><span aria-hidden="true">🐱</span>Kotalitaryzm</li>
+            <li><span aria-hidden="true">⚖️</span>Anarcho Liberalizm</li>
+            <li><span aria-hidden="true">⚛️</span>𝚂𝚣𝚖𝚎𝚕𝚌™</li>
+            <li><span aria-hidden="true">💀</span>Czarna Komedia</li>
+          </ul>
+          <div class="dw-tabs" role="tablist" aria-label="Szmelc Discord server">
+            <button role="tab" id="dt-online" aria-controls="dp-online" aria-selected="true">Online <small data-dw-online>14</small></button>
+            <button role="tab" id="dt-voice" aria-controls="dp-voice" aria-selected="false" tabindex="-1">Voice</button>
+            <button role="tab" id="dt-qr" aria-controls="dp-qr" aria-selected="false" tabindex="-1">QR</button>
+          </div>
+          <div class="dw-pane" id="dp-online" role="tabpanel" aria-labelledby="dt-online" tabindex="0">
+            <ul class="dw-people" data-dw-people><li class="dw-empty">discord.gg/M45WJhJgyc</li></ul>
+          </div>
+          <div class="dw-pane" id="dp-voice" role="tabpanel" aria-labelledby="dt-voice" tabindex="0" hidden>
+            <ul class="dw-voice" data-dw-voice><li>Gwiezdna Flota</li><li>meow</li><li>voice🎙️</li></ul>
+          </div>
+          <div class="dw-pane dw-qrpane" id="dp-qr" role="tabpanel" aria-labelledby="dt-qr" tabindex="0" hidden>
+            <div class="qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="0" width="7" height="1" style="--d:200ms"/><rect x="10" y="0" width="5" height="1" style="--d:80ms"/><rect x="18" y="0" width="7" height="1" style="--d:240ms"/><rect x="0" y="1" width="1" height="1" style="--d:400ms"/><rect x="6" y="1" width="1" height="1" style="--d:0ms"/><rect x="9" y="1" width="2" height="1" style="--d:40ms"/><rect x="13" y="1" width="2" height="1" style="--d:320ms"/><rect x="16" y="1" width="1" height="1" style="--d:40ms"/><rect x="18" y="1" width="1" height="1" style="--d:200ms"/><rect x="24" y="1" width="1" height="1" style="--d:360ms"/><rect x="0" y="2" width="1" height="1" style="--d:0ms"/><rect x="2" y="2" width="3" height="1" style="--d:320ms"/><rect x="6" y="2" width="1" height="1" style="--d:120ms"/><rect x="11" y="2" width="2" height="1" style="--d:0ms"/><rect x="14" y="2" width="1" height="1" style="--d:40ms"/><rect x="16" y="2" width="1" height="1" style="--d:240ms"/><rect x="18" y="2" width="1" height="1" style="--d:240ms"/><rect x="20" y="2" width="3" height="1" style="--d:40ms"/><rect x="24" y="2" width="1" height="1" style="--d:120ms"/><rect x="0" y="3" width="1" height="1" style="--d:40ms"/><rect x="2" y="3" width="3" height="1" style="--d:320ms"/><rect x="6" y="3" width="1" height="1" style="--d:240ms"/><rect x="8" y="3" width="1" height="1" style="--d:0ms"/><rect x="12" y="3" width="3" height="1" style="--d:360ms"/><rect x="16" y="3" width="1" height="1" style="--d:40ms"/><rect x="18" y="3" width="1" height="1" style="--d:120ms"/><rect x="20" y="3" width="3" height="1" style="--d:400ms"/><rect x="24" y="3" width="1" height="1" style="--d:400ms"/><rect x="0" y="4" width="1" height="1" style="--d:360ms"/><rect x="2" y="4" width="3" height="1" style="--d:0ms"/><rect x="6" y="4" width="1" height="1" style="--d:360ms"/><rect x="8" y="4" width="2" height="1" style="--d:360ms"/><rect x="11" y="4" width="1" height="1" style="--d:240ms"/><rect x="13" y="4" width="1" height="1" style="--d:0ms"/><rect x="16" y="4" width="1" height="1" style="--d:120ms"/><rect x="18" y="4" width="1" height="1" style="--d:0ms"/><rect x="20" y="4" width="3" height="1" style="--d:320ms"/><rect x="24" y="4" width="1" height="1" style="--d:80ms"/><rect x="0" y="5" width="1" height="1" style="--d:160ms"/><rect x="6" y="5" width="1" height="1" style="--d:240ms"/><rect x="13" y="5" width="2" height="1" style="--d:80ms"/><rect x="18" y="5" width="1" height="1" style="--d:320ms"/><rect x="24" y="5" width="1" height="1" style="--d:40ms"/><rect x="0" y="6" width="7" height="1" style="--d:360ms"/><rect x="8" y="6" width="1" height="1" style="--d:160ms"/><rect x="10" y="6" width="1" height="1" style="--d:320ms"/><rect x="12" y="6" width="1" height="1" style="--d:400ms"/><rect x="14" y="6" width="1" height="1" style="--d:80ms"/><rect x="16" y="6" width="1" height="1" style="--d:40ms"/><rect x="18" y="6" width="7" height="1" style="--d:360ms"/><rect x="10" y="7" width="1" height="1" style="--d:360ms"/><rect x="12" y="7" width="1" height="1" style="--d:400ms"/><rect x="14" y="7" width="3" height="1" style="--d:120ms"/><rect x="0" y="8" width="2" height="1" style="--d:200ms"/><rect x="5" y="8" width="3" height="1" style="--d:40ms"/><rect x="9" y="8" width="1" height="1" style="--d:320ms"/><rect x="11" y="8" width="1" height="1" style="--d:440ms"/><rect x="14" y="8" width="1" height="1" style="--d:40ms"/><rect x="20" y="8" width="2" height="1" style="--d:360ms"/><rect x="0" y="9" width="1" height="1" style="--d:0ms"/><rect x="3" y="9" width="3" height="1" style="--d:360ms"/><rect x="7" y="9" width="3" height="1" style="--d:120ms"/><rect x="11" y="9" width="1" height="1" style="--d:280ms"/><rect x="13" y="9" width="4" height="1" style="--d:400ms"/><rect x="19" y="9" width="5" height="1" style="--d:320ms"/><rect x="1" y="10" width="3" height="1" style="--d:240ms"/><rect x="6" y="10" width="3" height="1" style="--d:480ms"/><rect x="10" y="10" width="1" height="1" style="--d:200ms"/><rect x="14" y="10" width="2" height="1" style="--d:280ms"/><rect x="21" y="10" width="1" height="1" style="--d:360ms"/><rect x="23" y="10" width="2" height="1" style="--d:280ms"/><rect x="0" y="11" width="3" height="1" style="--d:200ms"/><rect x="5" y="11" width="1" height="1" style="--d:160ms"/><rect x="7" y="11" width="1" height="1" style="--d:120ms"/><rect x="9" y="11" width="1" height="1" style="--d:480ms"/><rect x="11" y="11" width="1" height="1" style="--d:80ms"/><rect x="14" y="11" width="1" height="1" style="--d:440ms"/><rect x="16" y="11" width="4" height="1" style="--d:480ms"/><rect x="21" y="11" width="1" height="1" style="--d:120ms"/><rect x="24" y="11" width="1" height="1" style="--d:40ms"/><rect x="1" y="12" width="1" height="1" style="--d:360ms"/><rect x="4" y="12" width="1" height="1" style="--d:160ms"/><rect x="6" y="12" width="1" height="1" style="--d:320ms"/><rect x="8" y="12" width="2" height="1" style="--d:280ms"/><rect x="11" y="12" width="2" height="1" style="--d:200ms"/><rect x="14" y="12" width="3" height="1" style="--d:440ms"/><rect x="18" y="12" width="2" height="1" style="--d:280ms"/><rect x="24" y="12" width="1" height="1" style="--d:160ms"/><rect x="0" y="13" width="6" height="1" style="--d:360ms"/><rect x="9" y="13" width="1" height="1" style="--d:40ms"/><rect x="11" y="13" width="1" height="1" style="--d:40ms"/><rect x="14" y="13" width="4" height="1" style="--d:320ms"/><rect x="19" y="13" width="1" height="1" style="--d:240ms"/><rect x="23" y="13" width="1" height="1" style="--d:80ms"/><rect x="0" y="14" width="1" height="1" style="--d:480ms"/><rect x="2" y="14" width="1" height="1" style="--d:200ms"/><rect x="4" y="14" width="1" height="1" style="--d:80ms"/><rect x="6" y="14" width="2" height="1" style="--d:280ms"/><rect x="10" y="14" width="1" height="1" style="--d:240ms"/><rect x="12" y="14" width="1" height="1" style="--d:0ms"/><rect x="14" y="14" width="2" height="1" style="--d:400ms"/><rect x="18" y="14" width="4" height="1" style="--d:40ms"/><rect x="23" y="14" width="2" height="1" style="--d:480ms"/><rect x="0" y="15" width="1" height="1" style="--d:320ms"/><rect x="2" y="15" width="1" height="1" style="--d:360ms"/><rect x="4" y="15" width="1" height="1" style="--d:480ms"/><rect x="7" y="15" width="2" height="1" style="--d:200ms"/><rect x="11" y="15" width="2" height="1" style="--d:200ms"/><rect x="14" y="15" width="4" height="1" style="--d:440ms"/><rect x="19" y="15" width="1" height="1" style="--d:200ms"/><rect x="21" y="15" width="2" height="1" style="--d:360ms"/><rect x="24" y="15" width="1" height="1" style="--d:280ms"/><rect x="0" y="16" width="1" height="1" style="--d:360ms"/><rect x="4" y="16" width="4" height="1" style="--d:480ms"/><rect x="9" y="16" width="1" height="1" style="--d:280ms"/><rect x="11" y="16" width="3" height="1" style="--d:40ms"/><rect x="15" y="16" width="6" height="1" style="--d:40ms"/><rect x="22" y="16" width="1" height="1" style="--d:160ms"/><rect x="8" y="17" width="2" height="1" style="--d:280ms"/><rect x="14" y="17" width="3" height="1" style="--d:440ms"/><rect x="20" y="17" width="1" height="1" style="--d:400ms"/><rect x="0" y="18" width="7" height="1" style="--d:40ms"/><rect x="8" y="18" width="1" height="1" style="--d:0ms"/><rect x="10" y="18" width="4" height="1" style="--d:440ms"/><rect x="16" y="18" width="1" height="1" style="--d:440ms"/><rect x="18" y="18" width="1" height="1" style="--d:160ms"/><rect x="20" y="18" width="1" height="1" style="--d:400ms"/><rect x="24" y="18" width="1" height="1" style="--d:360ms"/><rect x="0" y="19" width="1" height="1" style="--d:400ms"/><rect x="6" y="19" width="1" height="1" style="--d:280ms"/><rect x="8" y="19" width="1" height="1" style="--d:160ms"/><rect x="10" y="19" width="1" height="1" style="--d:440ms"/><rect x="12" y="19" width="1" height="1" style="--d:240ms"/><rect x="14" y="19" width="3" height="1" style="--d:400ms"/><rect x="20" y="19" width="1" height="1" style="--d:200ms"/><rect x="23" y="19" width="2" height="1" style="--d:0ms"/><rect x="0" y="20" width="1" height="1" style="--d:280ms"/><rect x="2" y="20" width="3" height="1" style="--d:200ms"/><rect x="6" y="20" width="1" height="1" style="--d:80ms"/><rect x="9" y="20" width="4" height="1" style="--d:360ms"/><rect x="14" y="20" width="7" height="1" style="--d:40ms"/><rect x="22" y="20" width="2" height="1" style="--d:280ms"/><rect x="0" y="21" width="1" height="1" style="--d:0ms"/><rect x="2" y="21" width="3" height="1" style="--d:120ms"/><rect x="6" y="21" width="1" height="1" style="--d:480ms"/><rect x="10" y="21" width="2" height="1" style="--d:160ms"/><rect x="15" y="21" width="1" height="1" style="--d:80ms"/><rect x="17" y="21" width="2" height="1" style="--d:440ms"/><rect x="23" y="21" width="2" height="1" style="--d:120ms"/><rect x="0" y="22" width="1" height="1" style="--d:240ms"/><rect x="2" y="22" width="3" height="1" style="--d:240ms"/><rect x="6" y="22" width="1" height="1" style="--d:280ms"/><rect x="9" y="22" width="1" height="1" style="--d:40ms"/><rect x="12" y="22" width="3" height="1" style="--d:80ms"/><rect x="16" y="22" width="1" height="1" style="--d:280ms"/><rect x="21" y="22" width="2" height="1" style="--d:240ms"/><rect x="24" y="22" width="1" height="1" style="--d:320ms"/><rect x="0" y="23" width="1" height="1" style="--d:160ms"/><rect x="6" y="23" width="1" height="1" style="--d:80ms"/><rect x="8" y="23" width="1" height="1" style="--d:240ms"/><rect x="11" y="23" width="2" height="1" style="--d:320ms"/><rect x="14" y="23" width="1" height="1" style="--d:160ms"/><rect x="16" y="23" width="1" height="1" style="--d:440ms"/><rect x="18" y="23" width="3" height="1" style="--d:240ms"/><rect x="24" y="23" width="1" height="1" style="--d:200ms"/><rect x="0" y="24" width="7" height="1" style="--d:400ms"/><rect x="8" y="24" width="2" height="1" style="--d:240ms"/><rect x="12" y="24" width="2" height="1" style="--d:120ms"/><rect x="16" y="24" width="1" height="1" style="--d:80ms"/><rect x="21" y="24" width="1" height="1" style="--d:40ms"/><rect x="24" y="24" width="1" height="1" style="--d:80ms"/></svg></div>
+            <p>Scan to join</p>
+          </div>
+          <footer class="dw-foot">
+            <a class="btn btn-fill" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">Join the Discord <span class="arr" aria-hidden="true">↗</span></a>
+            <button class="invite-url" type="button" data-copy="https://discord.gg/M45WJhJgyc" data-label="Copy invite" data-done="Copied" aria-label="Copy invite: discord.gg/M45WJhJgyc">
+              <span>discord.gg/<b>M45WJhJgyc</b></span><em>Copy invite</em>
+            </button>
+          </footer>
+          <p class="dw-note">New members are approved manually.</p>
+        </article>
       </section>
 
       <!-- 06 GITHUB : live dashboard -->
@@ -426,12 +481,26 @@
             <li><code>2021</code><strong>Sernik online</strong><p>First repositories, Linux experiments, bots and things easier to write than explain.</p></li>
           </ol>
         </div>
-        <aside class="ab-contact" data-r>
-          <h3 class="label">Contact</h3>
-          <ul class="rows">
-            <li><a href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>github.com/Szmelc-INC</small><span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer"><span>Discord</span><small>discord.gg/M45WJhJgyc</small><span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a href="mailto:szmelcinc@gmail.com"><span>Email</span><small>szmelcinc@gmail.com</small><span class="arr" aria-hidden="true">→</span></a></li>
+        <aside class="ab-team" data-r>
+          <h3 class="label">Team</h3>
+          <ul class="admins">
+            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><img src="assets/sernik.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Sernik</b><em>@sernik77</em><small>founder · admin</small></span></a></li>
+            <li><a href="https://github.com/hajtuszko" target="_blank" rel="noopener noreferrer"><img src="assets/team/hajtuszko.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Henderson</b><em>@hajtuszko</em><small>admin</small></span></a></li>
+            <li><a href="https://github.com/PolskiKocurek" target="_blank" rel="noopener noreferrer"><img src="assets/team/PolskiKocurek.webp" width="96" height="96" alt="" loading="lazy" /><span><b>Polski Kotek (Polish Cat)</b><em>@PolskiKocurek</em><small>admin</small></span></a></li>
+          </ul>
+          <h3 class="label">Members and testers</h3>
+          <ul class="crew">
+            <li><a href="https://github.com/kameqdev" target="_blank" rel="noopener noreferrer" title="Kameq (@kameqdev)"><img src="assets/team/kameqdev.webp" width="96" height="96" alt="" loading="lazy" /><span>Kameq</span></a></li>
+            <li><a href="https://github.com/PSz00" target="_blank" rel="noopener noreferrer" title="P.Sz (@PSz00)"><img src="assets/team/PSz00.webp" width="96" height="96" alt="" loading="lazy" /><span>P.Sz</span></a></li>
+            <li><a href="https://github.com/s1csty9" target="_blank" rel="noopener noreferrer" title="s1c (@s1csty9)"><img src="assets/team/s1csty9.webp" width="96" height="96" alt="" loading="lazy" /><span>s1c</span></a></li>
+            <li><a href="https://github.com/MajsterTynek" target="_blank" rel="noopener noreferrer" title="MajsterTynek (@MajsterTynek)"><img src="assets/team/MajsterTynek.webp" width="96" height="96" alt="" loading="lazy" /><span>MajsterTynek</span></a></li>
+            <li><a href="https://github.com/MisterChrzaszcz" target="_blank" rel="noopener noreferrer" title="MisterChrzaszcz (@MisterChrzaszcz)"><img src="assets/team/MisterChrzaszcz.webp" width="96" height="96" alt="" loading="lazy" /><span>MisterChrzaszcz</span></a></li>
+            <li><a href="https://github.com/kapitanzjeb" target="_blank" rel="noopener noreferrer" title="kapitanzjeb (@kapitanzjeb)"><img src="assets/team/kapitanzjeb.webp" width="96" height="96" alt="" loading="lazy" /><span>kapitanzjeb</span></a></li>
+            <li><a href="https://github.com/Iudaeus-Daemonicus" target="_blank" rel="noopener noreferrer" title="Iudaeus-Daemonicus (@Iudaeus-Daemonicus)"><img src="assets/team/Iudaeus-Daemonicus.webp" width="96" height="96" alt="" loading="lazy" /><span>Iudaeus-Daemonicus</span></a></li>
+            <li><a href="https://github.com/unknowwn-glitch" target="_blank" rel="noopener noreferrer" title="unknowwn-glitch (@unknowwn-glitch)"><img src="assets/team/unknowwn-glitch.webp" width="96" height="96" alt="" loading="lazy" /><span>unknowwn-glitch</span></a></li>
+          </ul>
+          <ul class="rows team-more">
+            <li><a href="#panel-sernik" data-tab-link><span>Contact</span><small>All of Sernik's contacts</small><span class="arr" aria-hidden="true">→</span></a></li>
           </ul>
         </aside>
       </section>
