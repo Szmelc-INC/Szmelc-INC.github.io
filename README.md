@@ -42,12 +42,24 @@ src/symbols.json          math seals orbiting the eye (symbol, name, meaning, us
 assets/                   self-hosted images (avatars, Discord art, project screenshots)
 src/discord-qr.svg        Discord invite QR, inlined at build time ({{DISCORD_QR}})
 styles.css                design tokens, layouts, motion
-oracle.js                 the Oracle tab: symbol physics, hum (Web Audio), hyperbolic shader (WebGL2)
+souls.js                  what makes each Oracle symbol itself: pitch, colour, time to resonance, tiling, corridors, curves, solids
+oracle.js                 the Oracle tab: symbol physics, hum (Web Audio), figures, hyperbolic shader (WebGL2), blending of souls
 tools/pages.py            static HTML of Sernik's sub-tabs from src/cv.json, src/mind.json, src/papers.json
 app.js                    tabs, indicator, filters, copy, theme, GitHub stats
 favicon.svg               brand mark (favicon-32.png, apple-touch-icon.png rendered from it)
 og-image.png              1200×630 social card
 ```
+
+## Oracle
+
+Every symbol in `src/symbols.json` needs a soul of the same character in `souls.js` (the header there explains each field); no two
+may share a value. Hovering a symbol takes it to full resonance in its own time (15 s to 3 min): the rings and the triangle morph
+into its flat figure, then into solids of 3, 4, 5… dimensions, until space opens as its own `{p,q}` tiling in shades of its colour.
+Every figure is one thread of 720 strokes in 8 dimensions, so any figure can turn into any other. A click picks a symbol (up to five) or lets
+it go; with several picked, all parameters become a drifting blend. The last clicks also count as a dialled number (`COMBOS`).
+
+The title and side boxes (`data-or-bit`) stay hidden; each answered number brings back one of them at random (kept in `localStorage`).
+`?trip=80#oracle` starts at 80% of the way, for testing.
 
 ## Projects carousel
 

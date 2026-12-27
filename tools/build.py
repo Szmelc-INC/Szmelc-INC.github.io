@@ -123,7 +123,7 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
         )
     rendered = translate(rendered, messages)
     # Cache-busting: GitHub Pages serves assets with max-age=600, so a new page could meet old CSS/JS.
-    for asset in ("styles.css", "app.js", "oracle.js"):
+    for asset in ("styles.css", "app.js", "souls.js", "oracle.js"):
         digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:10]
         rendered = rendered.replace('{{LANG_DIR}}' + asset + '"', '{{LANG_DIR}}' + asset + "?v=" + digest + '"')
     rendered = rendered.replace("{{DATA_SYMBOLS}}", symbols_json(locale))
