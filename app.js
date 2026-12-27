@@ -396,9 +396,9 @@
         setText("[data-dw-members]", inv.approximate_member_count);
         setText("[data-dw-online]", wid?.presence_count ?? inv.approximate_presence_count);
         if (prof.tag) setText("[data-dw-tag]", prof.tag);
-        const anim = motionOn();
-        if (id && g.icon) cdnImg($("[data-dw-icon]", dw), `${CDN}/icons/${id}/${g.icon}.${g.icon.startsWith("a_") && anim ? "gif" : "webp"}?size=128`);
-        if (id && g.banner) cdnImg($("[data-dw-banner]", dw), `${CDN}/banners/${id}/${g.banner}.${g.banner.startsWith("a_") && anim ? "gif" : "webp"}?size=600`);
+        // Static images only: no animated GIF banner or icon.
+        if (id && g.icon) cdnImg($("[data-dw-icon]", dw), `${CDN}/icons/${id}/${g.icon}.webp?size=128`);
+        if (id && g.banner) cdnImg($("[data-dw-banner]", dw), `${CDN}/banners/${id}/${g.banner}.webp?size=600`);
         if (id && prof.badge_hash) cdnImg($("[data-dw-badge]", dw), `${CDN}/clan-badges/${id}/${prof.badge_hash}.png?size=32`);
         if (Array.isArray(prof.traits) && prof.traits.length) {
           const ul = $("[data-dw-traits]", dw);
@@ -444,6 +444,41 @@
     }
     document.addEventListener("szmelc:tab", (e) => { if (e.detail === "discord") loadDiscord(); });
     if (current && current.dataset.key === "discord") loadDiscord();
+  }
+
+  /* ---------------- Sernik's Discord card: live presence via Lanyard when available ---------------- */
+  const du = $("[data-du]");
+  if (du) {
+    let tried = false;
+    const loadDu = async () => {
+      if (tried) return;
+      tried = true;
+      try {
+        const r = await fetch("https://api.lanyard.rest/v1/users/818166724641030193");
+        const j = await r.json();
+        if (!j || !j.success || !j.data) return;
+        const d = j.data, u = d.discord_user || {};
+        const st = ["online", "idle", "dnd", "offline"].includes(d.discord_status) ? d.discord_status : "offline";
+        const dot = $("[data-du-st]", du), lbl = $("[data-du-status]", du);
+        dot.dataset.st = st; dot.hidden = false;
+        lbl.textContent = du.dataset["l" + st[0].toUpperCase() + st.slice(1)] || st; lbl.hidden = false;
+        if (u.global_name) $("[data-du-name]", du).textContent = String(u.global_name);
+        if (u.id && u.avatar) {
+          const url = `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.webp?size=160`;
+          const probe = new Image();
+          probe.onload = () => { $("[data-du-avatar]", du).src = url; };
+          probe.src = url;
+        }
+        const act = (d.activities || []).find((x) => x.type !== 4) || (d.activities || []).find((x) => x.type === 4);
+        const actEl = $("[data-du-activity]", du);
+        if (act) {
+          actEl.textContent = act.type === 4 ? String(act.state || "") : `${act.name}${act.details ? " · " + act.details : ""}`;
+          actEl.hidden = !actEl.textContent;
+        }
+      } catch (e) { /* static card stays */ }
+    };
+    document.addEventListener("szmelc:tab", (e) => { if (e.detail === "discord") loadDu(); });
+    if (current && current.dataset.key === "discord") loadDu();
   }
 
   /* ---------------- copy ---------------- */
