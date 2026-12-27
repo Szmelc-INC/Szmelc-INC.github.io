@@ -1,270 +1,447 @@
-/* Szmelc.INC — single-viewport landing behavior.
-   Zero dependencies. Progressive enhancement: content is server-rendered in
-   the HTML, this file only wires tabs, the moving indicator, copy buttons,
-   theme and the small GitHub stat fetch. */
+/* Szmelc.INC landing page — vanilla JS, no dependencies.
+   Tabs with a moving ink block, direction-aware panel entrances, display
+   settings (mode, palette, motion, keys), terminal tabs, copy buttons,
+   a live GitHub fetch with built-in fallbacks, and the status-line clock. */
 (() => {
   "use strict";
 
   const root = document.documentElement;
-  const nav = document.querySelector("[data-nav]");
-  const indicator = document.querySelector("[data-nav-indicator]");
-  const panels = Array.from(document.querySelectorAll("[data-panel]"));
-  const tabs = nav ? Array.from(nav.querySelectorAll("[role='tab']")) : [];
-  const filterStatus = document.querySelector("[data-filter-status]");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const store = {
+    get(k) { try { return localStorage.getItem(`szmelc-${k}`); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(`szmelc-${k}`, v); } catch (e) {} },
+  };
+  const settings = $("#settings");
+  const L = settings ? settings.dataset : {};
+  const reducedOS = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionOn = () => root.dataset.motion !== "off" && !reducedOS.matches;
+  const coarse = window.matchMedia("(pointer: coarse)");
 
-  /* ---------------- theme ---------------- */
-  const themeBtn = document.querySelector("[data-theme-toggle]");
-
-  function paintThemeButton() {
-    if (!themeBtn) return;
-    const label = themeBtn.querySelector("[data-theme-label]");
-    if (label) {
-      label.textContent =
-        root.dataset.theme === "dark"
-          ? themeBtn.dataset.darkLabel || "dark"
-          : themeBtn.dataset.lightLabel || "light";
+  /* ---------------- announcer + haptics ---------------- */
+  const live = $("[data-live]");
+  function announce(msg) {
+    if (!live) return;
+    live.textContent = "";
+    requestAnimationFrame(() => { live.textContent = msg; });
+  }
+  function buzz(ms = 8) {
+    if (coarse.matches && motionOn() && navigator.vibrate) {
+      try { navigator.vibrate(ms); } catch (e) {}
     }
   }
-
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    try {
-      localStorage.setItem("szmelc-theme", theme);
-    } catch (e) {}
-    paintThemeButton();
-  }
-
-  paintThemeButton();
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-    });
-  }
-
-  const osTheme = window.matchMedia("(prefers-color-scheme: light)");
-  osTheme.addEventListener?.("change", (event) => {
-    let stored = null;
-    try {
-      stored = localStorage.getItem("szmelc-theme");
-    } catch (e) {}
-    if (!stored) setTheme(event.matches ? "light" : "dark");
-  });
 
   /* ---------------- tabs ---------------- */
-  const TAB_KEYS = {
-    ArrowRight: 1,
-    ArrowDown: 1,
-    ArrowLeft: -1,
-    ArrowUp: -1,
-  };
+  const tablist = $("[data-tabs]");
+  const tabs = $$("[role='tab']", tablist || document.createElement("div"));
+  const ink = $("[data-ink]");
+  const ghost = $("[data-ghost]");
+  const stage = $("#stage");
+  const stMode = $("[data-st-mode]");
+  const stPath = $("[data-st-path]");
+  let current = null;
 
-  function panelFor(tab) {
-    return document.getElementById(tab.getAttribute("aria-controls"));
-  }
+  const panelOf = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
 
-  function moveIndicator(tab) {
-    if (!indicator || !tab || !nav) return;
-    // offsetLeft/offsetWidth are layout values: unaffected by the track's
-    // horizontal scroll and by the indicator's own animated properties.
-    const navStyle = window.getComputedStyle(nav);
-    const navPaddingLeft = parseFloat(navStyle.paddingLeft) || 0;
-    indicator.style.left = `${tab.offsetLeft - navPaddingLeft}px`;
-    indicator.style.width = `${tab.offsetWidth}px`;
-  }
-
-  function select(tab, { focus = false, push = true } = {}) {
-    if (!tab) return;
-    tabs.forEach((other) => {
-      const active = other === tab;
-      other.setAttribute("aria-selected", String(active));
-      other.tabIndex = active ? 0 : -1;
-      const panel = panelFor(other);
-      if (panel) {
-        panel.hidden = !active;
-        panel.dataset.active = String(active);
-      }
-    });
-    moveIndicator(tab);
-    if (focus) tab.focus();
-    if (push) {
-      const id = tab.getAttribute("aria-controls");
-      try {
-        history.replaceState(null, "", `#${id}`);
-      } catch (e) {}
-    }
-  }
-
-  function tabFromHash() {
-    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
-    if (!id) return null;
-    return tabs.find((tab) => tab.getAttribute("aria-controls") === id) || null;
-  }
-
-  function tabFromKey(key) {
-    const index = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
-    const delta = TAB_KEYS[key];
-    if (delta === undefined || index < 0) return null;
-    return tabs[(index + delta + tabs.length) % tabs.length];
-  }
-
-  if (nav && tabs.length) {
-    nav.addEventListener("click", (event) => {
-      const tab = event.target.closest("[role='tab']");
-      if (tab) select(tab);
-    });
-
-    nav.addEventListener("keydown", (event) => {
-      if (event.key === "Home") {
-        event.preventDefault();
-        select(tabs[0], { focus: true });
-        return;
-      }
-      if (event.key === "End") {
-        event.preventDefault();
-        select(tabs[tabs.length - 1], { focus: true });
-        return;
-      }
-      const next = tabFromKey(event.key);
-      if (next) {
-        event.preventDefault();
-        select(next, { focus: true });
-      }
-    });
-
-    // Keep the indicator glued to the active tab on resize and font load.
-    const active = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
-    select(tabFromHash() || active, { push: false });
-
-    const sync = () => moveIndicator(tabs.find((tab) => tab.getAttribute("aria-selected") === "true"));
-    window.addEventListener("resize", sync);
-    document.fonts?.ready?.then(sync, () => {});
-    window.requestAnimationFrame(sync);
-  }
-
-  /* Single-character shortcuts are toggleable, per WCAG 2.1.4. */
-  const shortcutKey = "szmelc-shortcuts";
-  let shortcutsOn = true;
-  try {
-    shortcutsOn = localStorage.getItem(shortcutKey) !== "off";
-  } catch (e) {}
-
-  function announce(message) {
-    const region = document.querySelector("[data-live]");
-    if (!region) return;
-    region.textContent = "";
-    window.requestAnimationFrame(() => {
-      region.textContent = message;
-    });
-  }
-
-  window.addEventListener("keydown", (event) => {
-    if (!shortcutsOn) return;
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
-    const tag = event.target.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target.isContentEditable) return;
-
-    if (event.key === "t" || event.key === "T") {
-      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-      announce(`theme: ${root.dataset.theme}`);
-    }
+  // Stagger index for every reveal element, in document order per panel.
+  $$("[role='tabpanel'][id^='panel-']").forEach((panel) => {
+    $$("[data-r]", panel).forEach((el, i) => el.style.setProperty("--i", String(i)));
   });
 
-  /* ---------------- copy to clipboard ---------------- */
-  document.addEventListener("click", async (event) => {
-    const button = event.target.closest("[data-copy]");
-    if (!button) return;
-    const text = button.getAttribute("data-copy") || "";
-    const original = button.textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      button.textContent = button.dataset.copiedLabel || "Copied";
-      announce(button.dataset.copiedLabel || "Copied");
-    } catch (e) {
-      // Clipboard can be unavailable on plain HTTP or embedded frames.
-      button.textContent = button.dataset.copyFailedLabel || "Select and copy";
+  function place(el, tab) {
+    if (!el || !tab) return;
+    el.style.width = `${tab.offsetWidth}px`;
+    el.style.transform = `translateX(${tab.offsetLeft}px)`;
+  }
+
+  function reveal(tab) {
+    const wrap = tablist.parentElement;
+    if (!wrap || wrap.scrollWidth <= wrap.clientWidth) return;
+    const left = tab.offsetLeft - wrap.clientWidth / 2 + tab.offsetWidth / 2;
+    wrap.scrollTo({ left, behavior: motionOn() ? "smooth" : "auto" });
+  }
+
+  function select(tab, { focus = false, push = true, animate = true } = {}) {
+    if (!tab || tab === current) {
+      if (tab && focus) tab.focus();
+      return;
     }
-    window.setTimeout(() => {
-      button.textContent = original;
-    }, 2000);
+    const from = current ? tabs.indexOf(current) : -1;
+    const to = tabs.indexOf(tab);
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const p = panelOf(t);
+      if (p) {
+        p.hidden = !on;
+        p.dataset.active = String(on);
+        p.classList.remove("enter");
+      }
+    });
+    const panel = panelOf(tab);
+    if (panel) {
+      panel.scrollTop = 0;
+      if (animate && motionOn()) {
+        const dx = from < 0 ? 0 : (to > from ? 16 : -16);
+        stage.style.setProperty("--dx", `${dx}px`);
+        void panel.offsetWidth; // restart the CSS animations
+        panel.classList.add("enter");
+        if (tab.dataset.key === "szmelc") scrambleAll(panel);
+      }
+    }
+    current = tab;
+    place(ink, tab);
+    reveal(tab);
+    const key = tab.dataset.key || "";
+    const label = $(".tab-l", tab)?.textContent.trim() || key;
+    if (stMode) stMode.textContent = label.toUpperCase();
+    if (stPath) stPath.textContent = key;
+    if (focus) tab.focus();
+    if (push) {
+      try { history.replaceState(null, "", `#${tab.getAttribute("aria-controls")}`); } catch (e) {}
+      announce(`${L.lTab || ""} ${label}`.trim());
+      buzz();
+    }
+  }
+
+  const tabFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return null;
+    return tabs.find((t) => t.getAttribute("aria-controls") === id || t.dataset.key === id) || null;
+  };
+
+  if (tablist && tabs.length) {
+    tablist.addEventListener("click", (e) => {
+      const t = e.target.closest("[role='tab']");
+      if (t) select(t);
+    });
+    tablist.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(current);
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(i + 1) % tabs.length];
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); select(next, { focus: true }); }
+    });
+    // hover follower
+    tablist.addEventListener("pointerover", (e) => {
+      const t = e.target.closest("[role='tab']");
+      if (t) place(ghost, t);
+    });
+    tablist.addEventListener("pointerleave", () => place(ghost, current));
+
+    const first = tabFromHash() || tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+    select(first, { push: false, animate: true });
+    place(ghost, first);
+
+    // Ink must not slide in from 0 on first paint.
+    if (ink) {
+      ink.style.transition = "none";
+      requestAnimationFrame(() => requestAnimationFrame(() => { ink.style.transition = ""; }));
+    }
+    const sync = () => { place(ink, current); place(ghost, current); };
+    window.addEventListener("resize", sync, { passive: true });
+    document.fonts?.ready.then(sync);
+    window.addEventListener("hashchange", () => select(tabFromHash(), { push: false }));
+  }
+
+  // In-page links to a panel switch tabs instead of jumping.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-tab-link]");
+    if (!a) return;
+    const id = (a.getAttribute("href") || "").slice(1);
+    const t = tabs.find((x) => x.getAttribute("aria-controls") === id);
+    if (t) { e.preventDefault(); select(t, { focus: false }); t.focus({ preventScroll: true }); }
+  });
+
+  // Carry the current section across the language switch.
+  $("[data-lang-link]")?.addEventListener("click", (e) => {
+    if (!current) return;
+    e.currentTarget.href = e.currentTarget.href.split("#")[0] + `#${current.getAttribute("aria-controls")}`;
+  });
+
+  /* ---------------- hero scramble (terminal decode) ---------------- */
+  const GLYPHS = "▓▒░█/\\<>_-=+*#$%&01";
+  function scramble(el) {
+    const final = el.dataset.final || (el.dataset.final = el.textContent);
+    const start = performance.now();
+    const dur = 520;
+    cancelAnimationFrame(el._raf);
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const fixed = Math.floor(final.length * p);
+      let out = final.slice(0, fixed);
+      for (let k = fixed; k < final.length; k++) {
+        out += final[k] === " " ? " " : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      el.textContent = out;
+      if (p < 1) el._raf = requestAnimationFrame(tick);
+      else el.textContent = final;
+    };
+    el._raf = requestAnimationFrame(tick);
+  }
+  function scrambleAll(panel) {
+    $$("[data-scramble]", panel).forEach((el, i) => setTimeout(() => scramble(el), 120 + i * 160));
+  }
+
+  /* ---------------- display settings ---------------- */
+  const PALETTES = ["szmelc", "mono", "blood", "amber", "matrix", "ice"];
+  let keysOn = store.get("keys") !== "off";
+
+  function paintSettings() {
+    if (!settings) return;
+    $$("input[name='mode']", settings).forEach((r) => { r.checked = r.value === root.dataset.theme; });
+    $$("input[name='palette']", settings).forEach((r) => { r.checked = r.value === root.dataset.palette; });
+    const m = $("[data-set-motion]", settings);
+    if (m) m.checked = root.dataset.motion !== "off";
+    const k = $("[data-set-keys]", settings);
+    if (k) k.checked = keysOn;
+  }
+  function setMode(mode) {
+    root.dataset.theme = mode;
+    store.set("theme", mode);
+    paintSettings();
+    announce(`${L.lTheme || ""} ${mode === "dark" ? L.lDark : L.lLight}`.trim());
+  }
+  function setPalette(p) {
+    if (!PALETTES.includes(p)) return;
+    root.dataset.palette = p;
+    store.set("palette", p);
+    paintSettings();
+    announce(`${L.lTheme || ""} ${p}`.trim());
+  }
+
+  if (settings) {
+    paintSettings();
+    settings.addEventListener("change", (e) => {
+      const t = e.target;
+      if (t.name === "mode") setMode(t.value);
+      else if (t.name === "palette") setPalette(t.value);
+      else if (t.matches("[data-set-motion]")) {
+        if (t.checked) delete root.dataset.motion; else root.dataset.motion = "off";
+        store.set("motion", t.checked ? "on" : "off");
+      } else if (t.matches("[data-set-keys]")) {
+        keysOn = t.checked;
+        store.set("keys", keysOn ? "on" : "off");
+      }
+      buzz(6);
+    });
+  }
+
+  // Follow the OS scheme only until the visitor picks a mode.
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", (e) => {
+    if (!store.get("theme")) { root.dataset.theme = e.matches ? "light" : "dark"; paintSettings(); }
+  });
+
+  /* ---------------- single-key shortcuts (toggleable, WCAG 2.1.4) ---------------- */
+  window.addEventListener("keydown", (e) => {
+    if (!keysOn || e.ctrlKey || e.metaKey || e.altKey) return;
+    const el = e.target;
+    if (el.closest?.("input, textarea, select, [contenteditable='true']")) return;
+    try { if (settings?.matches(":popover-open")) return; } catch (err) {}
+    if (/^[1-7]$/.test(e.key) && tabs[Number(e.key) - 1]) {
+      e.preventDefault();
+      select(tabs[Number(e.key) - 1], { focus: true });
+    } else if (e.key === "t" || e.key === "T") {
+      setMode(root.dataset.theme === "dark" ? "light" : "dark");
+    }
   });
 
   /* ---------------- program filters ---------------- */
-  const filterBar = document.querySelector("[data-filters]");
-  const programs = Array.from(document.querySelectorAll("[data-program]"));
+  const filterBar = $("[data-filters]");
+  const rows = $$("[data-program]");
+  const empty = $("[data-programs-empty]");
+  const fStatus = $("[data-filter-status]");
 
-  if (filterBar && programs.length) {
-    filterBar.addEventListener("click", (event) => {
-      const chip = event.target.closest("[data-filter]");
-      if (!chip) return;
-      const value = chip.getAttribute("data-filter");
-      filterBar.querySelectorAll("[data-filter]").forEach((other) => {
-        other.setAttribute("aria-pressed", String(other === chip));
-      });
-      let shown = 0;
-      programs.forEach((program) => {
-        const tags = (program.getAttribute("data-program") || "").split(" ");
-        const match = value === "all" || tags.includes(value);
-        program.hidden = !match;
-        if (match) shown += 1;
-      });
-      if (filterStatus) {
-        filterStatus.textContent = `${shown}`;
+  $$("[data-count]").forEach((c) => {
+    const f = c.dataset.count;
+    c.textContent = String(f === "all" ? rows.length : rows.filter((r) => r.dataset.program.split(" ").includes(f)).length);
+  });
+
+  function applyFilter(f) {
+    let shown = 0;
+    rows.forEach((r) => {
+      const on = f === "all" || r.dataset.program.split(" ").includes(f);
+      r.hidden = !on;
+      r.classList.remove("in");
+      if (on) {
+        r.style.setProperty("--j", String(shown++));
+        if (motionOn()) { void r.offsetWidth; r.classList.add("in"); }
       }
-      const empty = document.querySelector("[data-programs-empty]");
-      if (empty) empty.hidden = shown !== 0;
-      announce(`${shown}`);
+    });
+    $$("button[data-filter]", filterBar).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
+    if (empty) empty.hidden = shown > 0;
+    if (fStatus) fStatus.textContent = `${shown} ${fStatus.dataset.label || ""}`;
+  }
+  filterBar?.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-filter]");
+    if (b) { applyFilter(b.dataset.filter); buzz(6); }
+  });
+  $("[data-filter-clear]")?.addEventListener("click", () => applyFilter("all"));
+
+  /* ---------------- terminal tabs ---------------- */
+  const term = $("[data-term]");
+  if (term) {
+    const ttabs = $$(".term-tabs [role='tab']", term);
+    const pick = (t, focus) => {
+      ttabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute("aria-selected", String(on));
+        x.tabIndex = on ? 0 : -1;
+        const pane = document.getElementById(x.getAttribute("aria-controls"));
+        if (pane) {
+          pane.hidden = !on;
+          pane.classList.remove("typing");
+          if (on && motionOn()) { void pane.offsetWidth; pane.classList.add("typing"); }
+        }
+      });
+      if (focus) t.focus();
+      buzz(6);
+    };
+    term.addEventListener("click", (e) => {
+      const t = e.target.closest(".term-tabs [role='tab']");
+      if (t) pick(t);
+    });
+    $(".term-tabs", term).addEventListener("keydown", (e) => {
+      const i = ttabs.findIndex((x) => x.getAttribute("aria-selected") === "true");
+      let n = null;
+      if (e.key === "ArrowRight") n = ttabs[(i + 1) % ttabs.length];
+      else if (e.key === "ArrowLeft") n = ttabs[(i - 1 + ttabs.length) % ttabs.length];
+      if (n) { e.preventDefault(); pick(n, true); }
     });
   }
 
-  /* ---------------- live GitHub numbers ---------------- */
-  const ghRepos = document.querySelector("[data-gh-repos]");
-  const ghStars = document.querySelector("[data-gh-stars]");
-  const ghLangs = document.querySelector("[data-gh-langs]");
-  const statRepos = document.querySelector("[data-stat-repos]");
-  const statStars = document.querySelector("[data-stat-stars]");
-  const statActive = document.querySelector("[data-stat-active]");
+  /* ---------------- copy ---------------- */
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+  function flash(btn, labelEl) {
+    const el = labelEl || btn;
+    const orig = btn.dataset.label;
+    btn.classList.add("done");
+    el.textContent = btn.dataset.done;
+    announce(btn.dataset.done);
+    buzz(12);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.classList.remove("done"); el.textContent = orig; }, 2000);
+  }
+  document.addEventListener("click", async (e) => {
+    const termBtn = e.target.closest("[data-copy-term]");
+    if (termBtn) {
+      const pane = $(".term pre:not([hidden])");
+      const text = pane ? $$("[data-cmd]", pane).map((s) => s.textContent).join("\n") : "";
+      if (text && (await copyText(text))) flash(termBtn);
+      return;
+    }
+    const btn = e.target.closest("[data-copy]");
+    if (btn && (await copyText(btn.dataset.copy))) flash(btn, $("em", btn));
+  });
 
-  function fetchStats() {
+  /* ---------------- status-line clock ---------------- */
+  const clock = $("[data-clock]");
+  if (clock) {
+    const lang = root.lang || "en";
+    const fmt = new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" });
+    const full = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" });
+    const tick = () => {
+      const d = new Date();
+      clock.textContent = fmt.format(d);
+      clock.dateTime = d.toISOString();
+      clock.title = full.format(d);
+    };
+    tick();
+    setInterval(tick, 15000);
+  }
+
+  /* ---------------- GitHub stats (live, with built-in fallback) ---------------- */
+  function countTo(el, value) {
+    const from = parseInt(el.textContent, 10);
+    if (!motionOn() || Number.isNaN(from) || from === value) { el.textContent = String(value); return; }
+    const start = performance.now(), dur = 600;
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(from + (value - from) * eased));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function relTime(iso, lang) {
+    const diff = (Date.parse(iso) - Date.now()) / 1000;
+    const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto", style: "short" });
+    const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+    for (const [u, s] of units) if (Math.abs(diff) >= s) return rtf.format(Math.round(diff / s), u);
+    return rtf.format(Math.round(diff), "second");
+  }
+
+  async function fetchStats() {
     if (!window.fetch) return;
-    const perPage = 100;
-    const maxPages = 5;
     const headers = { Accept: "application/vnd.github+json" };
-
-    const loadPage = (page) =>
-      fetch(`https://api.github.com/orgs/Szmelc-INC/repos?type=public&per_page=${perPage}&page=${page}`, { headers })
-        .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))));
-
-    (async () => {
-      const repos = [];
-      for (let page = 1; page <= maxPages; page++) {
-        const batch = await loadPage(page);
-        if (!Array.isArray(batch)) break;
-        repos.push(...batch);
-        if (batch.length < perPage) break;
-      }
-      if (!repos.length) return;
-
-      const usable = repos.filter((repo) => !repo.archived && !repo.fork);
-      const now = Date.now();
-      const stars = usable.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
-      const active = usable.filter((repo) => (now - Date.parse(repo.pushed_at)) / 864e5 <= 30).length;
-      const langs = new Set(usable.map((repo) => repo.language).filter(Boolean)).size;
-      if (ghRepos) ghRepos.textContent = String(usable.length);
-      if (ghStars) ghStars.textContent = String(stars);
-      if (ghLangs) ghLangs.textContent = String(langs);
-      if (statRepos) statRepos.textContent = String(usable.length);
-      if (statStars) statStars.textContent = String(stars);
-      if (statActive) statActive.textContent = String(active);
-    })().catch(() => {
-      /* Static defaults stay in place when the API is rate-limited. */
+    const repos = [];
+    for (let page = 1; page <= 5; page++) {
+      const r = await fetch(`https://api.github.com/orgs/Szmelc-INC/repos?type=public&per_page=100&page=${page}`, { headers });
+      if (!r.ok) throw new Error(String(r.status));
+      const batch = await r.json();
+      if (!Array.isArray(batch)) break;
+      repos.push(...batch);
+      if (batch.length < 100) break;
+    }
+    const usable = repos.filter((r) => !r.archived && !r.fork);
+    if (!usable.length) return;
+    const now = Date.now();
+    const stats = {
+      repos: usable.length,
+      stars: usable.reduce((s, r) => s + (r.stargazers_count || 0), 0),
+      active: usable.filter((r) => (now - Date.parse(r.pushed_at)) / 864e5 <= 30).length,
+      langs: new Set(usable.map((r) => r.language).filter(Boolean)).size,
+    };
+    $$("[data-stat]").forEach((el) => {
+      const v = stats[el.dataset.stat];
+      if (typeof v === "number") countTo(el, v);
     });
+
+    const lang = root.lang || "en";
+    const top = [...usable].sort((a, b) => b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name)).slice(0, 5);
+    const topEl = $("[data-gh-top]");
+    if (topEl) {
+      topEl.innerHTML = top.map((r) =>
+        `<li><a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer"><span>${esc(r.name)}</span><b>${r.stargazers_count}</b></a></li>`).join("");
+    }
+
+    const counts = {};
+    usable.forEach((r) => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
+    const langs = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6);
+    const max = langs.length ? langs[0][1] : 1;
+    const langEl = $("[data-gh-langs]");
+    if (langEl) {
+      langEl.innerHTML = langs.map(([n, c]) =>
+        `<li><span>${esc(n)}</span><i style="--v:${(c / max).toFixed(3)}"></i><b>${c}</b></li>`).join("");
+    }
+
+    const recent = [...usable].sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at)).slice(0, 5);
+    const recEl = $("[data-gh-recent]");
+    if (recEl) {
+      const abs = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" });
+      recEl.innerHTML = recent.map((r) =>
+        `<li><a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer"><span>${esc(r.name)}</span><time datetime="${esc(r.pushed_at)}" title="${esc(abs.format(new Date(r.pushed_at)))}">${esc(relTime(r.pushed_at, lang))}</time></a></li>`).join("");
+    }
+
+    const src = $("[data-gh-src]");
+    if (src) { src.textContent = src.dataset.lLive; src.classList.add("on"); }
   }
 
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(fetchStats, { timeout: 2500 });
-  } else {
-    window.setTimeout(fetchStats, 1200);
-  }
+  const runStats = () => fetchStats().catch(() => { /* built-in numbers stay when rate-limited */ });
+  if ("requestIdleCallback" in window) requestIdleCallback(runStats, { timeout: 2500 });
+  else setTimeout(runStats, 1200);
 })();
