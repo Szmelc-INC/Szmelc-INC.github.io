@@ -3,7 +3,9 @@
 Single-viewport landing page of **Szmelc.INC** — independent, open-source, no-bloat technology.
 
 Seven sections, one screen: **Szmelc · Sernik · Programs · Systems · Discord · GitHub · About**.
-Each tab has its own layout; the nav indicator glides between tabs, and content cross-fades.
+Each tab has its own layout; a square ink block glides under the selected tab and panels enter with a
+direction-aware, staggered reveal. Terminal / CONVENTIONS.md look: monospace only, hard edges, hairlines,
+no rounded corners, no blur, no gradients.
 
 ## Locales
 
@@ -31,21 +33,33 @@ There is no runtime dependency, no framework and no external font or stylesheet.
 src/index.template.html   template with {{i18n}} tokens and {{LANG_DIR}} asset prefix
 locales/en.json           English (default locale)
 locales/pl.json           Polish
-tools/build.py            static generator
+tools/build.py            static generator (also checks that every locale has exactly the keys of en.json)
+tools/og-image.svg        source of og-image.png (rsvg-convert -w 1200 -h 630)
+src/discord-qr.svg        Discord invite QR, inlined at build time ({{DISCORD_QR}})
 styles.css                design tokens, layouts, motion
 app.js                    tabs, indicator, filters, copy, theme, GitHub stats
-favicon.svg               brand mark
+favicon.svg               brand mark (favicon-32.png, apple-touch-icon.png rendered from it)
 og-image.png              1200×630 social card
 ```
 
+## Themes
+
+Six palettes mirror szmelc-core's TUI themes (`internal/ui/themes.go`): `szmelc` (default), `mono`, `blood`,
+`amber`, `matrix`, `ice`, each in `dark` (default) or `light` mode. Pick them in the Theme popover, or link
+directly with `?palette=amber&theme=light`. `?motion=off` disables animation (also a toggle in the popover).
+Choices persist in `localStorage`.
+
 ## Interaction
 
-- Tabs follow the WAI-ARIA tabs pattern: roving `tabindex`, Arrow/Home/End navigation, `aria-selected`.
-- The moving indicator is positioned from `offsetLeft`/`offsetWidth`, so it stays aligned when the nav track scrolls.
-- `T` toggles the theme; the choice persists in `localStorage`.
-- Program filters (`All / CLI / AI / Security / Web / Fun`) hide non-matching cards and announce the count.
-- Copy buttons use `navigator.clipboard` and report success through an `aria-live` region.
-- Reduced motion disables drift, spin and panel transitions.
-- Forced colors keeps borders and the selected tab visible.
+- Tabs follow the WAI-ARIA tabs pattern: roving `tabindex`, Arrow/Home/End navigation, `aria-selected`, hash
+  links (`#panel-programs`); the language switch keeps the current section.
+- Keys `1`–`7` jump to a tab, `t` toggles dark/light. Both can be switched off in the Theme popover (WCAG 2.1.4).
+- The ink block and the hover hairline are positioned from `offsetLeft`/`offsetWidth`.
+- Program filters (`All / CLI / AI / Security / Web / Fun`) show live counts, hide non-matching rows and announce the result.
+- Systems has a tabbed terminal (`try / install / arch / windows`); Copy copies only the commands.
+- GitHub numbers, most starred, languages and recently pushed refresh from the public API; built-in values stay when it is rate-limited.
+- Touch devices get an 8 ms vibration on tab and filter changes (only with motion on).
+- Reduced motion (OS or toggle) removes the reveals, scramble, cursor blink and scan line.
+- Forced colors keeps borders, the selected tab and the cursor visible.
 
 Live: <https://szmelc-inc.github.io/>

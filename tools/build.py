@@ -19,7 +19,7 @@ LOCALES = ROOT / "locales"
 OUT = ROOT
 
 I18N_RE = re.compile(r"\{\{([a-zA-Z0-9_.-]+)\}\}")
-TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR"}
+TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR"}
 
 
 def load(locale: str) -> dict[str, str]:
@@ -57,6 +57,7 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
     rendered = translate(template, messages)
 
     # Locale-specific document attributes and hreflang.
+    rendered = rendered.replace("{{DISCORD_QR}}", (SRC / "discord-qr.svg").read_text(encoding="utf-8").strip())
     rendered = rendered.replace("{{LANG}}", html_lang)
     rendered = rendered.replace("{{LOCALE}}", locale)
     rendered = rendered.replace("{{ALT_HREF}}", alternate)
@@ -85,7 +86,18 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
     print(f"built {out_path.relative_to(ROOT)} ({locale}, {len(rendered)} bytes)")
 
 
+def check_parity() -> None:
+    """Every locale must define exactly the keys of the default locale."""
+    base = set(load("en"))
+    for path in sorted(LOCALES.glob("*.json")):
+        keys = set(load(path.stem))
+        missing, extra = sorted(base - keys), sorted(keys - base)
+        if missing or extra:
+            raise KeyError(f"{path.name}: missing {missing}, extra {extra}")
+
+
 def main() -> None:
+    check_parity()
     build("en", "en", OUT / "index.html", "https://szmelc-inc.github.io/pl/")
     build("pl", "pl", OUT / "pl" / "index.html", "https://szmelc-inc.github.io/")
 

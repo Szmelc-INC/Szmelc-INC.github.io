@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{LANG}}" data-theme="dark">
+<html lang="{{LANG}}" data-theme="dark" data-palette="szmelc">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{{meta.title}}</title>
   <meta name="description" content="{{meta.description}}" />
   <meta name="author" content="Szmelc.INC" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="{{CANONICAL}}" />
-  <link rel="alternate" hreflang="{{ALT_LANG}}" href="{{ALT_HREF}}" />
+  <link rel="alternate" hreflang="en" href="https://szmelc-inc.github.io/" />
+  <link rel="alternate" hreflang="pl" href="https://szmelc-inc.github.io/pl/" />
   <link rel="alternate" hreflang="x-default" href="https://szmelc-inc.github.io/" />
 
   <meta property="og:type" content="website" />
@@ -19,353 +20,419 @@
   <meta property="og:title" content="{{meta.ogTitle}}" />
   <meta property="og:description" content="{{meta.ogDescription}}" />
   <meta property="og:image" content="https://szmelc-inc.github.io/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{{meta.ogTitle}}" />
+  <meta property="og:image:alt" content="{{meta.ogAlt}}" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="{{CANONICAL}}" />
   <meta name="twitter:title" content="{{meta.ogTitle}}" />
   <meta name="twitter:description" content="{{meta.ogDescription}}" />
   <meta name="twitter:image" content="https://szmelc-inc.github.io/og-image.png" />
-  <meta name="twitter:image:alt" content="{{meta.ogTitle}}" />
+  <meta name="twitter:image:alt" content="{{meta.ogAlt}}" />
 
-  <meta name="theme-color" content="#0c1010" />
+  <meta name="theme-color" content="#105c5c" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="{{LANG_DIR}}favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="{{LANG_DIR}}favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="{{LANG_DIR}}apple-touch-icon.png" sizes="180x180" />
   <link rel="stylesheet" href="{{LANG_DIR}}styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://szmelc-inc.github.io/#org",
+        "name": "Szmelc.INC",
+        "url": "https://szmelc-inc.github.io/",
+        "logo": "https://szmelc-inc.github.io/apple-touch-icon.png",
+        "foundingDate": "2023",
+        "founder": { "@type": "Person", "name": "Sernik", "url": "https://github.com/sernik77" },
+        "sameAs": ["https://github.com/Szmelc-INC", "https://discord.gg/M45WJhJgyc", "https://szmelc.com/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://szmelc-inc.github.io/#site",
+        "url": "{{CANONICAL}}",
+        "name": "Szmelc.INC",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{LANG}}",
+        "publisher": { "@id": "https://szmelc-inc.github.io/#org" }
+      }
+    ]
+  }
+  </script>
   <script>
+    /* Resolve theme before first paint: ?theme= / ?palette= beat storage; dark is the default. */
     (function () {
-      var themes = ["dark", "light"];
-      var t = null;
-      try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
-      if (themes.indexOf(t) < 0) {
-        t = null;
-        try { t = localStorage.getItem("szmelc-theme"); } catch (e) {}
+      var d = document.documentElement, q = null, modes = ["dark", "light"],
+          pals = ["szmelc", "mono", "blood", "amber", "matrix", "ice"];
+      try { q = new URLSearchParams(location.search); } catch (e) {}
+      function pick(key, list, fallback) {
+        var v = q && q.get(key);
+        if (list.indexOf(v) < 0) { try { v = localStorage.getItem("szmelc-" + key); } catch (e) { v = null; } }
+        return list.indexOf(v) < 0 ? fallback : v;
       }
-      if (themes.indexOf(t) < 0) {
-        t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
+      d.dataset.theme = pick("theme", modes, "dark");
+      d.dataset.palette = pick("palette", pals, "szmelc");
+      var m = q && q.get("motion");
+      if (m !== "off" && m !== "on") { try { m = localStorage.getItem("szmelc-motion"); } catch (e) { m = null; } }
+      if (m === "off") d.dataset.motion = "off";
+      d.classList.add("js");
     })();
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#panel-szmelc">{{skip}}</a>
-  <div class="backdrop" aria-hidden="true">
-    <span class="orb orb-a"></span>
-    <span class="orb orb-b"></span>
-  </div>
+  <a class="skip" href="#stage">{{skip}}</a>
 
   <div class="shell">
-    <header class="site-header">
-      <a class="brand" href="#panel-szmelc">
+    <!-- ================= TOP BAR ================= -->
+    <header class="top">
+      <a class="brand" href="#panel-szmelc" data-tab-link aria-label="{{brand.name}} — {{brand.tag}}">
         <span class="brand-mark" aria-hidden="true">S/</span>
         <span class="brand-text">
-          <span class="brand-name">{{brand.name}}</span>
-          <span class="brand-tag">{{brand.tag}}</span>
+          <b>{{brand.name}}</b>
+          <small>{{brand.tag}}</small>
         </span>
       </a>
 
-      <div class="nav-wrap">
-        <div class="nav-track" data-nav role="tablist" aria-label="{{nav.label}}">
-          <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
-          <button class="nav-btn" role="tab" id="tab-szmelc" aria-controls="panel-szmelc" aria-selected="true" data-tab>
-            <span class="nav-dot" aria-hidden="true"></span>{{nav.szmelc}}
-          </button>
-          <button class="nav-btn" role="tab" id="tab-sernik" aria-controls="panel-sernik" aria-selected="false" tabindex="-1" data-tab>
-            <span class="nav-dot" aria-hidden="true"></span>{{nav.sernik}}
-          </button>
-          <button class="nav-btn" role="tab" id="tab-programs" aria-controls="panel-programs" aria-selected="false" tabindex="-1" data-tab>
-            <span class="nav-dot" aria-hidden="true"></span>{{nav.programs}}
-          </button>
-          <button class="nav-btn" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="false" tabindex="-1" data-tab>
-            <span class="nav-dot" aria-hidden="true"></span>{{nav.systems}}
-          </button>
-          <button class="nav-btn" role="tab" id="tab-discord" aria-controls="panel-discord" aria-selected="false" tabindex="-1" data-tab>
-            <span class="nav-dot" aria-hidden="true"></span>{{nav.discord}}
-          </button>
-          <button class="nav-btn" role="tab" id="tab-github" aria-controls="panel-github" aria-selected="false" tabindex="-1" data-tab>
-            <span class="nav-dot" aria-hidden="true"></span>{{nav.github}}
-          </button>
-          <button class="nav-btn" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab>
-            <span class="nav-dot" aria-hidden="true"></span>{{nav.about}}
-          </button>
+      <nav class="tabs-wrap" aria-label="{{nav.label}}">
+        <div class="tabs" role="tablist" aria-label="{{nav.label}}" data-tabs>
+          <span class="tab-ink" data-ink aria-hidden="true"></span>
+          <span class="tab-ghost" data-ghost aria-hidden="true"></span>
+          <button class="tab" role="tab" id="tab-szmelc" aria-controls="panel-szmelc" aria-selected="true" data-key="szmelc"><span class="tab-n" aria-hidden="true">01</span><span class="tab-l">{{nav.szmelc}}</span></button>
+          <button class="tab" role="tab" id="tab-sernik" aria-controls="panel-sernik" aria-selected="false" tabindex="-1" data-key="sernik"><span class="tab-n" aria-hidden="true">02</span><span class="tab-l">{{nav.sernik}}</span></button>
+          <button class="tab" role="tab" id="tab-programs" aria-controls="panel-programs" aria-selected="false" tabindex="-1" data-key="programs"><span class="tab-n" aria-hidden="true">03</span><span class="tab-l">{{nav.programs}}</span></button>
+          <button class="tab" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="false" tabindex="-1" data-key="systems"><span class="tab-n" aria-hidden="true">04</span><span class="tab-l">{{nav.systems}}</span></button>
+          <button class="tab" role="tab" id="tab-discord" aria-controls="panel-discord" aria-selected="false" tabindex="-1" data-key="discord"><span class="tab-n" aria-hidden="true">05</span><span class="tab-l">{{nav.discord}}</span></button>
+          <button class="tab" role="tab" id="tab-github" aria-controls="panel-github" aria-selected="false" tabindex="-1" data-key="github"><span class="tab-n" aria-hidden="true">06</span><span class="tab-l">{{nav.github}}</span></button>
+          <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-key="about"><span class="tab-n" aria-hidden="true">07</span><span class="tab-l">{{nav.about}}</span></button>
         </div>
-      </div>
+      </nav>
 
-      <div class="header-tools">
-        <a class="tool-btn" href="{{ALT_HREF}}" hreflang="{{ALT_LANG}}" lang="{{ALT_LANG}}" aria-label="{{lang.switchLabel}}">{{lang.switch}}</a>
-        <button class="tool-btn" type="button" data-theme-toggle data-dark-label="{{theme.dark}}" data-light-label="{{theme.light}}" aria-label="{{theme.toggleLabel}}">
-          <span data-theme-label>dark</span>
+      <div class="tools">
+        <a class="tool" href="{{ALT_HREF}}" hreflang="{{ALT_LANG}}" lang="{{ALT_LANG}}" aria-label="{{lang.switchLabel}}" data-lang-link>{{lang.switch}}</a>
+        <button class="tool tool-theme" type="button" popovertarget="settings" aria-label="{{settings.openLabel}}">
+          <span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="tool-l">{{settings.open}}</span>
         </button>
       </div>
     </header>
 
-    <main class="stage">
-      <!-- ================= SZMELC ================= -->
-      <section class="panel szmelc" id="panel-szmelc" role="tabpanel" aria-labelledby="tab-szmelc" data-panel data-active="true">
-        <div>
-          <p class="kicker">{{szmelc.kicker}}</p>
-          <h1 class="display szmelc-title">{{szmelc.titleA}}<br /><span class="alt">{{szmelc.titleB}}</span></h1>
-          <p class="lead">{{szmelc.lead}}</p>
-          <div class="szmelc-actions">
-            <a class="btn btn-primary" href="#panel-programs" data-tab-link>{{szmelc.ctaProjects}}</a>
-            <a class="btn" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">{{szmelc.ctaGithub}} ↗</a>
-            <a class="btn" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">{{szmelc.ctaDiscord}} ↗</a>
-          </div>
-          <div class="stats">
-            <div class="stat"><b data-stat-repos>163</b><span>{{szmelc.statRepos}}</span></div>
-            <div class="stat"><b data-stat-active>—</b><span>{{szmelc.statActive}}</span></div>
-            <div class="stat"><b data-stat-stars>55</b><span>{{szmelc.statStars}}</span></div>
-            <div class="stat"><b>2023</b><span>{{szmelc.statSince}}</span></div>
+    <!-- ================= SETTINGS POPOVER ================= -->
+    <div class="settings" id="settings" popover aria-labelledby="settings-title"
+         data-l-dark="{{settings.dark}}" data-l-light="{{settings.light}}"
+         data-l-tab="{{aria.tabChanged}}" data-l-theme="{{aria.themeChanged}}">
+      <div class="settings-hd">
+        <h2 id="settings-title">{{settings.title}}</h2>
+        <button class="x" type="button" popovertarget="settings" popovertargetaction="hide" aria-label="{{settings.close}}">×</button>
+      </div>
+      <fieldset class="seg">
+        <legend>{{settings.mode}}</legend>
+        <label><input type="radio" name="mode" value="dark" /><span>{{settings.dark}}</span></label>
+        <label><input type="radio" name="mode" value="light" /><span>{{settings.light}}</span></label>
+      </fieldset>
+      <fieldset class="pal">
+        <legend>{{settings.palette}}</legend>
+        <label data-p="szmelc"><input type="radio" name="palette" value="szmelc" /><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>szmelc</b><small>{{theme.szmelc}}</small></label>
+        <label data-p="mono"><input type="radio" name="palette" value="mono" /><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>mono</b><small>{{theme.mono}}</small></label>
+        <label data-p="blood"><input type="radio" name="palette" value="blood" /><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>blood</b><small>{{theme.blood}}</small></label>
+        <label data-p="amber"><input type="radio" name="palette" value="amber" /><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>amber</b><small>{{theme.amber}}</small></label>
+        <label data-p="matrix"><input type="radio" name="palette" value="matrix" /><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>matrix</b><small>{{theme.matrix}}</small></label>
+        <label data-p="ice"><input type="radio" name="palette" value="ice" /><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>ice</b><small>{{theme.ice}}</small></label>
+      </fieldset>
+      <div class="toggles">
+        <label class="tg"><span>{{settings.motion}}</span><input type="checkbox" role="switch" data-set-motion /><em data-on="{{settings.motionOn}}" data-off="{{settings.motionOff}}"></em></label>
+        <label class="tg"><span>{{settings.keys}}</span><input type="checkbox" role="switch" data-set-keys /><em data-on="{{settings.keysOn}}" data-off="{{settings.keysOff}}"></em></label>
+      </div>
+    </div>
+
+    <!-- ================= STAGE ================= -->
+    <main class="stage" id="stage" tabindex="-1">
+
+      <!-- 01 SZMELC : hero + manifest file -->
+      <section class="panel p-szmelc" id="panel-szmelc" role="tabpanel" aria-labelledby="tab-szmelc" data-active="true">
+        <div class="hero">
+          <p class="kicker" data-r>{{szmelc.kicker}}</p>
+          <h1 class="hero-title" data-r>
+            <span class="pr" aria-hidden="true">❯</span><span class="ln" data-scramble>{{szmelc.titleA}}</span>
+            <span class="ln alt"><span data-scramble>{{szmelc.titleB}}</span><span class="cursor" aria-hidden="true"></span></span>
+          </h1>
+          <p class="lead" data-r>{{szmelc.lead}}</p>
+          <div class="actions" data-r>
+            <a class="btn btn-fill" href="#panel-programs" data-tab-link>{{szmelc.ctaProjects}} <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">{{szmelc.ctaGithub}} <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">{{szmelc.ctaDiscord}} <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <aside class="manifest" aria-label="{{szmelc.cardTitle}}">
-          <span class="manifest-label">{{szmelc.cardTitle}}</span>
-          <p>{{szmelc.cardText}}</p>
-          <p>Open source. Linux. Hacking. Hardware &amp; software. No bloat.</p>
-          <code>NO · BLOAT · ONLY · SZMELC</code>
-          <a class="manifest-link" href="#panel-about" data-tab-link>{{szmelc.cardLink}}</a>
+
+        <aside class="file" aria-labelledby="manifest-title" data-r>
+          <div class="file-bar">
+            <span class="file-dot" aria-hidden="true"></span>
+            <h2 id="manifest-title">MANIFEST.md</h2>
+            <span class="file-meta">{{szmelc.cardTitle}}</span>
+          </div>
+          <ol class="code">
+            <li><span class="h"># {{szmelc.cardTitle}}</span></li>
+            <li></li>
+            <li>{{szmelc.card1}}</li>
+            <li>{{szmelc.card2}}</li>
+            <li>{{szmelc.card3}}</li>
+            <li></li>
+            <li><span class="c">&gt; {{szmelc.card4}}</span></li>
+            <li><span class="c">&gt; {{szmelc.card5}}</span></li>
+            <li></li>
+            <li><a href="#panel-about" data-tab-link>[{{szmelc.cardLink}}](#about)</a></li>
+          </ol>
+        </aside>
+
+        <dl class="ticker" data-r>
+          <div><dt>{{szmelc.statRepos}}</dt><dd data-stat="repos">53</dd></div>
+          <div><dt>{{szmelc.statActive}}</dt><dd data-stat="active">30</dd></div>
+          <div><dt>{{szmelc.statStars}}</dt><dd data-stat="stars">50</dd></div>
+          <div><dt>{{szmelc.statSince}}</dt><dd>2023</dd></div>
+        </dl>
+      </section>
+
+      <!-- 02 SERNIK : portrait | bio | whoami -->
+      <section class="panel p-sernik" id="panel-sernik" role="tabpanel" aria-labelledby="tab-sernik" hidden>
+        <figure class="portrait" data-r aria-hidden="true">
+          <span class="portrait-grid"></span>
+          <span class="portrait-mono">S/</span>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <figcaption>sernik77</figcaption>
+        </figure>
+
+        <div class="bio">
+          <p class="kicker" data-r>{{sernik.kicker}}</p>
+          <h2 class="title" data-r>{{sernik.title}}</h2>
+          <p class="role" data-r>{{sernik.role}}</p>
+          <p data-r>{{sernik.bio1}}</p>
+          <p data-r>{{sernik.bio2}}</p>
+          <blockquote class="quote" data-r><p>{{sernik.quote}}</p></blockquote>
+        </div>
+
+        <aside class="whoami" data-r>
+          <p class="prompt"><span class="pr" aria-hidden="true">❯</span> {{sernik.factsTitle}}</p>
+          <dl class="kv">
+            <dt>{{sernik.fact.handle}}</dt><dd>sernik77</dd>
+            <dt>{{sernik.fact.role}}</dt><dd>{{sernik.role}}</dd>
+            <dt>{{sernik.fact.base}}</dt><dd>{{sernik.fact.baseValue}}</dd>
+            <dt>{{sernik.fact.since}}</dt><dd>2021</dd>
+          </dl>
+          <h3 class="label">{{sernik.stack}}</h3>
+          <ul class="tags">
+            <li>{{sernik.stack.go}}</li><li>{{sernik.stack.shell}}</li><li>{{sernik.stack.c}}</li><li>{{sernik.stack.ts}}</li>
+            <li>{{sernik.stack.linux}}</li><li>{{sernik.stack.arch}}</li><li>{{sernik.stack.ai}}</li><li>{{sernik.stack.audio}}</li>
+          </ul>
+          <h3 class="label">{{sernik.links}}</h3>
+          <ul class="rows">
+            <li><a href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>github.com/sernik77</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://szmelc.com/" target="_blank" rel="noopener noreferrer"><span>szmelc.com</span><small>szmelc.com</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer"><span>Discord</span><small>discord.gg/M45WJhJgyc</small><span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
         </aside>
       </section>
 
-      <!-- ================= SERNIK ================= -->
-      <section class="panel sernik" id="panel-sernik" role="tabpanel" aria-labelledby="tab-sernik" data-panel hidden>
-        <figure class="portrait" aria-hidden="true">
-          <span class="portrait-mono">S/</span>
-          <figcaption class="portrait-tag">Sernik · sernik77</figcaption>
-        </figure>
-        <div class="sernik-bio">
-          <p class="kicker">{{sernik.kicker}}</p>
-          <h2 class="display">{{sernik.title}}</h2>
-          <p class="lead" style="margin-top: 0.75rem">{{sernik.role}}</p>
-          <p>{{sernik.bio1}}</p>
-          <p>{{sernik.bio2}}</p>
-          <blockquote class="sernik-quote">{{sernik.quote}}</blockquote>
-          <p class="stack-label">{{sernik.stack}}</p>
-          <div class="stack">
-            <span class="chip">{{sernik.stack.go}}</span>
-            <span class="chip">{{sernik.stack.shell}}</span>
-            <span class="chip">{{sernik.stack.c}}</span>
-            <span class="chip">{{sernik.stack.ts}}</span>
-            <span class="chip">{{sernik.stack.linux}}</span>
-            <span class="chip">{{sernik.stack.arch}}</span>
-            <span class="chip">{{sernik.stack.ai}}</span>
-            <span class="chip">{{sernik.stack.audio}}</span>
-          </div>
-          <p class="stack-label">{{sernik.links}}</p>
-          <div class="stack">
-            <a class="chip" href="https://github.com/sernik77" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a class="chip" href="https://szmelc.com/" target="_blank" rel="noopener noreferrer">szmelc.com ↗</a>
-            <a class="chip" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= PROGRAMS ================= -->
-      <section class="panel programs" id="panel-programs" role="tabpanel" aria-labelledby="tab-programs" data-panel hidden>
-        <div class="programs-head">
+      <!-- 03 PROGRAMS : filter bar + dense row index -->
+      <section class="panel p-programs" id="panel-programs" role="tabpanel" aria-labelledby="tab-programs" hidden>
+        <header class="phead" data-r>
           <div>
             <p class="kicker">{{programs.kicker}}</p>
-            <h2 class="display">{{programs.title}}</h2>
+            <h2 class="title">{{programs.title}}</h2>
+            <p class="sub">{{programs.lead}}</p>
           </div>
-          <div class="filters" data-filters role="group" aria-label="{{programs.kicker}}">
-            <button class="chip" type="button" data-filter="all" aria-pressed="true">{{programs.filterAll}}</button>
-            <button class="chip" type="button" data-filter="cli" aria-pressed="false">{{programs.filterCli}}</button>
-            <button class="chip" type="button" data-filter="ai" aria-pressed="false">{{programs.filterAi}}</button>
-            <button class="chip" type="button" data-filter="security" aria-pressed="false">{{programs.filterSecurity}}</button>
-            <button class="chip" type="button" data-filter="web" aria-pressed="false">{{programs.filterWeb}}</button>
-            <button class="chip" type="button" data-filter="fun" aria-pressed="false">{{programs.filterFun}}</button>
+          <div class="filters" role="group" aria-label="{{programs.filterLabel}}" data-filters>
+            <button type="button" data-filter="all" aria-pressed="true">{{programs.filterAll}} <small data-count="all">10</small></button>
+            <button type="button" data-filter="cli" aria-pressed="false">{{programs.filterCli}} <small data-count="cli"></small></button>
+            <button type="button" data-filter="ai" aria-pressed="false">{{programs.filterAi}} <small data-count="ai"></small></button>
+            <button type="button" data-filter="security" aria-pressed="false">{{programs.filterSecurity}} <small data-count="security"></small></button>
+            <button type="button" data-filter="web" aria-pressed="false">{{programs.filterWeb}} <small data-count="web"></small></button>
+            <button type="button" data-filter="fun" aria-pressed="false">{{programs.filterFun}} <small data-count="fun"></small></button>
           </div>
+        </header>
+        <span class="visually-hidden" aria-live="polite" data-filter-status data-label="{{programs.count}}"></span>
+
+        <ul class="prog" data-r>
+          <li data-program="cli fun"><a href="https://github.com/Szmelc-INC/cdvd" target="_blank" rel="noopener noreferrer"><span class="ix">01</span><span class="nm"><b>cdvd</b><small>{{program.cdvd.tag}}</small></span><span class="ds">{{program.cdvd.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="cli"><a href="https://github.com/Szmelc-INC/szmelc-core" target="_blank" rel="noopener noreferrer"><span class="ix">02</span><span class="nm"><b>szmelc-core</b><small>{{program.core.tag}}</small></span><span class="ds">{{program.core.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="ai cli"><a href="https://github.com/Szmelc-INC/WrAPI" target="_blank" rel="noopener noreferrer"><span class="ix">03</span><span class="nm"><b>WrAPI</b><small>{{program.wrapi.tag}}</small></span><span class="ds">{{program.wrapi.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="ai cli"><a href="https://github.com/Szmelc-INC/szmelc-code" target="_blank" rel="noopener noreferrer"><span class="ix">04</span><span class="nm"><b>szmelc-code</b><small>{{program.code.tag}}</small></span><span class="ds">{{program.code.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="cli security"><a href="https://github.com/Szmelc-INC/SilkRouter" target="_blank" rel="noopener noreferrer"><span class="ix">05</span><span class="nm"><b>SilkRouter</b><small>{{program.silk.tag}}</small></span><span class="ds">{{program.silk.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="security"><a href="https://github.com/Szmelc-INC/Password123" target="_blank" rel="noopener noreferrer"><span class="ix">06</span><span class="nm"><b>Password123</b><small>{{program.password.tag}}</small></span><span class="ds">{{program.password.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="ai"><a href="https://github.com/Szmelc-INC/CONVENTIONS.md" target="_blank" rel="noopener noreferrer"><span class="ix">07</span><span class="nm"><b>CONVENTIONS.md</b><small>{{program.conventions.tag}}</small></span><span class="ds">{{program.conventions.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="web fun"><a href="https://szmelc.com/synth/" target="_blank" rel="noopener noreferrer"><span class="ix">08</span><span class="nm"><b>sin(the-sizer)</b><small>{{program.synth.tag}}</small></span><span class="ds">{{program.synth.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="web"><a href="https://github.com/Szmelc-INC/Sernicord" target="_blank" rel="noopener noreferrer"><span class="ix">09</span><span class="nm"><b>Sernicord</b><small>{{program.sernicord.tag}}</small></span><span class="ds">{{program.sernicord.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+          <li data-program="web"><a href="https://github.com/Szmelc-INC/SVG-Alert-Studio" target="_blank" rel="noopener noreferrer"><span class="ix">10</span><span class="nm"><b>SVG-Alert-Studio</b><small>{{program.svg.tag}}</small></span><span class="ds">{{program.svg.desc}}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+        </ul>
+        <div class="empty" data-programs-empty hidden>
+          <p>{{programs.empty}}</p>
+          <button class="btn" type="button" data-filter-clear>{{programs.clear}}</button>
         </div>
-        <p class="lead">
-          {{programs.lead}}
-          <span data-filter-status class="visually-hidden" aria-live="polite">{{aria.filterStatus}}</span>
-        </p>
-        <div class="program-grid">
-          <a class="program" href="https://github.com/Szmelc-INC/cdvd" data-program="cli fun" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>cdvd</h3><span class="tag">{{program.cdvd.tag}}</span></div>
-            <p>{{program.cdvd.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://github.com/Szmelc-INC/szmelc-core" data-program="cli" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>szmelc-core</h3><span class="tag">{{program.core.tag}}</span></div>
-            <p>{{program.core.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://github.com/Szmelc-INC/WrAPI" data-program="ai cli" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>WrAPI</h3><span class="tag">{{program.wrapi.tag}}</span></div>
-            <p>{{program.wrapi.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://github.com/Szmelc-INC/szmelc-code" data-program="ai cli" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>szmelc-code</h3><span class="tag">{{program.code.tag}}</span></div>
-            <p>{{program.code.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://github.com/Szmelc-INC/SilkRouter" data-program="cli security" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>SilkRouter</h3><span class="tag">{{program.silk.tag}}</span></div>
-            <p>{{program.silk.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://github.com/Szmelc-INC/Password123" data-program="security ai" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>Password123</h3><span class="tag">{{program.password.tag}}</span></div>
-            <p>{{program.password.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://github.com/Szmelc-INC/CONVENTIONS.md" data-program="cli" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>CONVENTIONS.md</h3><span class="tag">{{program.conventions.tag}}</span></div>
-            <p>{{program.conventions.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://szmelc.com/synth/" data-program="web fun" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>sin(the-sizer)</h3><span class="tag">{{program.synth.tag}}</span></div>
-            <p>{{program.synth.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://github.com/Szmelc-INC/Sernicord" data-program="web cli" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>Sernicord</h3><span class="tag">{{program.sernicord.tag}}</span></div>
-            <p>{{program.sernicord.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-          <a class="program" href="https://github.com/Szmelc-INC/SVG-Alert-Studio" data-program="web" target="_blank" rel="noopener noreferrer">
-            <div class="program-top"><h3>SVG-Alert-Studio</h3><span class="tag">{{program.svg.tag}}</span></div>
-            <p>{{program.svg.desc}}</p>
-            <span class="program-open">{{program.open}}</span>
-          </a>
-        </div>
-        <p class="lead" data-programs-empty hidden>{{programs.empty}}</p>
-        <p><a class="btn" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">{{programs.more}}</a></p>
+        <p class="more" data-r><a class="link" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">{{programs.more}} ↗</a></p>
       </section>
 
-      <!-- ================= SYSTEMS ================= -->
-      <section class="panel systems" id="panel-systems" role="tabpanel" aria-labelledby="tab-systems" data-panel hidden>
-        <div>
-          <p class="kicker">{{systems.kicker}}</p>
-          <h2 class="display">{{systems.title}}</h2>
-          <p class="lead" style="margin-top: 0.75rem">{{systems.lead}}</p>
-          <div class="systems-grid" style="margin-top: 1.25rem">
-            <article class="system-card wide">
-              <h3><span class="dot" aria-hidden="true"></span>{{systems.core.title}}</h3>
-              <p>{{systems.core.desc}}</p>
-            </article>
-            <article class="system-card">
-              <h3><span class="dot" aria-hidden="true"></span>{{systems.saur.title}}</h3>
-              <p>{{systems.saur.desc}}</p>
-            </article>
-            <article class="system-card">
-              <h3><span class="dot" aria-hidden="true"></span>{{systems.arch.title}}</h3>
-              <p>{{systems.arch.desc}}</p>
-            </article>
-            <article class="system-card wide">
-              <h3><span class="dot" aria-hidden="true"></span>{{systems.lfs.title}}</h3>
-              <p>{{systems.lfs.desc}}</p>
-            </article>
-          </div>
+      <!-- 04 SYSTEMS : pipeline rail + tabbed terminal -->
+      <section class="panel p-systems" id="panel-systems" role="tabpanel" aria-labelledby="tab-systems" hidden>
+        <div class="sys-text">
+          <p class="kicker" data-r>{{systems.kicker}}</p>
+          <h2 class="title" data-r>{{systems.title}}</h2>
+          <p class="sub" data-r>{{systems.lead}}</p>
+          <ol class="rail">
+            <li data-r><span class="node" aria-hidden="true"></span><h3>{{systems.core.title}}</h3><p>{{systems.core.desc}}</p></li>
+            <li data-r><span class="node" aria-hidden="true"></span><h3>{{systems.saur.title}}</h3><p>{{systems.saur.desc}}</p></li>
+            <li data-r><span class="node" aria-hidden="true"></span><h3>{{systems.arch.title}}</h3><p>{{systems.arch.desc}}</p></li>
+            <li data-r><span class="node" aria-hidden="true"></span><h3>{{systems.lfs.title}}</h3><p>{{systems.lfs.desc}}</p></li>
+          </ol>
         </div>
-        <div class="terminal">
-          <div class="terminal-bar"><span>{{systems.terminal.label}}</span><span>bash</span></div>
-          <pre><span class="p">$</span> curl -fsSL https://szmelc-inc.github.io/szmelc-core/get | sh
-<span class="p">$</span> szmelc install szmelc-core
-<span class="c"># Arch: add [saur] once, then:</span>
-<span class="p">$</span> sudo pacman -S szmelc-core
-<span class="p">$</span> szmelc update</pre>
-          <button class="chip copy-btn" type="button" data-copy="curl -fsSL https://szmelc-inc.github.io/szmelc-core/get | sh" data-copied-label="{{systems.copied}}">{{systems.copy}}</button>
+
+        <div class="term" data-r data-term>
+          <div class="term-bar">
+            <div class="term-tabs" role="tablist" aria-label="{{systems.termLabel}}">
+              <button role="tab" id="tt-try" aria-controls="tp-try" aria-selected="true">{{systems.term.try}}</button>
+              <button role="tab" id="tt-install" aria-controls="tp-install" aria-selected="false" tabindex="-1">{{systems.term.install}}</button>
+              <button role="tab" id="tt-arch" aria-controls="tp-arch" aria-selected="false" tabindex="-1">{{systems.term.arch}}</button>
+              <button role="tab" id="tt-windows" aria-controls="tp-windows" aria-selected="false" tabindex="-1">{{systems.term.windows}}</button>
+            </div>
+            <button class="copy" type="button" data-copy-term data-label="{{systems.copy}}" data-done="{{systems.copied}}">{{systems.copy}}</button>
+          </div>
+          <pre id="tp-try" role="tabpanel" aria-labelledby="tt-try" tabindex="0"><span class="c">{{systems.c.try}}</span>
+<span class="p">$ </span><span data-cmd>eval "$(curl -fsSL https://szmelc-inc.github.io/szmelc-core/get)"</span>
+<span class="p">$ </span><span data-cmd>szmelc list</span>
+<span class="p">$ </span><span data-cmd>szmelc install cdvd</span></pre>
+          <pre id="tp-install" role="tabpanel" aria-labelledby="tt-install" tabindex="0" hidden><span class="c">{{systems.c.install}}</span>
+<span class="p">$ </span><span data-cmd>eval "$(curl -fsSL https://szmelc-inc.github.io/szmelc-core/get)"</span>
+<span class="p">$ </span><span data-cmd>szmelc install --user</span>
+<span class="p">$ </span><span data-cmd>szmelc update</span></pre>
+          <pre id="tp-arch" role="tabpanel" aria-labelledby="tt-arch" tabindex="0" hidden><span class="c">{{systems.c.arch}}</span>
+<span class="p">$ </span><span data-cmd>szmelc repo add saur</span>
+<span class="p">$ </span><span data-cmd>sudo pacman -S szmelc</span>
+<span class="p">$ </span><span data-cmd>szmelc update</span></pre>
+          <pre id="tp-windows" role="tabpanel" aria-labelledby="tt-windows" tabindex="0" hidden><span class="c">{{systems.c.windows}}</span>
+<span class="p">&gt; </span><span data-cmd>irm https://szmelc-inc.github.io/szmelc-core/get.ps1 | iex</span>
+<span class="p">&gt; </span><span data-cmd>szmelc install --user</span></pre>
+          <p class="term-foot">{{systems.note}} <a class="link" href="https://szmelc-inc.github.io/SAUR/" target="_blank" rel="noopener noreferrer">{{systems.saurLink}} ↗</a></p>
         </div>
       </section>
 
-      <!-- ================= DISCORD ================= -->
-      <section class="panel discord" id="panel-discord" role="tabpanel" aria-labelledby="tab-discord" data-panel hidden>
-        <div>
-          <p class="kicker">{{discord.kicker}}</p>
-          <h2 class="display">{{discord.title}}</h2>
-          <p class="lead" style="margin-top: 0.75rem">{{discord.lead}}</p>
-          <div class="szmelc-actions">
-            <a class="btn btn-primary" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">{{discord.cta}} ↗</a>
+      <!-- 05 DISCORD : big statement + QR invite -->
+      <section class="panel p-discord" id="panel-discord" role="tabpanel" aria-labelledby="tab-discord" hidden>
+        <div class="dc-text">
+          <p class="kicker" data-r>{{discord.kicker}}</p>
+          <h2 class="title big" data-r>{{discord.title}}</h2>
+          <p class="sub" data-r>{{discord.lead}}</p>
+          <div class="actions" data-r>
+            <a class="btn btn-fill" href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer">{{discord.cta}} <span class="arr" aria-hidden="true">↗</span></a>
           </div>
-          <h3 style="margin-top: 1.75rem; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4)">{{discord.rulesTitle}}</h3>
-          <ol class="rules">
+          <h3 class="label" data-r>{{discord.rulesTitle}}</h3>
+          <ol class="rules" data-r>
             <li>{{discord.rule1}}</li>
             <li>{{discord.rule2}}</li>
             <li>{{discord.rule3}}</li>
             <li>{{discord.rule4}}</li>
           </ol>
-          <p class="colophon">{{discord.note}}</p>
         </div>
-        <div class="discord-orb" aria-hidden="true"><span>DC</span></div>
+        <div class="invite" data-r>
+          <div class="qr">{{DISCORD_QR}}</div>
+          <p class="invite-k">{{discord.qr}}</p>
+          <button class="invite-url" type="button" data-copy="https://discord.gg/M45WJhJgyc" data-label="{{discord.copyInvite}}" data-done="{{systems.copied}}" aria-label="{{discord.copyInvite}}: discord.gg/M45WJhJgyc">
+            <span>discord.gg/<b>M45WJhJgyc</b></span><em>{{discord.copyInvite}}</em>
+          </button>
+        </div>
       </section>
 
-      <!-- ================= GITHUB ================= -->
-      <section class="panel github" id="panel-github" role="tabpanel" aria-labelledby="tab-github" data-panel hidden>
-        <div>
-          <p class="kicker">{{github.kicker}}</p>
-          <h2 class="display">{{github.title}}</h2>
-          <p class="lead" style="margin-top: 0.75rem">{{github.lead}}</p>
-          <p style="margin-top: 1.25rem"><a class="btn btn-primary" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">{{github.cta}}</a></p>
-        </div>
-        <div class="gh-stats">
-          <div class="gh-stat"><b data-gh-repos>163</b><span>{{github.statRepos}}</span></div>
-          <div class="gh-stat"><b data-gh-stars>55</b><span>{{github.statStars}}</span></div>
-          <div class="gh-stat"><b data-gh-langs>14</b><span>{{github.statLangs}}</span></div>
-        </div>
-        <article class="card">
-          <h3>{{github.top}}</h3>
-          <ul class="repo-list">
-            <li><a href="https://github.com/Szmelc-INC/cdvd" target="_blank" rel="noopener noreferrer"><span>cdvd</span><span class="stars">★ 31</span></a></li>
-            <li><a href="https://github.com/Szmelc-INC/SVG-Alert-Studio" target="_blank" rel="noopener noreferrer"><span>SVG-Alert-Studio</span><span class="stars">★ 4</span></a></li>
-            <li><a href="https://github.com/Szmelc-INC/Sernicord" target="_blank" rel="noopener noreferrer"><span>Sernicord</span><span class="stars">★ 3</span></a></li>
-            <li><a href="https://github.com/Szmelc-INC/Universal-Discord-Bot" target="_blank" rel="noopener noreferrer"><span>Universal-Discord-Bot</span><span class="stars">★ 2</span></a></li>
-            <li><a href="https://github.com/Szmelc-INC/SilkRouter" target="_blank" rel="noopener noreferrer"><span>SilkRouter</span><span class="stars">★ 2</span></a></li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>{{github.langs}}</h3>
-          <div class="lang-bars">
-            <div class="lang-bar"><span>Shell</span><span class="bar"><i style="width: 41%"></i></span><span class="val">41</span></div>
-            <div class="lang-bar"><span>Go</span><span class="bar"><i style="width: 26%"></i></span><span class="val">26</span></div>
-            <div class="lang-bar"><span>Python</span><span class="bar"><i style="width: 12%"></i></span><span class="val">12</span></div>
-            <div class="lang-bar"><span>HTML</span><span class="bar"><i style="width: 11%"></i></span><span class="val">11</span></div>
-            <div class="lang-bar"><span>JavaScript</span><span class="bar"><i style="width: 8%"></i></span><span class="val">8</span></div>
-            <div class="lang-bar"><span>TypeScript</span><span class="bar"><i style="width: 5%"></i></span><span class="val">5</span></div>
-            <div class="lang-bar"><span>C</span><span class="bar"><i style="width: 4%"></i></span><span class="val">4</span></div>
+      <!-- 06 GITHUB : live dashboard -->
+      <section class="panel p-github" id="panel-github" role="tabpanel" aria-labelledby="tab-github" hidden>
+        <header class="phead" data-r>
+          <div>
+            <p class="kicker">{{github.kicker}} <span class="src" data-gh-src data-live="{{github.live}}" data-static="{{github.static}}">{{github.static}}</span></p>
+            <h2 class="title">{{github.title}}</h2>
+            <p class="sub">{{github.lead}}</p>
           </div>
-        </article>
-        <p class="colophon" style="align-self: end">{{github.note}}</p>
-      </section>
-
-      <!-- ================= ABOUT ================= -->
-      <section class="panel about" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-panel hidden>
-        <div>
-          <p class="kicker">{{about.kicker}}</p>
-          <h2 class="display">{{about.title}}</h2>
-          <p class="lead" style="margin-top: 0.75rem">{{about.p1}}</p>
-          <p class="lead">{{about.p2}}</p>
-          <h3 style="margin-top: 1.5rem; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4)">{{about.timelineTitle}}</h3>
-          <ol class="timeline">
-            <li><time>2021</time><strong>{{timeline.2021.title}}</strong><p>{{timeline.2021.text}}</p></li>
-            <li><time>2023</time><strong>{{timeline.2023.title}}</strong><p>{{timeline.2023.text}}</p></li>
-            <li><time>2024</time><strong>{{timeline.2024.title}}</strong><p>{{timeline.2024.text}}</p></li>
-            <li><time>2026</time><strong>{{timeline.2026.title}}</strong><p>{{timeline.2026.text}}</p></li>
-          </ol>
-        </div>
-        <div>
-          <article class="card">
-            <h3>{{about.contactTitle}}</h3>
-            <ul class="contact-list">
-              <li><a href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer"><span>{{about.contact.github}}</span><span>↗</span></a></li>
-              <li><a href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer"><span>{{about.contact.discord}}</span><span>↗</span></a></li>
-              <li><a href="mailto:szmelcinc@gmail.com"><span>{{about.contact.email}}</span><span>→</span></a></li>
+          <a class="btn btn-fill" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer">{{github.cta}} <span class="arr" aria-hidden="true">↗</span></a>
+        </header>
+        <dl class="tiles" data-r>
+          <div><dt>{{github.statRepos}}</dt><dd data-stat="repos">53</dd></div>
+          <div><dt>{{github.statActive}}</dt><dd data-stat="active">30</dd></div>
+          <div><dt>{{github.statStars}}</dt><dd data-stat="stars">50</dd></div>
+          <div><dt>{{github.statLangs}}</dt><dd data-stat="langs">9</dd></div>
+        </dl>
+        <div class="gh-cols">
+          <article class="box" data-r>
+            <h3 class="box-hd">{{github.top}}</h3>
+            <ol class="rank" data-gh-top>
+              <li><a href="https://github.com/Szmelc-INC/cdvd" target="_blank" rel="noopener noreferrer"><span>cdvd</span><b>31</b></a></li>
+              <li><a href="https://github.com/Szmelc-INC/SVG-Alert-Studio" target="_blank" rel="noopener noreferrer"><span>SVG-Alert-Studio</span><b>4</b></a></li>
+              <li><a href="https://github.com/Szmelc-INC/Sernicord" target="_blank" rel="noopener noreferrer"><span>Sernicord</span><b>3</b></a></li>
+              <li><a href="https://github.com/Szmelc-INC/ZRC" target="_blank" rel="noopener noreferrer"><span>ZRC</span><b>2</b></a></li>
+              <li><a href="https://github.com/Szmelc-INC/Universal-Discord-Bot" target="_blank" rel="noopener noreferrer"><span>Universal-Discord-Bot</span><b>2</b></a></li>
+            </ol>
+          </article>
+          <article class="box" data-r>
+            <h3 class="box-hd">{{github.langs}}</h3>
+            <ul class="bars" data-gh-langs>
+              <li><span>Go</span><i style="--v:1"></i><b>19</b></li>
+              <li><span>Shell</span><i style="--v:.737"></i><b>14</b></li>
+              <li><span>C</span><i style="--v:.21"></i><b>4</b></li>
+              <li><span>HTML</span><i style="--v:.21"></i><b>4</b></li>
+              <li><span>JavaScript</span><i style="--v:.21"></i><b>4</b></li>
+              <li><span>TypeScript</span><i style="--v:.158"></i><b>3</b></li>
             </ul>
-            <p class="colophon">{{about.colophon}}</p>
+          </article>
+          <article class="box" data-r>
+            <h3 class="box-hd">{{github.recent}}</h3>
+            <ol class="recent" data-gh-recent>
+              <li><a href="https://github.com/Szmelc-INC/Universal-Discord-Bot" target="_blank" rel="noopener noreferrer"><span>Universal-Discord-Bot</span><time datetime="2026-12-27">2026-12-27</time></a></li>
+              <li><a href="https://github.com/Szmelc-INC/Szmelc-INC.github.io" target="_blank" rel="noopener noreferrer"><span>Szmelc-INC.github.io</span><time datetime="2026-12-27">2026-12-27</time></a></li>
+              <li><a href="https://github.com/Szmelc-INC/SVG-Alert-Studio" target="_blank" rel="noopener noreferrer"><span>SVG-Alert-Studio</span><time datetime="2026-12-27">2026-12-27</time></a></li>
+              <li><a href="https://github.com/Szmelc-INC/szmelc-code" target="_blank" rel="noopener noreferrer"><span>szmelc-code</span><time datetime="2026-12-27">2026-12-27</time></a></li>
+              <li><a href="https://github.com/Szmelc-INC/szmelc-router" target="_blank" rel="noopener noreferrer"><span>szmelc-router</span><time datetime="2026-12-27">2026-12-27</time></a></li>
+            </ol>
           </article>
         </div>
+        <p class="note" data-r>{{github.note}}</p>
+      </section>
+
+      <!-- 07 ABOUT : statement | git log | contact -->
+      <section class="panel p-about" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+        <div class="ab-text">
+          <p class="kicker" data-r>{{about.kicker}}</p>
+          <h2 class="title" data-r>{{about.title}}</h2>
+          <p class="sub" data-r>{{about.p1}}</p>
+          <p class="sub" data-r>{{about.p2}}</p>
+          <p class="colophon" data-r>{{about.colophon}}</p>
+        </div>
+        <div class="ab-log" data-r>
+          <p class="prompt"><span class="pr" aria-hidden="true">❯</span> {{about.timelineTitle}}</p>
+          <ol class="log">
+            <li><code>2026</code><strong>{{timeline.2026.title}}</strong><p>{{timeline.2026.text}}</p></li>
+            <li><code>2024</code><strong>{{timeline.2024.title}}</strong><p>{{timeline.2024.text}}</p></li>
+            <li><code>2023</code><strong>{{timeline.2023.title}}</strong><p>{{timeline.2023.text}}</p></li>
+            <li><code>2021</code><strong>{{timeline.2021.title}}</strong><p>{{timeline.2021.text}}</p></li>
+          </ol>
+        </div>
+        <aside class="ab-contact" data-r>
+          <h3 class="label">{{about.contactTitle}}</h3>
+          <ul class="rows">
+            <li><a href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer"><span>{{about.contact.github}}</span><small>github.com/Szmelc-INC</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://discord.gg/M45WJhJgyc" target="_blank" rel="noopener noreferrer"><span>{{about.contact.discord}}</span><small>discord.gg/M45WJhJgyc</small><span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a href="mailto:szmelcinc@gmail.com"><span>{{about.contact.email}}</span><small>szmelcinc@gmail.com</small><span class="arr" aria-hidden="true">→</span></a></li>
+          </ul>
+        </aside>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <span>{{footer.rights}} · <a href="https://github.com/Szmelc-INC">github.com/Szmelc-INC</a></span>
-      <span class="status-line">{{footer.status}}</span>
+    <!-- ================= STATUS LINE ================= -->
+    <footer class="status">
+      <span class="st-mode" data-st-mode>SZMELC</span>
+      <span class="st-path"><span class="st-dim">~/szmelc-inc/</span><span data-st-path>szmelc</span></span>
+      <span class="st-hint">{{footer.hint}}</span>
+      <span class="st-fill"></span>
+      <span class="st-cell">{{footer.status}}</span>
+      <span class="st-cell"><a href="https://github.com/Szmelc-INC">{{footer.rights}}</a></span>
+      <span class="st-cell st-lang">{{meta.locale}} · utf-8</span>
+      <span class="st-cell st-clock"><time data-clock>--:--</time></span>
     </footer>
   </div>
 
