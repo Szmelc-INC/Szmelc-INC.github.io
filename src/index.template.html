@@ -143,6 +143,7 @@
       </fieldset>
       <div class="toggles">
         <label class="tg"><span>{{settings.motion}}</span><input type="checkbox" role="switch" data-set-motion /><em data-on="{{settings.motionOn}}" data-off="{{settings.motionOff}}"></em></label>
+        <label class="tg"><span>{{settings.sound}}</span><input type="checkbox" role="switch" data-set-sound /><em data-on="{{settings.soundOn}}" data-off="{{settings.soundOff}}"></em></label>
         <label class="tg"><span>{{settings.keys}}</span><input type="checkbox" role="switch" data-set-keys /><em data-on="{{settings.keysOn}}" data-off="{{settings.keysOff}}"></em></label>
       </div>
     </div>
@@ -307,7 +308,17 @@
         </section>
 
         <section class="ghs" data-r aria-label="GitHub">
-          <a class="ghs-hd" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="src" data-gh-src data-l-live="{{github.live}}" data-l-static="{{github.static}}">{{github.static}}</span><span class="arr" aria-hidden="true">↗</span></a>
+          <div class="ghs-hd">
+            <a class="ghs-hd" href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="src" data-gh-src data-l-live="{{github.live}}" data-l-static="{{github.static}}">{{github.static}}</span><span class="arr" aria-hidden="true">↗</span></a>
+            <ul class="ghs-orgs" aria-label="{{org.label}}">
+              <li><a href="https://github.com/Szmelc-INC" target="_blank" rel="noopener noreferrer" title="Szmelc™: {{org.szmelc}}" aria-label="Szmelc™: {{org.szmelc}}"><img src="{{LANG_DIR}}assets/orgs/Szmelc-INC.webp" width="96" height="96" alt="" loading="lazy" /></a></li>
+              <li><a href="https://github.com/Entropy-Linux" target="_blank" rel="noopener noreferrer" title="Entropy Linux: {{org.entropy}}" aria-label="Entropy Linux: {{org.entropy}}"><img src="{{LANG_DIR}}assets/orgs/Entropy-Linux.webp" width="96" height="96" alt="" loading="lazy" /></a></li>
+              <li><a href="https://github.com/Szmelc-OS" target="_blank" rel="noopener noreferrer" title="Szmelc OS: {{org.szos}}" aria-label="Szmelc OS: {{org.szos}}"><img src="{{LANG_DIR}}assets/orgs/Szmelc-OS.webp" width="96" height="96" alt="" loading="lazy" /></a></li>
+              <li><a href="https://github.com/BlockGame-Stuff" target="_blank" rel="noopener noreferrer" title="BlockGame Stuff™: {{org.blockgame}}" aria-label="BlockGame Stuff™: {{org.blockgame}}"><img src="{{LANG_DIR}}assets/orgs/BlockGame-Stuff.webp" width="96" height="96" alt="" loading="lazy" /></a></li>
+              <li><a href="https://github.com/SZYCHTA" target="_blank" rel="noopener noreferrer" title="SZYCHTA: {{org.szychta}}" aria-label="SZYCHTA: {{org.szychta}}"><img src="{{LANG_DIR}}assets/orgs/SZYCHTA.webp" width="96" height="96" alt="" loading="lazy" /></a></li>
+              <li><a href="https://github.com/CYBERSZP0NT" target="_blank" rel="noopener noreferrer" title="PostHuman™ · CYBERSZP0NT: {{org.cyber}}" aria-label="PostHuman™ · CYBERSZP0NT: {{org.cyber}}"><img src="{{LANG_DIR}}assets/orgs/CYBERSZP0NT.webp" width="96" height="96" alt="" loading="lazy" /></a></li>
+            </ul>
+          </div>
           <dl class="ghs-stats">
             <div><dd data-stat="repos">53</dd><dt>{{github.statRepos}}</dt></div>
             <div><dd data-stat="active">47</dd><dt>{{github.statActive}}</dt></div>

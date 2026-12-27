@@ -72,6 +72,8 @@ Choices persist in `localStorage`.
 - Program filters (`All / CLI / AI / Security / Web / Fun`) show live counts, hide non-matching rows and announce the result.
 - Systems has a tabbed terminal (`try / install / arch / windows`); Copy copies only the commands.
 - GitHub numbers, most starred, languages and recently pushed refresh from the public API; built-in values stay when it is rate-limited.
+- Sound: tiny cues synthesized with Web Audio (no files): a tick per tab, a chime on the eye's seals, a whoosh in the carousel, a two-tone on copy. Toggle in the Theme popover or press `m`.
+- Ambient effects: a soft light and a lit grid follow the pointer, one scan line sweeps the stage on tab change, presses leave a square ripple, the carousel tilts slightly under the pointer, faint CRT scanlines.
 - Touch devices get an 8 ms vibration on tab and filter changes (only with motion on).
 - Reduced motion (OS or toggle) removes the reveals, scramble, cursor blink and scan line.
 - Forced colors keeps borders, the selected tab and the cursor visible.

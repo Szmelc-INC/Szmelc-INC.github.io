@@ -154,6 +154,55 @@
   "gh": "https://github.com/Szmelc-INC/CommanDOS"
  },
  {
+  "slug": "entropy",
+  "name": "Entropy Linux",
+  "gh": "https://github.com/Entropy-Linux",
+  "site": "https://entropy-linux.github.io/",
+  "f": "sys",
+  "line": "Linux distro · sunset",
+  "tags": [
+   "Linux",
+   "XFCE",
+   "ISO",
+   "AMD"
+  ],
+  "en": "A midweight desktop distribution with Szmelc software on board and native AMD support. Nine alpha releases in a year, now sunset; its successors are on the Systems tab.",
+  "pl": "Średniej wagi dystrybucja desktopowa z softwarem Szmelca na pokładzie i natywnym wsparciem AMD. Dziewięć wydań alpha w rok, teraz wygaszona; następcy są w zakładce Systemy.",
+  "media": [
+   {
+    "img": "assets/projects/entropy-1.webp",
+    "alt": "Entropy Linux logo"
+   },
+   {
+    "ascii": "Entropy Linux · release history\n\n  Alpha v1  [Trinity]          2024-01-14\n  Alpha v2  [Crossroads]\n  Alpha v3  [Sandstone]\n  Alpha v4  [Ranger]\n  Alpha v5  [Greenhouse]\n  Alpha v6  [Buster Jungle]\n  Alpha v7  [Tumbler Snapper]\n  Alpha v8  [Ivy]\n  Alpha v9  [Upshot Knothole]  2025-01-01\n\n  status: sunset"
+   }
+  ]
+ },
+ {
+  "slug": "blockgame",
+  "name": "BlockGame Stuff™",
+  "gh": "https://github.com/BlockGame-Stuff",
+  "f": "fun",
+  "line": "Minecraft · macros & mods",
+  "tags": [
+   "Minecraft",
+   "JsMacros",
+   "Meteor Client",
+   "mods"
+  ],
+  "en": "Stuff for your game of blocks: the JSForDummies2 macro pack for JsMacros and Meteor Client, client assembly scripts, mods, configs and presets.",
+  "pl": "Rzeczy do twojej gry w klocki: paczka makr JSForDummies2 dla JsMacros i Meteor Client, skrypty składające klienta, mody, configi i presety.",
+  "media": [
+   {
+    "ascii": "▓▓█ ▒▓▒ █▓▓ ▓▓█ ▓▓██▄ █▓▓ ▓▓█     ▓▓█     ▓▓█   █▓▓ ▓▓█   █▓▓ ▓▓█        █▓▓   \n▒▒▓ ░▒░ ▓▓▒ ▒▒▓ ▒▒▓▀██▓▓▒ ▒▓▓     ▒▓▓▓▒   ▒▒▓▓▒░▓▓  ▒▓▓▓▒░▓▓▒ ▒▓▓▓▒      ▒▒▒   \n░░▒ ▀▀▀ ░░▒ ░░▒ ░░▒  ▀░░▒ ▒▒░     ▒▒░     ░░▒   ░░▒ ▒▒░   ░░▒ ▒▒░        ░░    \n░░           ░░  ░░   ░   ░░      ░░      ░░░    ░░ ░░    ░   ░░         ░     \n```"
+   },
+   {
+    "term": "gh repo list BlockGame-Stuff --source --visibility public",
+    "out": "BlockGame-Stuff/.github              About the project + extra links to socia\nBlockGame-Stuff/JsMacros_Examples    \"JSForDummies2\" - JavaScript Macro pack\nBlockGame-Stuff/Chimera-INC.github.io Chimera web page\nBlockGame-Stuff/Assembler            Client assembly scripts\nBlockGame-Stuff/meteor-client        Meteor client config, profiles and prese\nBlockGame-Stuff/mods                 Mods\nBlockGame-Stuff/config               Config folder in .minecraft\nBlockGame-Stuff/Macros               Macros for JsMacros mod. (.minecraft/con"
+   }
+  ]
+ },
+ {
   "slug": "code",
   "name": "szmelc-code",
   "f": "ai cli",
@@ -437,6 +486,21 @@
    }
   ],
   "gh": "https://github.com/Szmelc-INC/Terminal-Motion-Engine"
+ },
+ {
+  "slug": "szmelcos",
+  "name": "Szmelc OS",
+  "gh": "https://github.com/Szmelc-OS",
+  "f": "sys",
+  "line": "OS · framework",
+  "tags": [
+   "operating system",
+   "AUR",
+   "power users"
+  ],
+  "en": "A framework operating system for power developers. Early days: the org and its own AUR are up, the rest is in the oven.",
+  "pl": "Frameworkowy system operacyjny dla power developerów. Wczesny etap: organizacja i jej własny AUR już stoją, reszta jest w piecu.",
+  "media": []
  },
  {
   "slug": "hyperspace",
