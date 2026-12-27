@@ -665,14 +665,13 @@
       <!-- 08 ORACLE : dial | the eye and its rings | what a symbol means -->
       <section class="panel p-oracle" id="panel-oracle" role="tabpanel" aria-labelledby="tab-oracle" hidden data-oracle
                data-idle="{{oracle.say.idle}}" data-miss="{{oracle.say.miss}}" data-near="{{oracle.say.near}}" data-hit="{{oracle.say.hit}}" data-levels="{{oracle.levels}}" data-locked="{{oracle.locked}}">
-        <header class="or-hd" data-r>
+        <header class="or-hd or-bit off" data-or-bit="title">
           <p class="kicker">{{oracle.kicker}}</p>
           <h2 class="title">{{oracle.title}}</h2>
         </header>
-        <div class="or-side or-l" data-r>
-          <p class="sub">{{oracle.lead}}</p>
-          <div class="fr-box or-dial"><h3 class="label first">{{oracle.dial}}</h3><p class="or-num" data-or-num aria-hidden="true"></p><p class="or-say" data-or-say aria-live="polite"></p></div>
-          <div class="fr-box"><h3 class="label first">{{oracle.found}} <span data-or-count></span></h3><ol class="or-found" data-or-found></ol><button type="button" class="or-reset" data-or-reset hidden>{{oracle.reset}}</button></div>
+        <div class="or-side or-l">
+          <div class="fr-box or-dial or-bit off" data-or-bit="dial"><p class="sub">{{oracle.lead}}</p><h3 class="label first">{{oracle.dial}}</h3><p class="or-num" data-or-num aria-hidden="true"></p><p class="or-say" data-or-say aria-live="polite"></p></div>
+          <div class="fr-box or-bit off" data-or-bit="found"><h3 class="label first">{{oracle.found}} <span data-or-count></span></h3><ol class="or-found" data-or-found></ol><button type="button" class="or-reset" data-or-reset hidden>{{oracle.reset}}</button></div>
         </div>
         <figure class="eye" data-eye>
           <svg class="eye-svg" viewBox="-110 -86 460 452" focusable="false">
@@ -698,14 +697,14 @@
           <p class="cast-msg" data-cast hidden></p>
           <script type="application/json" data-symbols>{{DATA_SYMBOLS}}</script>
         </figure>
-        <div class="or-side or-r" data-r>
-          <div class="fr-box or-sym" id="sig-tip" data-sig-tip>
+        <div class="or-side or-r">
+          <div class="fr-box or-sym or-bit off" id="sig-tip" data-or-bit="tip" data-sig-tip>
             <p class="or-idle" data-or-idle>{{oracle.idle}}</p>
             <div class="or-info" data-or-info hidden><b data-t-s></b><strong data-t-n></strong><p data-t-m></p><small data-t-u></small></div>
           </div>
-          <div class="fr-box or-hum"><p><span data-or-level></span><output data-or-sec>0</output></p><span class="or-bar"><i data-or-bar></i></span></div>
-          <p class="or-warn">{{oracle.warn}}</p>
+          <div class="fr-box or-hum or-bit off" data-or-bit="hum"><p><span data-or-level></span><output data-or-sec>0</output></p><span class="or-bar"><i data-or-bar></i></span></div>
         </div>
+        <p class="or-warn">{{oracle.warn}}</p>
       </section>
     </main>
 
@@ -724,6 +723,7 @@
 
   <div class="visually-hidden" aria-live="polite" data-live></div>
   <script src="{{LANG_DIR}}app.js" defer></script>
+  <script src="{{LANG_DIR}}souls.js" defer></script>
   <script src="{{LANG_DIR}}oracle.js" defer></script>
 </body>
 </html>
