@@ -1,0 +1,306 @@
+{
+ "matrix": [
+  {
+   "l": 4,
+   "pl": {
+    "t": "Linux i administracja",
+    "d": "Arch na co dzień, systemd, bootloadery, jądro i sprzęt. Dowód: własna dystrybucja i Linux kompilowany ze źródeł."
+   },
+   "en": {
+    "t": "Linux and administration",
+    "d": "Arch every day, systemd, bootloaders, kernel and hardware. Proof: a distribution of his own and a Linux compiled from source."
+   },
+   "go": [
+    "project:entropy",
+    "project:lfs",
+    "project:hyperspace"
+   ]
+  },
+  {
+   "l": 4,
+   "pl": {
+    "t": "Powłoka i automatyzacja",
+    "d": "Bash, zsh, awk, jq, timery, narzędzia CLI. Dowód: Modern-Shell, SilkRouter, CR0N0S."
+   },
+   "en": {
+    "t": "Shell and automation",
+    "d": "Bash, zsh, awk, jq, timers, CLI tools. Proof: Modern-Shell, SilkRouter, CR0N0S."
+   },
+   "go": [
+    "project:msh",
+    "project:silk",
+    "project:cronos"
+   ]
+  },
+  {
+   "l": 4,
+   "pl": {
+    "t": "Agenci AI i systemy LLM",
+    "d": "Orkiestracja wielu agentów, MCP, pamięć, ocena przez deterministyczne testy. Dowód: ADA, WrAPI, Agentic, Kombinat."
+   },
+   "en": {
+    "t": "AI agents and LLM systems",
+    "d": "Multi-agent orchestration, MCP, memory, evaluation by deterministic checks. Proof: ADA, WrAPI, Agentic, Kombinat."
+   },
+   "go": [
+    "project:ada",
+    "project:wrapi",
+    "project:agentic",
+    "paper:ada"
+   ]
+  },
+  {
+   "l": 4,
+   "pl": {
+    "t": "Lokalne modele",
+    "d": "Ollama, llama.cpp, kwantyzacja, ROCm na AMD, 32 GB VRAM we własnej maszynie."
+   },
+   "en": {
+    "t": "Local models",
+    "d": "Ollama, llama.cpp, quantisation, ROCm on AMD, 32 GB of VRAM in his own machine."
+   },
+   "go": [
+    "project:router",
+    "project:code"
+   ]
+  },
+  {
+   "l": 4,
+   "pl": {
+    "t": "Prompt engineering",
+    "d": "Kontrakty, wzorce, kompilatory promptów i pomiar tego, co naprawdę działa."
+   },
+   "en": {
+    "t": "Prompt engineering",
+    "d": "Contracts, patterns, prompt compilers, and measuring what really works."
+   },
+   "go": [
+    "paper:prompts"
+   ]
+  },
+  {
+   "l": 4,
+   "pl": {
+    "t": "Security aplikacji webowych",
+    "d": "XSS i wstrzyknięcia szablonów, sesje, kontrola dostępu, odpowiedzialne zgłaszanie. Dowód: opublikowane studia przypadków."
+   },
+   "en": {
+    "t": "Web application security",
+    "d": "XSS and template injection, sessions, access control, responsible disclosure. Proof: published case studies."
+   },
+   "go": [
+    "paper:theater",
+    "project:password"
+   ]
+  },
+  {
+   "l": 3,
+   "pl": {
+    "t": "Izolacja i kontenery",
+    "d": "Przestrzenie nazw, cgroups, capabilities, Docker, gVisor od strony badacza."
+   },
+   "en": {
+    "t": "Isolation and containers",
+    "d": "Namespaces, cgroups, capabilities, Docker, gVisor from the researcher's side."
+   },
+   "go": [
+    "paper:hades"
+   ]
+  },
+  {
+   "l": 3,
+   "pl": {
+    "t": "Sieci i serwery",
+    "d": "HTTP, Nginx, TLS, DNS, Cloudflare, własne VPS-y."
+   },
+   "en": {
+    "t": "Networks and servers",
+    "d": "HTTP, Nginx, TLS, DNS, Cloudflare, his own VPSes."
+   },
+   "go": [
+    "project:silk"
+   ]
+  },
+  {
+   "l": 3,
+   "pl": {
+    "t": "Programowanie",
+    "d": "Go, Bash, JavaScript, C, PHP, Python. Projektuje i sprawdza sam, dużą część linii piszą pod jego kierunkiem agenci AI."
+   },
+   "en": {
+    "t": "Programming",
+    "d": "Go, Bash, JavaScript, C, PHP, Python. He designs and verifies; much of the line-by-line code is written by AI agents under his direction."
+   },
+   "go": [
+    "project:cdvd",
+    "project:tesserae"
+   ]
+  },
+  {
+   "l": 4,
+   "pl": {
+    "t": "Wnętrza przeglądarek",
+    "d": "DevTools, DOM, rozszerzenia, modyfikacje klienta Discorda."
+   },
+   "en": {
+    "t": "Browser internals",
+    "d": "DevTools, the DOM, extensions, Discord client mods."
+   },
+   "go": [
+    "project:sernicord"
+   ]
+  },
+  {
+   "l": 4,
+   "pl": {
+    "t": "Dźwięk i tekst",
+    "d": "FFmpeg, mastering głośności, teksty utworów, muzyka generatywna."
+   },
+   "en": {
+    "t": "Audio and lyrics",
+    "d": "FFmpeg, loudness mastering, song lyrics, generative music."
+   },
+   "go": [
+    "project:gohz",
+    "project:synth"
+   ]
+  },
+  {
+   "l": 3,
+   "pl": {
+    "t": "Matematyka i cybernetyka",
+    "d": "Najmłodsza dziedzina i cel na przyszłość: modele, pętle, symulacje. Intuicja wyprzedza tu formalizm, i to się zmienia."
+   },
+   "en": {
+    "t": "Mathematics and cybernetics",
+    "d": "The youngest field and the long-term goal: models, loops, simulations. Intuition runs ahead of formalism here, and that is changing."
+   },
+   "go": [
+    "paper:final",
+    "paper:cyber"
+   ]
+  }
+ ],
+ "done": [
+  {
+   "pl": "Założył Szmelc i od 2022 roku prowadzi jego społeczność.",
+   "en": "Founded Szmelc and has run its community since 2022.",
+   "go": "tab:discord"
+  },
+  {
+   "pl": "Zbudował Entropy Linux: dziewięć wydań alfa w rok, na bazie Archa.",
+   "en": "Built Entropy Linux: nine alpha releases in a year, based on Arch.",
+   "go": "project:entropy"
+  },
+  {
+   "pl": "Zaprojektował ADA, w której o sukcesie decyduje test, a nie model.",
+   "en": "Designed ADA, where a test decides on success, not the model.",
+   "go": "project:ada"
+  },
+  {
+   "pl": "Znalazł i opisał podatności w dużym polskim portalu, bez szkody dla użytkowników.",
+   "en": "Found and documented vulnerabilities in a large Polish portal, without harm to its users.",
+   "go": "paper:theater"
+  },
+  {
+   "pl": "Przebadał izolację piaskownicy Groka i zgłosił wyniki przez HackerOne.",
+   "en": "Assessed the isolation of Grok's sandbox and reported it through HackerOne.",
+   "go": "paper:hades"
+  },
+  {
+   "pl": "Prowadzi ponad 60 publicznych projektów open source, wszystkie za darmo.",
+   "en": "Runs more than 60 public open-source projects, all of them free.",
+   "go": "tab:programs"
+  }
+ ],
+ "how": [
+  {
+   "pl": "Uczy się, budując i psując. Od zera do działającego prototypu w nowej technologii w kilka dni.",
+   "en": "Learns by building and breaking. From zero to a working prototype in a new stack within days.",
+   "go": "mind:exhaust"
+  },
+  {
+   "pl": "Sprawdza przez artefakty: surowe logi, wyniki i skrypty, które mają głośno paść, gdy ktoś udaje.",
+   "en": "Verifies through artefacts: raw logs, outputs, and scripts that must fail loudly when someone is pretending.",
+   "go": "mind:proof"
+  },
+  {
+   "pl": "Najlepiej działa z jasną odpowiedzialnością za całość i małą ilością ceremonii.",
+   "en": "Works best with clear ownership of the whole and little ceremony.",
+   "go": "mind:small"
+  },
+  {
+   "pl": "Agentów AI używa jak zespołu: projektuje, kieruje i weryfikuje.",
+   "en": "Uses AI agents as a team: he designs, directs and verifies.",
+   "go": "mind:assertions"
+  }
+ ],
+ "gaps": [
+  {
+   "pl": "Bez dyplomu uczelni i certyfikatów. Samouk, z technikum informatycznego.",
+   "en": "No university degree or certificates. Self-taught, from a technical IT school."
+  },
+  {
+   "pl": "Dużo projektów staje przed wersją 1.0. Pomysły wygrywają z polerowaniem.",
+   "en": "Many projects stop short of version 1.0. Ideas beat polishing."
+  },
+  {
+   "pl": "Formalna teoria często dochodzi po praktyce, nie przed nią.",
+   "en": "Formal theory often arrives after the practice, not before it."
+  }
+ ],
+ "stack": {
+  "pl": [
+   [
+    "System",
+    "Arch · systemd · Hyprland · QEMU · Nix"
+   ],
+   [
+    "Kod",
+    "Go · Bash · Zsh · JavaScript · C · PHP · Python · Lua"
+   ],
+   [
+    "AI",
+    "Ollama · llama.cpp · ROCm · MCP · Claude Code · agenci"
+   ],
+   [
+    "Sieć",
+    "Nginx · TLS · DNS · Cloudflare · WireGuard · Docker"
+   ],
+   [
+    "Media",
+    "FFmpeg · Suno · TUI · SVG · WebGL"
+   ],
+   [
+    "Języki",
+    "polski (ojczysty) · angielski (biegły techniczny)"
+   ]
+  ],
+  "en": [
+   [
+    "System",
+    "Arch · systemd · Hyprland · QEMU · Nix"
+   ],
+   [
+    "Code",
+    "Go · Bash · Zsh · JavaScript · C · PHP · Python · Lua"
+   ],
+   [
+    "AI",
+    "Ollama · llama.cpp · ROCm · MCP · Claude Code · agents"
+   ],
+   [
+    "Network",
+    "Nginx · TLS · DNS · Cloudflare · WireGuard · Docker"
+   ],
+   [
+    "Media",
+    "FFmpeg · Suno · TUI · SVG · WebGL"
+   ],
+   [
+    "Languages",
+    "Polish (native) · English (fluent, technical)"
+   ]
+  ]
+ }
+}

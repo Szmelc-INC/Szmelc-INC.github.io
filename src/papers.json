@@ -1,0 +1,614 @@
+{
+ "kinds": {
+  "theory": {
+   "pl": "teoria",
+   "en": "theory"
+  },
+  "hypothesis": {
+   "pl": "hipoteza",
+   "en": "hypothesis"
+  },
+  "experiment": {
+   "pl": "eksperyment",
+   "en": "experiment"
+  },
+  "method": {
+   "pl": "metoda",
+   "en": "method"
+  },
+  "security": {
+   "pl": "security",
+   "en": "security"
+  },
+  "essay": {
+   "pl": "filozofia",
+   "en": "philosophy"
+  }
+ },
+ "stats": {
+  "draft": {
+   "pl": "szkic roboczy",
+   "en": "working draft"
+  },
+  "measured": {
+   "pl": "zmierzone",
+   "en": "measured"
+  },
+  "open": {
+   "pl": "otwarte",
+   "en": "open question"
+  },
+  "used": {
+   "pl": "w użyciu",
+   "en": "in use"
+  },
+  "closed": {
+   "pl": "zamknięte",
+   "en": "closed"
+  },
+  "play": {
+   "pl": "pastisz",
+   "en": "pastiche"
+  }
+ },
+ "versions": [
+  {
+   "v": "v1",
+   "pl": "kontroler",
+   "en": "controller"
+  },
+  {
+   "v": "v2",
+   "pl": "meta-cybernetyka",
+   "en": "meta-cybernetics"
+  },
+  {
+   "v": "v3",
+   "pl": "pole refleksyjne",
+   "en": "reflexive field"
+  },
+  {
+   "v": "v4",
+   "pl": "pole pojęć",
+   "en": "concept field"
+  },
+  {
+   "v": "v5",
+   "pl": "obserwowalność",
+   "en": "observability"
+  },
+  {
+   "v": "v6",
+   "pl": "termodynamika i ekonomia",
+   "en": "thermodynamics and economy"
+  },
+  {
+   "v": "v7",
+   "pl": "warstwa numéraire",
+   "en": "numéraire layer"
+  },
+  {
+   "v": "v8",
+   "pl": "hipersieć",
+   "en": "hypernetwork"
+  },
+  {
+   "v": "v9",
+   "pl": "pęknięcia",
+   "en": "ruptures"
+  },
+  {
+   "v": "v10",
+   "pl": "topos narracji",
+   "en": "narration topos"
+  },
+  {
+   "v": "v11",
+   "pl": "otwartość w obie strony",
+   "en": "openness both ways"
+  },
+  {
+   "v": "v12",
+   "pl": "hiperprzestrzeń i fraktale",
+   "en": "hyperspace and fractals"
+  }
+ ],
+ "papers": [
+  {
+   "id": "final",
+   "kind": "theory",
+   "status": "open",
+   "s": "Δ²",
+   "pl": {
+    "t": "Final Equation",
+    "claim": "System, który sam się rozwija, nie powinien maksymalizować tego, co ma, ani nawet tempa wzrostu, tylko przyspieszenie: drugą różnicę własnych możliwości. Najpierw to, co przyspiesza całą resztę.",
+    "res": "Dwanaście wersji i katalog 209 numerowanych równań: od kontrolera, przez termodynamikę i ekonomię, po twierdzenie, że katalog nie ma ani dołu, ani góry. Wynik z whitepapera jest teraz sprawdzany od nowa: zwykłe przeszukiwanie wiązką pobiło opublikowany najlepszy rezultat (1393 do 1091), więc przewaga metody nie jest jeszcze dowiedziona."
+   },
+   "en": {
+    "t": "Final Equation",
+    "claim": "A system that develops itself should not maximise what it has, nor even how fast it grows, but its acceleration: the second difference of its own capability. First comes whatever speeds up everything else.",
+    "res": "Twelve versions and a catalogue of 209 numbered equations: from a controller, through thermodynamics and economics, to the claim that the catalogue has neither a bottom nor a top. The whitepaper's result is being re-checked: a plain beam search beat the published best score (1393 to 1091), so the method's advantage is not proven yet."
+   },
+   "by": {
+    "pl": "Sernik, z pomocą modeli AI",
+    "en": "Sernik, with help from AI models"
+   },
+   "links": [
+    {
+     "pl": "Katalog i wszystkie wersje",
+     "en": "Catalogue and all versions",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Mathematics/Final-Equation/README.md"
+    },
+    {
+     "pl": "Whitepaper",
+     "en": "Whitepaper",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Mathematics/Final-Equation/whitepaper/autonomous-capability-acceleration-whitepaper-rev2.md"
+    }
+   ],
+   "mind": [
+    "leverage",
+    "infzero"
+   ],
+   "f": "<var>J</var> = 𝔼 ∑<sub><var>t</var></sub> γ<sup><var>t</var>−1</sup> σ ( ΔΦ<sub><var>t</var></sub> + λ Δ²Φ<sub><var>t</var></sub> − η<sub><var>t</var></sub> )||Φ = α<sup>⊤</sup><var>z</var> + <var>z</var><sup>⊤</sup><b>B</b><var>z</var> − κ · <var>s</var><sub>debt</sub><sup><var>p</var></sup> ,   <var>z</var> = ln(1 + <var>s</var>)",
+   "feat": true
+  },
+  {
+   "id": "cyber",
+   "kind": "theory",
+   "status": "draft",
+   "s": "↻",
+   "pl": {
+    "t": "Applied Cybernetics",
+    "claim": "Każdy trwały układ jest regulatorem, a zaprojektować go to wybrać pętle: co mierzy, z czym porównuje, co robi, jak szybko i kto reguluje regulator.",
+    "res": "Jedna matematyka dla sterowania, oprogramowania i uczenia maszynowego: granice Bodego i Ashby'ego, homeostat, AIMD, learning rate jako regulator. Trzy uruchamialne dowody koncepcji i 34 automatyczne testy."
+   },
+   "en": {
+    "t": "Applied Cybernetics",
+    "claim": "Every persistent system is a regulator, and designing one means choosing its loops: what is sensed, what is compared, what acts, how fast, and who regulates the regulator.",
+    "res": "One mathematics for control, software and machine learning: the limits of Bode and Ashby, the homeostat, AIMD, the learning rate as a regulator. Three runnable proofs of concept with 34 automated checks."
+   },
+   "by": {
+    "pl": "koncepcja: Sernik · tekst: agenci Szmelcu",
+    "en": "concept: Sernik · text: Szmelc agents"
+   },
+   "links": [
+    {
+     "pl": "Praca",
+     "en": "Paper",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybernetics/theory/applied-cybernetics/applied-cybernetics.md"
+    },
+    {
+     "pl": "28 równań z kodem",
+     "en": "28 equations with code",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybernetics/equations/README.md"
+    }
+   ],
+   "mind": [
+    "loops"
+   ],
+   "f": "<var>ẋ</var> = <var>f</var>(<var>x</var>, θ) ,   θ̇ = ε <var>g</var>(<var>x</var>, θ) ,   0 &lt; ε ≪ 1",
+   "feat": true
+  },
+  {
+   "id": "masd",
+   "kind": "theory",
+   "status": "play",
+   "s": "ΔS",
+   "pl": {
+    "t": "MASD: Mathematical Abstracts of Systemic Decay",
+    "claim": "Matematyczne Abstrakty Systemowego Rozpadu, czyli fizyka alternatywna Szmelcu. Rozpad jest prawem, ale wspólnota, która z niego żartuje, obniża własną entropię.",
+    "res": "Aksjomaty symetrii, rachunek nieuniknionego, standardowy model cząstek szmelcu i krzywizna shitpostu. To żart zapisany prawdziwym aparatem fizyki, a nie twierdzenie o świecie. Pod spodem siedzi poważna obserwacja o tym, co trzyma ludzi razem."
+   },
+   "en": {
+    "t": "MASD: Mathematical Abstracts of Systemic Decay",
+    "claim": "The alternative physics of Szmelc. Decay is a law, yet a community that jokes about it lowers its own entropy.",
+    "res": "Symmetry axioms, a calculus of the inevitable, a standard model of scrap particles and the curvature of the shitpost. A joke written in the real apparatus of physics, not a claim about the world. Beneath it sits a serious observation about what holds people together."
+   },
+   "by": {
+    "pl": "Sernik, Gemini i Grok",
+    "en": "Sernik, Gemini and Grok"
+   },
+   "links": [],
+   "mind": [
+    "entropy",
+    "jokes"
+   ],
+   "f": "<var>S</var><sub>community</sub> = <var>S</var><sub>solo</sub> − Δ<sub>anarchy</sub> · <var>H</var><sub>black humour</sub>",
+   "feat": true
+  },
+  {
+   "id": "entropy",
+   "kind": "hypothesis",
+   "status": "draft",
+   "s": "⋰",
+   "pl": {
+    "t": "Entropia płaci, emergencja wybiera",
+    "claim": "Cały aparat Final Equation da się wyprowadzić jako silnik napędzany entropią, którym rządzi jedna bifurkacja.",
+    "res": "Audyt własnej teorii: trzy równania z wersji 6 okazały się błędne w zapisanej postaci. Każde dostało poprawkę w wersji 7."
+   },
+   "en": {
+    "t": "Entropy pays, emergence selects",
+    "claim": "The whole Final Equation stack can be derived as an entropy-driven engine governed by a single bifurcation.",
+    "res": "An audit of its own theory: three equations from version 6 turned out to be wrong as written. Each one was repaired in version 7."
+   },
+   "by": {
+    "pl": "kierunek: Sernik · analiza z AI",
+    "en": "direction: Sernik · analysis with AI"
+   },
+   "links": [
+    {
+     "pl": "Notatka",
+     "en": "Note",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Mathematics/Final-Equation/notes/entropia-i-emergencja.md"
+    }
+   ],
+   "mind": [
+    "emergence",
+    "entropy"
+   ]
+  },
+  {
+   "id": "collapse",
+   "kind": "experiment",
+   "status": "measured",
+   "s": "k",
+   "pl": {
+    "t": "Ile prawdy trzyma pętlę",
+    "claim": "Model uczony na własnych wynikach się zapada. Ile prawdziwych danych na pokolenie wystarczy, żeby się utrzymał?",
+    "res": "Liczy się liczba prawdziwych próbek, a nie ich udział: w prostym modelu gaussowskim jedna próbka na pokolenie utrzymuje około ⅔ wariancji, choćby reszta była syntetyczna. Rzadkie przypadki są bardziej wymagające: przy 20% prawdziwych danych przetrwało ich 73%."
+   },
+   "en": {
+    "t": "How much truth holds the loop",
+    "claim": "A model trained on its own output collapses. How much real data per generation keeps it standing?",
+    "res": "What counts is the number of real samples, not their share: in a simple Gaussian model one sample per generation holds about ⅔ of the variance even if the rest is synthetic. Rare cases need more: with 20% real data, 73% of them survived."
+   },
+   "by": {
+    "pl": "pytanie: Sernik · symulacje: agenci Szmelcu",
+    "en": "question: Sernik · simulations: Szmelc agents"
+   },
+   "links": [
+    {
+     "pl": "Wyprowadzenie",
+     "en": "Derivation",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybernetics/notes/model-collapse.md"
+    },
+    {
+     "pl": "Rzadkie przypadki",
+     "en": "Rare cases",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybernetics/notes/model-collapse-rare-ngram.md"
+    }
+   ],
+   "mind": [
+    "proof",
+    "loops"
+   ],
+   "f": "<var>v̄</var> → <var>k</var> / (<var>k</var> + ½)"
+  },
+  {
+   "id": "loops",
+   "kind": "experiment",
+   "status": "measured",
+   "s": "ε",
+   "pl": {
+    "t": "Pętle nad pętlami",
+    "claim": "Kiedy regulator regulatora pomaga, a kiedy rozbuja układ, który miał uspokoić?",
+    "res": "Dokładne sprawdzenie stabilności hierarchii pętli z opóźnieniami i nasyceniem, z testami. Praktyczna reguła: pętla nadrzędna musi być co najmniej dziesięć razy wolniejsza od tej, którą stroi."
+   },
+   "en": {
+    "t": "Loops over loops",
+    "claim": "When does a regulator of a regulator help, and when does it shake the system it was meant to calm?",
+    "res": "Exact stability checks for hierarchies of loops with delays and saturation, with tests. The working rule: the outer loop must be at least ten times slower than the one it tunes."
+   },
+   "by": {
+    "pl": "kierunek: Sernik · kod: agenci Szmelcu",
+    "en": "direction: Sernik · code: Szmelc agents"
+   },
+   "links": [
+    {
+     "pl": "Kod i testy",
+     "en": "Code and tests",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybernetics/algorithms/cybernetics/hierarchy.py"
+    }
+   ],
+   "mind": [
+    "loops"
+   ]
+  },
+  {
+   "id": "ada",
+   "kind": "method",
+   "status": "used",
+   "s": "✓",
+   "pl": {
+    "t": "Assertion-Driven Architecture",
+    "claim": "Agent AI ma proponować działanie razem z testem, który sprawdzi zwykły program. Ocenianie samego siebie zabiera się modelowi całkiem.",
+    "res": "Działający prototyp w Go: wykonuje, sprawdza stan świata i budzi model dopiero wtedy, gdy asercja nie przejdzie."
+   },
+   "en": {
+    "t": "Assertion-Driven Architecture",
+    "claim": "An AI agent should propose an action together with a check that an ordinary program can run. Self-assessment is taken away from the model entirely.",
+    "res": "A working prototype in Go: it executes, checks the state of the world and wakes the model only when an assertion fails."
+   },
+   "by": {
+    "pl": "Sernik",
+    "en": "Sernik"
+   },
+   "links": [
+    {
+     "pl": "Repozytorium",
+     "en": "Repository",
+     "u": "https://github.com/Szmelc-INC/Assertion-Driven-Architecture"
+    },
+    {
+     "pl": "Specyfikacja",
+     "en": "Specification",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybernetics/notes/ada-formal-runtime-specification.md"
+    }
+   ],
+   "mind": [
+    "assertions",
+    "proof"
+   ]
+  },
+  {
+   "id": "rapid",
+   "kind": "method",
+   "status": "used",
+   "s": "U·V",
+   "pl": {
+    "t": "RAPID",
+    "claim": "Plan to graf, a nie lista. Następny krok wybiera się z bieżącego stanu, po każdym kroku od nowa.",
+    "res": "Priorytet rośnie z tym, ile krok odblokuje, ile wnosi do całości i jak stabilny jest jego styk, a maleje z kosztem i ryzykiem przeróbek. Tak pracują agenci Szmelcu."
+   },
+   "en": {
+    "t": "RAPID",
+    "claim": "A plan is a graph, not a list. The next step is chosen from the current state, afresh after every step.",
+    "res": "Priority rises with what a step unblocks, its end-to-end value and the stability of its interface, and falls with cost and rework risk. Szmelc's agents work this way."
+   },
+   "by": {
+    "pl": "Sernik",
+    "en": "Sernik"
+   },
+   "links": [
+    {
+     "pl": "Notatka",
+     "en": "Note",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybernetics/notes/rapid.md"
+    }
+   ],
+   "mind": [
+    "leverage"
+   ],
+   "f": "<var>U</var> · <var>V</var> · <var>I</var> / ( <var>C</var> · <var>R</var> )"
+  },
+  {
+   "id": "prompts",
+   "kind": "experiment",
+   "status": "measured",
+   "s": "A/B",
+   "pl": {
+    "t": "Które zaklęcia działają",
+    "claim": "Metoda promptowania rozebrana na części i sprawdzona testem A/B, z hipotezami zapisanymi przed pomiarem.",
+    "res": "3888 uruchomień na trzech małych modelach. Jeden dobry przykład dał +45 punktów. Własny wielki prompt systemowy zaszkodził: −28 punktów na jednym z modeli. Wynik niewygodny, więc tym bardziej wart publikacji."
+   },
+   "en": {
+    "t": "Which spells work",
+    "claim": "A prompting method taken apart and A/B tested, with the hypotheses written down before the measurement.",
+    "res": "3888 runs on three small models. One good example gave +45 points. His own large system prompt did harm: −28 points on one of the models. An uncomfortable result, which makes it all the more worth publishing."
+   },
+   "by": {
+    "pl": "metoda: Sernik · pomiar: agenci Szmelcu",
+    "en": "method: Sernik · measurement: Szmelc agents"
+   },
+   "links": [
+    {
+     "pl": "Wyniki",
+     "en": "Results",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Machine-Learning/Prompt-Engineering/README.md"
+    }
+   ],
+   "mind": [
+    "proof",
+    "exhaust"
+   ]
+  },
+  {
+   "id": "theater",
+   "kind": "security",
+   "status": "closed",
+   "s": "⚿",
+   "pl": {
+    "t": "Anatomia teatru bezpieczeństwa",
+    "claim": "Filtr na objawy nie jest łatką. Dopóki treść użytkownika jest wykonywana, każda kolejna „poprawka” to dekoracja.",
+    "res": "Studium odpowiedzialnego zgłoszenia: wstrzyknięcie szablonu w dużym polskim portalu, łańcuch nieudanych napraw i powód, dla którego żadna nie mogła zadziałać. Cel zanonimizowany, bez działających exploitów."
+   },
+   "en": {
+    "t": "Anatomy of Security Theater",
+    "claim": "Filtering symptoms is not a patch. As long as user content gets executed, every further fix is decoration.",
+    "res": "A coordinated-disclosure case study: template injection on a large Polish portal, a chain of failed fixes, and why none of them could have worked. Target anonymised, no working exploits."
+   },
+   "by": {
+    "pl": "Sernik",
+    "en": "Sernik"
+   },
+   "links": [
+    {
+     "pl": "Studium",
+     "en": "Case study",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybersecurity/anatomy-of-security-theater.md"
+    }
+   ],
+   "mind": [
+    "razor",
+    "proof"
+   ]
+  },
+  {
+   "id": "hades",
+   "kind": "security",
+   "status": "closed",
+   "s": "▣",
+   "pl": {
+    "t": "Piaskownica Hades",
+    "claim": "Ile izolacji zostaje w środowisku, które z założenia uruchamia cudzy kod?",
+    "res": "Badanie izolacji piaskownicy z kodem Groka, zgłoszone przez HackerOne i zamknięte jako „Informative”. Opis mówi też, czego nie dało się zweryfikować z zewnątrz."
+   },
+   "en": {
+    "t": "The Hades sandbox",
+    "claim": "How much isolation is left in an environment built to run other people's code?",
+    "res": "An assessment of the isolation of Grok's code sandbox, reported through HackerOne and closed as Informative. The write-up also states what could not be verified from the outside."
+   },
+   "by": {
+    "pl": "Sernik",
+    "en": "Sernik"
+   },
+   "links": [
+    {
+     "pl": "Raport",
+     "en": "Report",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Cybersecurity/hades-sandbox-isolation.md"
+    }
+   ],
+   "mind": [
+    "proof"
+   ]
+  },
+  {
+   "id": "imbalance",
+   "kind": "essay",
+   "status": "open",
+   "s": "±",
+   "pl": {
+    "t": "Hipoteza nierówności",
+    "claim": "Skoro coś istnieje, to rachunek u podstaw nie wyszedł na zero. Preferencja „raczej coś” jest własnością samej struktury, a nie czyjąś wolą.",
+    "res": "Teza filozoficzna, nie fizyczna: nie ma jeszcze sprawdzianu, który mógłby ją obalić. Dlatego wisi tu jako otwarta."
+   },
+   "en": {
+    "t": "The imbalance hypothesis",
+    "claim": "Since something exists, the sum at the base did not come out as zero. The preference for something is a property of the structure itself, not anybody's will.",
+    "res": "A philosophical claim, not a physical one: there is no test yet that could refute it. That is why it is listed as open."
+   },
+   "by": {
+    "pl": "Sernik",
+    "en": "Sernik"
+   },
+   "links": [],
+   "mind": [
+    "something",
+    "kchwc"
+   ],
+   "f": "∑(+) + ∑(−) ≠ 0"
+  },
+  {
+   "id": "algebra",
+   "kind": "essay",
+   "status": "open",
+   "s": "×",
+   "pl": {
+    "t": "Algebra dobra i zła",
+    "claim": "Czyny się nie sumują, tylko mnożą. Zło dołożone do zła nie znosi się, a rośnie. Dobro potęguje dobro, ale jedno zło potrafi wyzerować iloczyn.",
+    "res": "Model moralny, nie dowód. Wniosek praktyczny: odwet nigdy nie domyka rachunku, a uczciwość jest jedyną strategią, która się nie psuje przy powtarzaniu."
+   },
+   "en": {
+    "t": "The algebra of good and evil",
+    "claim": "Deeds do not add up, they multiply. Evil put on top of evil does not cancel, it grows. Good compounds good, yet a single evil can bring the product to zero.",
+    "res": "A moral model, not a proof. The practical conclusion: revenge never balances the account, and honesty is the one strategy that does not decay with repetition."
+   },
+   "by": {
+    "pl": "Sernik",
+    "en": "Sernik"
+   },
+   "links": [],
+   "mind": [
+    "algebra",
+    "intent"
+   ]
+  },
+  {
+   "id": "razor",
+   "kind": "method",
+   "status": "used",
+   "s": "✂",
+   "pl": {
+    "t": "Żyletka Sernika",
+    "claim": "Zanim ocenisz tezę, zdejmij z niej wszystko, co nie jest logiką, mechanizmem albo dowodem. Oceniaj to, co zostało.",
+    "res": "Używana do tekstów, kodu i odpowiedzi AI. Najczęstszy wynik: zostaje jedno zdanie, i ono wystarcza."
+   },
+   "en": {
+    "t": "Sernik's Razor",
+    "claim": "Before judging a claim, remove everything that is not logic, mechanism or proof. Then judge what is left.",
+    "res": "Used on texts, code and AI answers. The most common outcome: one sentence remains, and it is enough."
+   },
+   "by": {
+    "pl": "Sernik",
+    "en": "Sernik"
+   },
+   "links": [],
+   "mind": [
+    "razor",
+    "signal"
+   ]
+  },
+  {
+   "id": "ladder",
+   "kind": "essay",
+   "status": "draft",
+   "s": "☰",
+   "pl": {
+    "t": "Drabina poznania",
+    "claim": "Wiedza ma szczeble, od logiki po instytucje, i każdy stoi na poprzednim. Kryzys ery AI zaczyna się na górze, od zaufania, i schodzi w dół.",
+    "res": "Trzy teksty syntetyczne, po polsku: od fundamentów, przez systemy i społeczeństwo, po epistemiczny kolaps."
+   },
+   "en": {
+    "t": "The ladder of knowledge",
+    "claim": "Knowledge has rungs, from logic up to institutions, and each stands on the one below. The crisis of the AI era starts at the top, with trust, and works its way down.",
+    "res": "Three synthesis texts, in Polish: from the foundations, through systems and society, to epistemic collapse."
+   },
+   "by": {
+    "pl": "Sernik, z pomocą modeli AI",
+    "en": "Sernik, with help from AI models"
+   },
+   "links": [
+    {
+     "pl": "Teksty",
+     "en": "Texts",
+     "u": "https://github.com/Szmelc-INC/Research/tree/main/Epistemology/Notes"
+    }
+   ],
+   "mind": [
+    "ladder",
+    "doubt"
+   ]
+  },
+  {
+   "id": "vdc",
+   "kind": "hypothesis",
+   "status": "draft",
+   "s": "⌗",
+   "pl": {
+    "t": "Very Distributed Computing",
+    "claim": "Otwarte karty przeglądarek to największy nieużywany komputer świata. Broker mógłby rozdawać im małe, sprawdzalne kawałki obliczeń.",
+    "res": "Szkic architektury na WebAssembly, WebGPU i Web Workers. Jeszcze bez prototypu."
+   },
+   "en": {
+    "t": "Very Distributed Computing",
+    "claim": "Open browser tabs are the largest unused computer in the world. A broker could hand them small, verifiable pieces of computation.",
+    "res": "An architecture sketch on WebAssembly, WebGPU and Web Workers. No prototype yet."
+   },
+   "by": {
+    "pl": "koncepcja: Sernik · szkic: agenci Szmelcu",
+    "en": "concept: Sernik · sketch: Szmelc agents"
+   },
+   "links": [
+    {
+     "pl": "Szkic",
+     "en": "Sketch",
+     "u": "https://github.com/Szmelc-INC/Research/blob/main/Networks/Very-Distributed-Computing.md"
+    }
+   ],
+   "mind": [
+    "own"
+   ]
+  }
+ ]
+}

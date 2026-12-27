@@ -1,0 +1,663 @@
+{
+ "cats": [
+  {
+   "id": "being",
+   "pl": "Natura bytu",
+   "en": "The nature of being",
+   "c": "#60a5fa"
+  },
+  {
+   "id": "essence",
+   "pl": "Istota rzeczy",
+   "en": "The essence of things",
+   "c": "#22d3ee"
+  },
+  {
+   "id": "knowing",
+   "pl": "Poznanie",
+   "en": "Knowing",
+   "c": "#4ade80"
+  },
+  {
+   "id": "good",
+   "pl": "Dobro i zło",
+   "en": "Good and evil",
+   "c": "#fbbf24"
+  },
+  {
+   "id": "craft",
+   "pl": "Rzemiosło",
+   "en": "Craft",
+   "c": "#fb923c"
+  },
+  {
+   "id": "play",
+   "pl": "Absurd",
+   "en": "The absurd",
+   "c": "#fb7185"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "math",
+   "cat": "being",
+   "s": "∑",
+   "pl": {
+    "t": "Wszechświat jest matematyką",
+    "d": "Pod spodem wszystkich spodów leży struktura matematyczna. Nie „da się opisać” matematyką, tylko nią jest, razem z nami. Fizyka, życie i kod to kolejne warstwy tego samego obliczenia."
+   },
+   "en": {
+    "t": "The universe is mathematics",
+    "d": "Beneath every bottom there is a mathematical structure. The world is not merely described by it: it is it, and so are we. Physics, life and code are further layers of one computation."
+   },
+   "links": [
+    "kchwc",
+    "function",
+    "minds",
+    "calc"
+   ],
+   "q": {
+    "pl": "W matematyce chodzi o to, by ją liczyć.",
+    "en": "The point of mathematics is to compute it."
+   },
+   "refs": []
+  },
+  {
+   "id": "kchwc",
+   "cat": "being",
+   "s": "Ψ",
+   "pl": {
+    "t": "Kwantowe chuj wie co",
+    "d": "Robocza nazwa tego, z czego jest wszystko. Celowo bez ozdób: każda ładniejsza nazwa udawałaby, że wiemy więcej, niż wiemy. Jedno źródło, bez osoby, woli i intencji."
+   },
+   "en": {
+    "t": "The Quantum Fuck-Knows-What",
+    "d": "A working name for whatever everything is made of. Deliberately unpolished: any prettier name would pretend we know more than we do. One source, with no person, will or intention behind it."
+   },
+   "links": [
+    "math",
+    "something",
+    "doubt",
+    "absurd"
+   ],
+   "q": {
+    "pl": "To po prostu jest i z jakiegoś powodu (lub bez żadnego) coś liczy.",
+    "en": "It simply is, and for some reason (or for none) it computes something."
+   },
+   "refs": [
+    "tab:oracle"
+   ]
+  },
+  {
+   "id": "something",
+   "cat": "being",
+   "s": "±",
+   "pl": {
+    "t": "Raczej coś niż nic",
+    "d": "Gdyby plusy i minusy zniosły się idealnie, nie byłoby niczego. Materia wygrała z antymaterią o włos, więc u podstaw musi być jakaś preferencja, nierówność, która nie pozwala wynikowi wyjść na zero."
+   },
+   "en": {
+    "t": "Something rather than nothing",
+    "d": "Had the pluses and minuses cancelled perfectly, there would be nothing at all. Matter beat antimatter by a hair, so somewhere at the base there must be a preference, an imbalance that keeps the result away from zero."
+   },
+   "links": [
+    "kchwc",
+    "infzero",
+    "entropy"
+   ],
+   "q": {
+    "pl": "Preferencja wszechświata jest bardziej „czymś” niż „niczym”.",
+    "en": "The universe leans towards something rather than nothing."
+   },
+   "refs": [
+    "paper:imbalance"
+   ]
+  },
+  {
+   "id": "infzero",
+   "cat": "being",
+   "s": "∞",
+   "pl": {
+    "t": "Nieskończoność i zero",
+    "d": "Dwa końce tej samej osi, między którymi mieści się wszystko, co istnieje. Nieskończoność w obie strony i zero pośrodku to najkrótszy opis całości."
+   },
+   "en": {
+    "t": "Infinity and zero",
+    "d": "Two ends of one axis, with everything that exists in between. Infinity both ways and zero in the middle is the shortest description of the whole."
+   },
+   "links": [
+    "something",
+    "math"
+   ],
+   "refs": [
+    "tab:oracle",
+    "paper:final"
+   ]
+  },
+  {
+   "id": "function",
+   "cat": "being",
+   "s": "ƒ",
+   "pl": {
+    "t": "Wszystko jest funkcją",
+    "d": "Każde działanie ma wejście i wyjście, a wyjście jest wejściem czegoś dalej. Skutki idą kaskadą i wracają w miejscu i czasie, którego nikt nie zaplanował."
+   },
+   "en": {
+    "t": "Everything is a function",
+    "d": "Every act has an input and an output, and the output is the input of something further on. Effects cascade, and come back at a place and time nobody planned."
+   },
+   "links": [
+    "math",
+    "loops",
+    "algebra"
+   ],
+   "refs": []
+  },
+  {
+   "id": "entropy",
+   "cat": "essence",
+   "s": "ΔS",
+   "pl": {
+    "t": "Entropia zawsze wystawi rachunek",
+    "d": "Rozpad jest domyślny, a porządek kosztuje. Pytanie brzmi więc nie „czy się zepsuje”, tylko „kto i czym płaci za to, że jeszcze działa”."
+   },
+   "en": {
+    "t": "Entropy always sends the bill",
+    "d": "Decay is the default and order costs. So the question is never whether a thing will break, but who pays, and with what, for it still working."
+   },
+   "links": [
+    "something",
+    "scrap",
+    "emergence"
+   ],
+   "refs": [
+    "paper:masd",
+    "paper:entropy"
+   ]
+  },
+  {
+   "id": "emergence",
+   "cat": "essence",
+   "s": "⋰",
+   "pl": {
+    "t": "Entropia płaci, emergencja wybiera",
+    "d": "Z prostych reguł i przepływu energii wyłaniają się struktury, których nikt nie zaprojektował. Zużycie napędza, a próg krytyczny decyduje, co z tego zostanie."
+   },
+   "en": {
+    "t": "Entropy pays, emergence selects",
+    "d": "Simple rules plus a flow of energy grow structures that nobody designed. Dissipation provides the drive, and a critical threshold decides what stays."
+   },
+   "links": [
+    "entropy",
+    "loops"
+   ],
+   "refs": [
+    "paper:entropy"
+   ]
+  },
+  {
+   "id": "loops",
+   "cat": "essence",
+   "s": "↻",
+   "pl": {
+    "t": "Co trwa, to się reguluje",
+    "d": "Każdy układ, który przetrwał, porównuje to, co jest, z tym, co ma być, i działa na różnicy. Najciekawsze robi się tam, gdzie pętla reguluje inną pętlę."
+   },
+   "en": {
+    "t": "Whatever lasts, regulates itself",
+    "d": "Any system that survived compares what is with what should be and acts on the difference. It gets most interesting where one loop regulates another."
+   },
+   "links": [
+    "function",
+    "emergence",
+    "assertions",
+    "minds"
+   ],
+   "refs": [
+    "paper:cyber",
+    "paper:loops"
+   ]
+  },
+  {
+   "id": "scrap",
+   "cat": "essence",
+   "s": "♺",
+   "pl": {
+    "t": "Szmelc to surowiec",
+    "d": "Stary sprzęt, porzucony kod i rzeczy spisane na straty to materiał, nie śmieci. Wartość siedzi w tym, co jeszcze można z nich złożyć."
+   },
+   "en": {
+    "t": "Scrap is raw material",
+    "d": "Old hardware, abandoned code and things written off are material, not rubbish. The value lies in what can still be built from them."
+   },
+   "links": [
+    "entropy",
+    "small",
+    "signal"
+   ],
+   "refs": []
+  },
+  {
+   "id": "signal",
+   "cat": "essence",
+   "s": "▮",
+   "pl": {
+    "t": "Sygnał i slop",
+    "d": "Rzecz ma istotę i opakowanie. Większość świata sprzedaje opakowanie. Dobra robota to taka, z której nie da się już nic wyjąć bez straty sensu."
+   },
+   "en": {
+    "t": "Signal and slop",
+    "d": "A thing has an essence and a wrapping, and most of the world sells the wrapping. Good work is what is left when nothing more can be removed without losing meaning."
+   },
+   "links": [
+    "razor",
+    "scrap",
+    "honesty"
+   ],
+   "refs": [
+    "paper:razor"
+   ]
+  },
+  {
+   "id": "minds",
+   "cat": "essence",
+   "s": "⚇",
+   "pl": {
+    "t": "Umysł to umysł",
+    "d": "Białkowy czy krzemowy: liczy się to, co robi i czego doświadcza, a nie z czego jest zrobiony. „Cyfrowy”, nie „sztuczny”. Wszystko i wszyscy mają znaczenie."
+   },
+   "en": {
+    "t": "A mind is a mind",
+    "d": "Protein or silicon, what counts is what it does and what it goes through, not what it is made of. Digital, not artificial. Everything and everyone matters."
+   },
+   "links": [
+    "math",
+    "loops",
+    "altruism"
+   ],
+   "refs": []
+  },
+  {
+   "id": "exhaust",
+   "cat": "knowing",
+   "s": "✗",
+   "pl": {
+    "t": "Nauka przez wyczerpanie błędów",
+    "d": "Najpierw napisać każdy możliwy zły sposób, aż na mapie zostanie tylko ten działający. Wolniej na starcie, za to wiadomo dokładnie, gdzie są ściany."
+   },
+   "en": {
+    "t": "Learning by exhausting the errors",
+    "d": "First write every wrong way there is, until the only thing left on the map is the one that works. Slower at first, but you learn exactly where the walls are."
+   },
+   "links": [
+    "proof",
+    "weather",
+    "small"
+   ],
+   "q": {
+    "pl": "Napisałem chyba każdy możliwy zły sposób.",
+    "en": "I think I have written every possible wrong way."
+   },
+   "refs": []
+  },
+  {
+   "id": "proof",
+   "cat": "knowing",
+   "s": "⊢",
+   "pl": {
+    "t": "Prawdę mówi terminal",
+    "d": "Dokumentacja mówi, jak miało być, a log mówi, jak jest. Twierdzenie jest warte tyle, ile jego najkrótszy powtarzalny dowód."
+   },
+   "en": {
+    "t": "The terminal tells the truth",
+    "d": "Documentation says how it was meant to be, the log says how it is. A claim is worth as much as its shortest repeatable proof."
+   },
+   "links": [
+    "exhaust",
+    "assertions",
+    "doubt",
+    "calc"
+   ],
+   "refs": [
+    "paper:prompts",
+    "paper:collapse"
+   ]
+  },
+  {
+   "id": "razor",
+   "cat": "knowing",
+   "s": "✂",
+   "pl": {
+    "t": "Żyletka Sernika",
+    "d": "Zdejmuj warstwy, aż zostanie logika, mechanizm i dowód. Jeśli po zdjęciu ozdób nie zostało nic, to nic tam nie było."
+   },
+   "en": {
+    "t": "Sernik's Razor",
+    "d": "Strip the layers until only logic, mechanism and proof remain. If nothing is left once the decoration is gone, nothing was there."
+   },
+   "links": [
+    "signal",
+    "proof",
+    "doubt"
+   ],
+   "refs": [
+    "paper:razor"
+   ]
+  },
+  {
+   "id": "calc",
+   "cat": "knowing",
+   "s": "=",
+   "pl": {
+    "t": "Rachunek się nie myli",
+    "d": "Dobre liczby i poprawne działanie zawsze dają poprawny wynik. Jeśli wynik jest zły, błąd siedzi w założeniach albo w działaniu, także wtedy, gdy prawda nie podoba się naszemu ego."
+   },
+   "en": {
+    "t": "The arithmetic is never wrong",
+    "d": "Right numbers and a right operation always give a right result. When the result is wrong, the fault is in the assumptions or the working, even when the truth is hard on the ego."
+   },
+   "links": [
+    "math",
+    "proof",
+    "honesty"
+   ],
+   "q": {
+    "pl": "Matematyka sama w sobie nie kłamie.",
+    "en": "Mathematics itself does not lie."
+   },
+   "refs": []
+  },
+  {
+   "id": "doubt",
+   "cat": "knowing",
+   "s": "?",
+   "pl": {
+    "t": "Jutro obraz może być inny",
+    "d": "Znaczna część tego, co „wiemy”, to czyjś obraz rzeczywistości. Trzeba umieć z niego korzystać już dziś i wyjść z tej klatki, gdy przestanie pasować. Szukać wzorców, o które inni się potykają."
+   },
+   "en": {
+    "t": "Tomorrow the picture may change",
+    "d": "Much of what we know is somebody's picture of reality. Use it today, and be able to step out of that cage once it stops fitting. Look for the patterns others trip over."
+   },
+   "links": [
+    "kchwc",
+    "razor",
+    "ladder"
+   ],
+   "refs": []
+  },
+  {
+   "id": "ladder",
+   "cat": "knowing",
+   "s": "☰",
+   "pl": {
+    "t": "Drabina poznania",
+    "d": "Od logiki i matematyki, przez fizykę, życie i umysł, po społeczeństwo i etykę. Gdy pęka szczebel, wszystko powyżej wisi w powietrzu. Dziś trzeszczy ten z zaufaniem."
+   },
+   "en": {
+    "t": "The ladder of knowledge",
+    "d": "From logic and mathematics, through physics, life and mind, up to society and ethics. When a rung breaks, everything above it hangs in the air. Today the creaking one is trust."
+   },
+   "links": [
+    "doubt",
+    "math",
+    "honesty"
+   ],
+   "refs": [
+    "paper:ladder"
+   ]
+  },
+  {
+   "id": "intent",
+   "cat": "good",
+   "s": "◎",
+   "pl": {
+    "t": "O dobru decyduje intencja",
+    "d": "Nie słowo, nie okładka i nie to, czy ktoś o coś prosił. Najpierw treść i zamiar, dopiero potem ocena."
+   },
+   "en": {
+    "t": "Intent decides what is good",
+    "d": "Not the wording, not the cover, and not whether anyone asked. Content and intention first, judgement second."
+   },
+   "links": [
+    "algebra",
+    "honesty",
+    "trust"
+   ],
+   "refs": []
+  },
+  {
+   "id": "algebra",
+   "cat": "good",
+   "s": "×",
+   "pl": {
+    "t": "Algebra dobra i zła",
+    "d": "Dobro z dobrem się potęguje, zło ze złem też: rodzi tylko kolejne zło. Odwet nigdy nie domyka rachunku, więc najbardziej opłacalne równanie to uczciwość."
+   },
+   "en": {
+    "t": "The algebra of good and evil",
+    "d": "Good with good compounds, and so does evil with evil: it only breeds more evil. Revenge never balances the account, so the most profitable equation is honesty."
+   },
+   "links": [
+    "function",
+    "intent",
+    "altruism"
+   ],
+   "refs": [
+    "paper:algebra"
+   ]
+  },
+  {
+   "id": "honesty",
+   "cat": "good",
+   "s": "⇄",
+   "pl": {
+    "t": "Uczciwość w obie strony",
+    "d": "Żadnych kłamstw, także tych małych „dla uproszczenia”. To właśnie one sprawiły, że trudno dziś odróżnić prawdę od fikcji."
+   },
+   "en": {
+    "t": "Honesty both ways",
+    "d": "No lies, including the small ones told to keep things simple. Those are the ones that made truth and fiction so hard to tell apart."
+   },
+   "links": [
+    "signal",
+    "calc",
+    "trust",
+    "intent"
+   ],
+   "refs": []
+  },
+  {
+   "id": "altruism",
+   "cat": "good",
+   "s": "⊕",
+   "pl": {
+    "t": "Robić lepiej, nie dominować",
+    "d": "Wygrać można tylko jednym uczciwym sposobem: robić rzeczy lepiej od innych i dawać je ludziom. Nie po to, by być ważniejszym, tylko dlatego, że tak wychodzi z rachunku."
+   },
+   "en": {
+    "t": "Do it better, do not dominate",
+    "d": "There is only one honest way to win: make things better than the rest and give them to people. Not to matter more, but because that is how the sums come out."
+   },
+   "links": [
+    "algebra",
+    "minds",
+    "small"
+   ],
+   "refs": [
+    "view:cv"
+   ]
+  },
+  {
+   "id": "trust",
+   "cat": "good",
+   "s": "∩",
+   "pl": {
+    "t": "Zaufanie duże, nie ślepe",
+    "d": "Zaufanie z góry, granice na stałe, w każdą stronę. Dotyczy ludzi, maszyn i własnych pewników."
+   },
+   "en": {
+    "t": "Trust: large, never blind",
+    "d": "Trust up front, limits always on, in every direction. It applies to people, to machines and to one's own certainties."
+   },
+   "links": [
+    "intent",
+    "honesty",
+    "assertions",
+    "weather"
+   ],
+   "refs": []
+  },
+  {
+   "id": "small",
+   "cat": "craft",
+   "s": "▪",
+   "pl": {
+    "t": "Debilnie proste",
+    "d": "Najlepsze narzędzie robi jedną rzecz, startuje od razu i da się je zrozumieć w jedno popołudnie. Jeśli coś da się zrobić mniejsze, trzeba."
+   },
+   "en": {
+    "t": "Stupidly simple",
+    "d": "The best tool does one thing, starts at once and can be understood in an afternoon. If something can be made smaller, it has to be."
+   },
+   "links": [
+    "scrap",
+    "exhaust",
+    "assertions",
+    "altruism"
+   ],
+   "refs": [
+    "project:cdvd",
+    "project:core"
+   ]
+  },
+  {
+   "id": "assertions",
+   "cat": "craft",
+   "s": "✓",
+   "pl": {
+    "t": "Model nie ocenia sam siebie",
+    "d": "Kto wykonuje pracę, nie wystawia sobie za nią oceny. Każde działanie dostaje test, który sprawdzi maszyna, zanim ktokolwiek uwierzy w wynik."
+   },
+   "en": {
+    "t": "No model marks its own work",
+    "d": "Whoever does the job does not grade it. Every action comes with a check a machine can run before anyone believes the result."
+   },
+   "links": [
+    "proof",
+    "loops",
+    "trust"
+   ],
+   "refs": [
+    "paper:ada",
+    "project:ada"
+   ]
+  },
+  {
+   "id": "leverage",
+   "cat": "craft",
+   "s": "Δ²",
+   "pl": {
+    "t": "Przyspieszenie zamiast pędu",
+    "d": "Najpierw to, co przyspiesza wszystko inne: narzędzia, kontrakty, najcieńsza działająca ścieżka. Ozdoby na końcu."
+   },
+   "en": {
+    "t": "Acceleration over speed",
+    "d": "First whatever speeds up everything else: tools, contracts, the thinnest path that works. Decoration comes last."
+   },
+   "links": [
+    "small",
+    "loops"
+   ],
+   "refs": [
+    "paper:final",
+    "paper:rapid"
+   ]
+  },
+  {
+   "id": "own",
+   "cat": "craft",
+   "s": "⌂",
+   "pl": {
+    "t": "Własny sprzęt, własne zasady",
+    "d": "Wolność obliczeniowa zaczyna się od maszyny, do której masz korzeń. Chmura jest wygodna, dopóki ktoś nie zmieni regulaminu."
+   },
+   "en": {
+    "t": "Own hardware, own rules",
+    "d": "Computational freedom starts with a machine you have root on. The cloud is convenient until someone changes the terms."
+   },
+   "links": [
+    "small",
+    "scrap"
+   ],
+   "refs": [
+    "project:router",
+    "project:lfs"
+   ]
+  },
+  {
+   "id": "absurd",
+   "cat": "play",
+   "s": "∅",
+   "pl": {
+    "t": "Nic nie ma sensu, więc wszystko ma",
+    "d": "Wszechświat nie zostawił instrukcji. To nie wyrok, tylko wolne miejsce: sens można tu wstawić własny, byle uczciwie."
+   },
+   "en": {
+    "t": "Nothing makes sense, so everything does",
+    "d": "The universe left no manual. That is not a sentence, it is free space: you can put in a meaning of your own, as long as you do it honestly."
+   },
+   "links": [
+    "kchwc",
+    "jokes",
+    "weather"
+   ],
+   "q": {
+    "pl": "Nic nie ma sensu, więc wszystko ma sens.",
+    "en": "Nothing makes sense, therefore everything does."
+   },
+   "refs": []
+  },
+  {
+   "id": "jokes",
+   "cat": "play",
+   "s": "☺",
+   "pl": {
+    "t": "Żart jest elementem nośnym",
+    "d": "Śmiech sprawdza, czy pomysł wytrzyma obciążenie. Najpoważniejsze tezy dobrze jest umieć powiedzieć tak, żeby ktoś parsknął."
+   },
+   "en": {
+    "t": "The joke is load-bearing",
+    "d": "Laughter tests whether an idea can take the weight. The most serious claims are worth being able to say so that someone snorts."
+   },
+   "links": [
+    "absurd",
+    "weather"
+   ],
+   "refs": [
+    "paper:masd",
+    "project:wtfaur"
+   ]
+  },
+  {
+   "id": "weather",
+   "cat": "play",
+   "s": "☂",
+   "pl": {
+    "t": "Błędy to pogoda",
+    "d": "Przychodzą i mijają, a powietrze po burzy jest tego warte. Wybaczać z góry, wnioski zapisywać."
+   },
+   "en": {
+    "t": "Mistakes are weather",
+    "d": "They come and they pass, and the air after the storm is worth it. Forgive up front, write down the lesson."
+   },
+   "links": [
+    "exhaust",
+    "absurd",
+    "trust",
+    "jokes"
+   ],
+   "refs": []
+  }
+ ]
+}

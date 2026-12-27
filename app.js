@@ -4,6 +4,7 @@
    a live GitHub fetch with built-in fallbacks, and the status-line clock. */
 (() => {
   "use strict";
+  if (document.documentElement.dataset.away) return;   // the language redirect is under way
 
   const root = document.documentElement;
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -68,29 +69,9 @@
       note: (f) => { tone({ f, t: 0.9, vol: 0.03 }); tone({ f: f * 2, t: 0.5, type: "triangle", vol: 0.008, delay: 0.004 }); },
       fizzle: () => tone({ f: 330, f2: 110, t: 0.35, type: "sawtooth", vol: 0.012 }),
       fanfare: (notes) => notes.forEach((f, i) => { tone({ f, t: 0.7, vol: 0.026, delay: i * 0.11 }); tone({ f: f * 1.5, t: 0.6, type: "triangle", vol: 0.01, delay: i * 0.11 + 0.02 }); }),
-      // A low, fundamental hum. level 0..1; it only sounds once audio is unlocked by a click.
-      drone: (() => {
-        let nodes = null;
-        return (level) => {
-          const c = ready();
-          if (!c) { if (nodes) nodes.g.gain.setTargetAtTime(0, ctx.currentTime, 0.2); return; }
-          if (!nodes) {
-            const g = c.createGain(); g.gain.value = 0;
-            const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 240; lp.Q.value = 0.7;
-            const lfo = c.createOscillator(), lfoG = c.createGain(); lfo.frequency.value = 0.27; lfoG.gain.value = 0.35;
-            const wob = c.createGain(); wob.gain.value = 1;
-            lfo.connect(lfoG).connect(wob.gain);
-            [[55, "sine", 1], [82.41, "sine", 0.55], [110.6, "triangle", 0.25], [54.6, "sine", 0.6]].forEach(([f, type, v]) => {
-              const o = c.createOscillator(), og = c.createGain(); o.type = type; o.frequency.value = f; og.gain.value = v;
-              o.connect(og).connect(lp); o.start();
-            });
-            lp.connect(wob).connect(g).connect(master); lfo.start();
-            nodes = { g, lp };
-          }
-          nodes.g.gain.setTargetAtTime(Math.max(0, Math.min(1, level)) * 0.05, c.currentTime, 0.35);
-          nodes.lp.frequency.setTargetAtTime(180 + level * 420, c.currentTime, 0.4);
-        };
-      })(),
+      thud: (i = 0) => { tone({ f: 150 + (i % 5) * 14, f2: 46, t: 0.16, vol: 0.05 }); tone({ f: 1900 + i * 90, t: 0.025, vol: 0.006 }); },
+      // The raw bus for oracle.js: { ctx, out } once a click has unlocked audio, null before that or when muted.
+      bus() { const c = ready(); return c ? { ctx: c, out: master } : null; },
     };
   })();
 
@@ -185,6 +166,7 @@
     const id = decodeURIComponent(location.hash.slice(1));
     if (!id) return null;
     const alias = { "panel-github": "panel-programs", github: "panel-programs" }[id] || id;   // old GitHub tab lives in Projects now
+    if (/^(cv|mind|papers|stats)$/.test(id) || /^(mind|paper)-/.test(id)) return tabs.find((t) => t.dataset.key === "sernik");
     return tabs.find((t) => t.getAttribute("aria-controls") === alias || t.dataset.key === alias) || null;
   };
 
@@ -233,8 +215,9 @@
     if (t) { e.preventDefault(); select(t, { focus: false }); t.focus({ preventScroll: true }); }
   });
 
-  // Carry the current section across the language switch.
+  // Carry the current section across the language switch, and remember the choice over the detected language.
   $("[data-lang-link]")?.addEventListener("click", (e) => {
+    store.set("lang", e.currentTarget.hreflang);
     if (!current) return;
     e.currentTarget.href = e.currentTarget.href.split("#")[0] + `#${current.getAttribute("aria-controls")}`;
   });
@@ -261,213 +244,6 @@
   }
   function scrambleAll(panel) {
     $$("[data-scramble]", panel).forEach((el, i) => setTimeout(() => scramble(el), 120 + i * 160));
-  }
-
-  /* ---------------- the eye: tesseract pupil, orbiting math seals, blinks ---------------- */
-  const eye = $("[data-eye]");
-  if (eye) {
-    const SVGNS = "http://www.w3.org/2000/svg";
-    const pupil = $("[data-pupil]", eye);
-    const lid = $("[data-lid]", eye);
-    const tessG = $("[data-tess]", eye);
-    const sigG = $("[data-sigils]", eye);
-    const tip = $("[data-sig-tip]", eye);
-    let symbols = [];
-    try { symbols = JSON.parse($("[data-symbols]", eye).textContent); } catch (e) {}
-
-    // Tesseracts: 16 vertices of {-1,1}^4, 32 edges between vertices that differ in one coordinate.
-    // Two of them, one inside the other: the small one is the pupil, the big one the iris.
-    const V = [];
-    for (let i = 0; i < 16; i++) V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
-    const E = [];
-    for (let i = 0; i < 16; i++) for (let k = 0; k < 4; k++) { const j = i ^ (1 << k); if (i < j) E.push([i, j, k]); }
-    const makeTess = (g, scale, sa, sb, dir) => {
-      const lines = E.map(([, , k]) => {
-        const l = document.createElementNS(SVGNS, "line");
-        l.setAttribute("class", k === 3 ? "tw" : "tx");
-        g.appendChild(l);
-        return l;
-      });
-      return (t) => {
-        const a = dir * t * sa, b = dir * t * sb, c = 0.42;
-        const ca = Math.cos(a), sA = Math.sin(a), cb = Math.cos(b), sB = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
-        const P = V.map(([x, y, z, w]) => {
-          [x, w] = [x * ca - w * sA, x * sA + w * ca];        // rotate in the XW plane
-          [y, z] = [y * cb - z * sB, y * sB + z * cb];        // rotate in the YZ plane
-          const k4 = 2.6 / (3.2 - w);                         // 4D -> 3D perspective
-          x *= k4; y *= k4; z *= k4;
-          [y, z] = [y * cc - z * sc, y * sc + z * cc];        // tilt for depth
-          const k3 = 3.4 / (5 - z);                           // 3D -> 2D perspective
-          return [x * k3 * scale, y * k3 * scale];
-        });
-        E.forEach(([i, j], n) => {
-          const l = lines[n];
-          l.setAttribute("x1", P[i][0].toFixed(2)); l.setAttribute("y1", P[i][1].toFixed(2));
-          l.setAttribute("x2", P[j][0].toFixed(2)); l.setAttribute("y2", P[j][1].toFixed(2));
-        });
-      };
-    };
-    const tessPupil = makeTess(tessG, 7.5, 0.00055, 0.00031, 1);
-    const tessIris = makeTess($("[data-tess2]", eye), 15, 0.00023, 0.00041, -1);
-    const drawTess = (t) => { tessIris(t); tessPupil(t); };
-
-    // Seals: one per symbol on a ring around the triangle; hover or focus stops the ring and explains.
-    const R = 162, CX = 120, CY = 140;
-    // No purple: teal, aqua, mint, green, lime, yellow, amber, orange, red, coral, rose, sky, cyan, blue, steel, gold, white.
-    const SEAL_COLORS = ["#2fd4c4", "#7fffd4", "#9cf5b8", "#4ade80", "#bef264", "#fde047", "#fbbf24", "#fb923c", "#f87171", "#ff8f7a", "#fb7185", "#7dd3fc", "#22d3ee", "#60a5fa", "#94a3b8", "#e3c16f", "#f4f4f4"];
-    // A minor pentatonic, low to high: every seal has its own note.
-    const NOTES = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093];
-    const YT = "https://www.youtube.com/watch?v=";
-    const COMBOS = [
-      { seq: ["∞", "0", "0", "0"], id: "QHc3LWZcHi0", title: "AlgoRytmy — Nieskończoność i zero" },
-      { seq: ["Ψ", "∫", "Ψ"], id: "AzGHUTuEFW8", title: "AlgoRytmy — Fale Prawdopodobieństwa" },
-      { seq: ["Σ", "λ", "Ψ"], id: "3vRO3TSjrxc", title: "AlgoRytmy — Superpozycja" },
-      { seq: ["Σ", "∫", "∂", "∇"], id: "LoZFi-R0xvE", title: "AlgoRytmy — Matematyka" },
-      { seq: ["Δ", "Δ"], id: "KgrNmv6FySA", title: "AlgoRytmy — Delta-V" },
-    ];
-    let seq = [], seqTimer = 0;
-    const seals = symbols.map((sym, i) => {
-      const g = document.createElementNS(SVGNS, "g");
-      g.setAttribute("class", "sig");
-      g.setAttribute("tabindex", "0");
-      g.setAttribute("role", "button");
-      g.setAttribute("aria-label", `${sym.s} ${sym.n}: ${sym.m}`);
-      g.setAttribute("aria-describedby", "sig-tip");
-      const hit = document.createElementNS(SVGNS, "rect");
-      hit.setAttribute("x", "-17"); hit.setAttribute("y", "-17"); hit.setAttribute("width", "34"); hit.setAttribute("height", "34");
-      hit.setAttribute("class", "sig-hit");
-      const tx = document.createElementNS(SVGNS, "text");
-      tx.setAttribute("class", "sig-t");
-      tx.setAttribute("text-anchor", "middle");
-      tx.setAttribute("dominant-baseline", "central");
-      tx.textContent = sym.s;
-      g.style.setProperty("--c", SEAL_COLORS[i % SEAL_COLORS.length]);
-      g.append(hit, tx);
-      sigG.appendChild(g);
-      return { g, sym, base: (i / symbols.length) * Math.PI * 2 };
-    });
-    let ring = 0, paused = false, active = null;
-    let clock = 0;
-    const placeSeals = () => {
-      seals.forEach((o, i) => {
-        const ang = o.base + ring;
-        const bob = o === active ? 0 : Math.sin(clock / 900 + i * 1.7) * 4;   // slow floating
-        o.g.setAttribute("transform", `translate(${(CX + (R + bob) * Math.cos(ang)).toFixed(2)} ${(CY + (R + bob) * Math.sin(ang)).toFixed(2)})`);
-      });
-    };
-    const showTip = (o) => {
-      active = o; paused = true;
-      seals.forEach((x) => x.g.classList.toggle("on", x === o));
-      $("[data-t-s]", tip).textContent = o.sym.s;
-      $("[data-t-n]", tip).textContent = o.sym.n;
-      $("[data-t-m]", tip).textContent = o.sym.m;
-      $("[data-t-u]", tip).textContent = o.sym.u;
-      tip.hidden = false;
-      const fr = eye.getBoundingClientRect(), sr = o.g.getBoundingClientRect();
-      const cx = sr.left + sr.width / 2 - fr.left, cy = sr.top + sr.height / 2 - fr.top;
-      const left = Math.max(0, Math.min(fr.width - tip.offsetWidth, cx - tip.offsetWidth / 2));
-      const below = cy < fr.height / 2;
-      tip.style.left = `${left}px`;
-      tip.style.top = `${below ? cy + sr.height / 2 + 8 : cy - sr.height / 2 - 8 - tip.offsetHeight}px`;
-      buzz(5, "chime");
-    };
-    const hideTip = (o) => {
-      if (active !== o) return;
-      active = null; paused = false; tip.hidden = true;
-      o.g.classList.remove("on");
-    };
-    seals.forEach((o) => {
-      o.g.addEventListener("pointerenter", () => showTip(o));
-      o.g.addEventListener("pointerleave", () => hideTip(o));
-      o.g.addEventListener("focus", () => showTip(o));
-      o.g.addEventListener("blur", () => hideTip(o));
-      o.g.addEventListener("click", () => cast(o));
-      o.g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cast(o); } });
-      o.g.addEventListener("keydown", (e) => { if (e.key === "Escape") { hideTip(o); o.g.blur(); } });
-    });
-
-    const lit = new Set();
-    const clearLit = () => { lit.forEach((o) => o.g.classList.remove("lit")); lit.clear(); seq = []; };
-    const isPrefix = (s) => COMBOS.some((c) => s.every((x, k) => c.seq[k] === x));
-    const cast = (o) => {
-      clearTimeout(seqTimer);
-      const i = seals.indexOf(o);
-      sfx.note(NOTES[i % NOTES.length]);
-      buzz(10, null);
-      seq.push(o.sym.s);
-      if (!isPrefix(seq)) {                       // broken spell: fizzle, keep the last seal if it starts a new one
-        sfx.fizzle();
-        lit.forEach((x) => { if (x !== o) x.g.classList.remove("lit"); });
-        [...lit].forEach((x) => { if (x !== o) lit.delete(x); });
-        seq = isPrefix([o.sym.s]) ? [o.sym.s] : [];
-      }
-      o.g.classList.add("lit"); lit.add(o);
-      if (!seq.length) { setTimeout(() => { if (!seq.length) { o.g.classList.remove("lit"); lit.delete(o); } }, 500); return; }
-      const hit = COMBOS.find((c) => c.seq.length === seq.length && c.seq.every((x, k) => x === seq[k]));
-      if (hit) {
-        window.open(YT + hit.id, "_blank", "noopener");   // must run inside the click
-        sfx.fanfare(hit.seq.map((s) => NOTES[symbols.findIndex((x) => x.s === s)] || 440));
-        eye.classList.remove("cast"); void eye.offsetWidth; eye.classList.add("cast");
-        const box = $("[data-cast]", eye);
-        if (box) { box.textContent = "▶ " + hit.title; box.hidden = false; clearTimeout(box._t); box._t = setTimeout(() => { box.hidden = true; }, 4200); }
-        announce(hit.title);
-        setTimeout(clearLit, 1600);
-        return;
-      }
-      seqTimer = setTimeout(clearLit, 6000);       // an unfinished spell fades after a while
-    };
-
-    // The drone: closer to the eye, and longer, means louder and brighter.
-    let dwell = 0, prox = 0, ptrX = -1e4, ptrY = -1e4;
-    window.addEventListener("pointermove", (e) => { ptrX = e.clientX; ptrY = e.clientY; }, { passive: true });
-    document.addEventListener("pointerleave", () => { ptrX = ptrY = -1e4; });
-
-    let last = performance.now();
-    const frame = (now) => {
-      const dt = Math.min(64, now - last);
-      last = now;
-      const visible = eye.offsetParent !== null && !document.hidden;
-      if (visible) {
-        if (motionOn()) {
-          if (!paused) ring += dt * (Math.PI * 2 / 120000);   // one turn per two minutes
-          clock += dt;
-          drawTess(now);
-        }
-        placeSeals();
-        const r = eye.getBoundingClientRect();
-        const d = Math.hypot(ptrX - (r.left + r.width / 2), ptrY - (r.top + r.height * 0.45));
-        prox = Math.max(0, Math.min(1, 1 - d / (r.width * 0.62)));
-        dwell = prox > 0.45 ? Math.min(1, dwell + dt / 6000) : Math.max(0, dwell - dt / 2500);
-        sfx.drone(prox * prox * (0.35 + 0.65 * dwell));
-        eye.style.setProperty("--power", (prox * (0.4 + 0.6 * dwell)).toFixed(3));
-      } else {
-        sfx.drone(0);
-      }
-      requestAnimationFrame(frame);
-    };
-    drawTess(2400);
-    placeSeals();
-    requestAnimationFrame(frame);
-
-    let raf = 0, px = 0, py = 0;
-    window.addEventListener("pointermove", (e) => {
-      px = e.clientX; py = e.clientY;
-      if (raf || !motionOn() || eye.offsetParent === null) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r = eye.getBoundingClientRect();
-        const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * 0.5);
-        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 400);
-        pupil.style.transform = `translate(${((dx / d) * 10 * k).toFixed(1)}px, ${((dy / d) * 4 * k).toFixed(1)}px)`;
-      });
-    }, { passive: true });
-    const blink = () => {
-      if (motionOn() && !document.hidden && eye.offsetParent !== null && !paused) {
-        lid.classList.remove("blink"); void lid.getBBox(); lid.classList.add("blink");
-      }
-      setTimeout(blink, 4000 + Math.random() * 5000);
-    };
-    setTimeout(blink, 3000);
   }
 
   /* ---------------- visual fx: cursor spotlight, square ripples, carousel tilt ---------------- */
@@ -922,6 +698,8 @@
     document.addEventListener("szmelc:tab", (e) => { if (e.detail === "projects") { fit(); showFrame(fi, "cut"); } else { clearTimeout(timer); frames.forEach((f) => f.player?.stop()); } });
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else schedule(); });
 
+    document.addEventListener("szmelc:project", (e) => { const i = P.findIndex((p) => p.slug === e.detail); if (i >= 0) { if (!visible().includes(i)) applyFilter("all"); go(i, 1); } });
+
     // Desktop: the stage is always 16:9, so its width follows from the height that is left in the panel.
     const panel = car.closest(".panel"), body = $(".car-body", car), wide = window.matchMedia("(min-width: 56.01rem)");
     const fit = () => {
@@ -1074,14 +852,117 @@
       $("[data-sn-langs]", snStats).replaceChildren(stack, legend);
     };
     const sw = $("[data-sn-switch]", snPanel);
-    const setView = (v) => {
-      const stats = v === "stats";
-      snPanel.classList.toggle("show-stats", stats);
-      snStats.hidden = !stats;
+    const views = $$("[data-sn-view]", snPanel);
+    const setView = (v, keep) => {
+      snPanel.dataset.view = v;
+      snStats.hidden = v !== "stats";
+      views.forEach((x) => { x.hidden = x.dataset.snView !== v; });
       $$("button", sw).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
-      if (stats) { draw(); if (motionOn()) { snStats.classList.remove("enter"); void snStats.offsetWidth; snStats.classList.add("enter"); } }
+      if (!keep) snPanel.scrollTop = 0;
+      const el = v === "stats" ? snStats : views.find((x) => x.dataset.snView === v);
+      if (v === "stats") draw();
+      if (v === "mind") atlas?.();
+      if (el && motionOn()) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); }
+      try { history.replaceState(null, "", v === "profile" ? "#panel-sernik" : `#${v}`); } catch (e) {}
     };
-    sw.addEventListener("click", (e) => { const b = e.target.closest("button[data-view]"); if (b) { setView(b.dataset.view); buzz(6, null); sfx.toggle(b.dataset.view === "stats"); } });
+    sw.addEventListener("click", (e) => { const b = e.target.closest("button[data-view]"); if (b) { setView(b.dataset.view); buzz(6, null); sfx.toggle(b.dataset.view !== "profile"); } });
+
+    // Papers: filter by kind
+    const ppF = $("[data-pp-filter]", snPanel);
+    ppF?.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-kind]"); if (!b) return;
+      $$("button", ppF).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      $$(".pp", snPanel).forEach((p) => { p.hidden = b.dataset.kind !== "all" && p.dataset.kind !== b.dataset.kind; });
+      buzz(6);
+    });
+
+    // Mind Atlas: a small force layout, computed once; every node is also a card in the page.
+    let pickMind = null;
+    const map = $("[data-mind-map]", snPanel);
+    let atlas = () => {
+      if (!map || pickMind) return;
+      snPanel.classList.add("mind-on");   // the frame gets its size first
+      const cards = $$("[data-mind]", snPanel), cats = $$(".mind-legend [data-cat]", map);
+      const box = map.getBoundingClientRect(), W = 1000, H = Math.max(430, Math.min(900, Math.round(W * (box.height || 640) / (box.width || 1000))));
+      const N = cards.map((el, i) => {
+        const c = cats.findIndex((x) => x.dataset.cat === el.dataset.cat), a = (c / cats.length) * Math.PI * 2 - Math.PI / 2;
+        return { el, id: el.dataset.mind, cat: el.dataset.cat, col: el.style.getPropertyValue("--c"), title: $("h4", el).textContent, s: el.dataset.s, links: el.dataset.links.split(" "),
+          x: W / 2 + Math.cos(a) * 360 + Math.cos(i * 2.4) * 60, y: H / 2 + Math.sin(a) * H * 0.3 + Math.sin(i * 2.4) * 45, vx: 0, vy: 0 };
+      });
+      const by = Object.fromEntries(N.map((n) => [n.id, n])), E = [];
+      N.forEach((n) => n.links.forEach((l) => { const m = by[l]; if (m && !E.some(([p, q]) => (p === n && q === m) || (p === m && q === n))) E.push([n, m]); }));
+      for (let k = 0; k < 420; k++) {
+        const cool = 1 - k / 420;
+        N.forEach((p, i) => N.forEach((q, j) => {
+          if (j <= i) return;
+          const dx = (p.x - q.x) * 0.62, dy = p.y - q.y, d2 = dx * dx + dy * dy + 40, f = 5200 / d2, d = Math.sqrt(d2);   // labels are wide: push harder sideways
+          p.vx += (dx / d) * f * 1.5; p.vy += (dy / d) * f; q.vx -= (dx / d) * f * 1.5; q.vy -= (dy / d) * f;
+        }));
+        E.forEach(([p, q]) => { const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, f = (d - 130) * (p.cat === q.cat ? 0.012 : 0.004); p.vx += (dx / d) * f; p.vy += (dy / d) * f; q.vx -= (dx / d) * f; q.vy -= (dy / d) * f; });
+        N.forEach((n) => {
+          n.vx += (W / 2 - n.x) * 0.0009; n.vy += (H / 2 - n.y) * 0.0032;
+          n.x = Math.max(85, Math.min(W - 85, n.x + n.vx * cool * 1.6)); n.y = Math.max(62, Math.min(H - 52, n.y + n.vy * cool * 1.6)); n.vx *= 0.72; n.vy *= 0.72;
+        });
+      }
+      // spread the result over the whole frame
+      const span = (k, lo, hi) => { const v = N.map((n) => n[k]), a = Math.min(...v), b = Math.max(...v); N.forEach((n) => { n[k] = lo + ((n[k] - a) / (b - a || 1)) * (hi - lo); }); };
+      span("x", 80, W - 80); span("y", 66, H - 54);
+      const NS = "http://www.w3.org/2000/svg";
+      const mk2 = (t, at, p) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); p?.append(e); return e; };
+      const svg = mk2("svg", { viewBox: `0 0 ${W} ${H}`, class: "mind-svg", role: "group" });
+      const gE = mk2("g", { class: "me-g", "aria-hidden": "true" }, svg);
+      const lines = E.map(([p, q]) => { const l = mk2("line", { x1: p.x, y1: p.y, x2: q.x, y2: q.y }, gE); return { l, p, q }; });
+      N.forEach((n, i) => {
+        const g = mk2("g", { class: "mnode", transform: `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`, tabindex: "0", role: "button", "aria-label": n.title }, svg);
+        g.style.setProperty("--c", n.col); g.style.setProperty("--i", i);
+        mk2("rect", { x: -15, y: -15, width: 30, height: 30, class: "mn-box" }, g);
+        mk2("text", { class: "mn-s", y: 1, "text-anchor": "middle", "dominant-baseline": "central" }, g).textContent = n.s;
+        const words = n.title.split(" "), rowsT = [""];
+        words.forEach((w) => { if ((rowsT[rowsT.length - 1] + " " + w).trim().length > 17 && rowsT[rowsT.length - 1]) rowsT.push(w); else rowsT[rowsT.length - 1] = (rowsT[rowsT.length - 1] + " " + w).trim(); });
+        rowsT.forEach((r, k) => { mk2("text", { class: "mn-t", y: 28 + k * 12, "text-anchor": "middle" }, g).textContent = r; });
+        g.addEventListener("click", () => { pickMind(n.id); buzz(6, null); sfx.tick(i % 9); });
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickMind(n.id); } });
+        n.g = g;
+      });
+      map.append(svg);
+      pickMind = (id) => {
+        const n = by[id]; if (!n) return;
+        N.forEach((m) => { m.g.classList.toggle("on", m === n); m.g.classList.toggle("near", E.some(([p, q]) => (p === n && q === m) || (q === n && p === m))); m.el.classList.toggle("on", m === n); });
+        lines.forEach(({ l, p, q }) => { const on = p === n || q === n; l.classList.toggle("on", on); if (on) l.style.stroke = n.col; else l.style.stroke = ""; });
+        svg.classList.add("picked");
+      };
+      cats.forEach((b) => b.addEventListener("click", () => {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        cats.forEach((x) => x.setAttribute("aria-pressed", String(x === b && on)));
+        N.forEach((n) => n.g.classList.toggle("dim", on && n.cat !== b.dataset.cat));
+        buzz(6);
+      }));
+      pickMind("math");
+    };
+
+    $(".mind-cards", snPanel)?.addEventListener("click", (e) => { const h = e.target.closest(".mn h4"); if (h) { h.parentElement.classList.toggle("open"); buzz(6); } });
+
+    // Links between entries: data-go="kind:id"
+    const flash = (el) => { if (!el) return; el.scrollIntoView({ block: "center", behavior: motionOn() ? "smooth" : "auto" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
+    const openTab = (id) => { const t = tabs.find((x) => x.getAttribute("aria-controls") === id); if (t) select(t); };
+    const goTo = (ref) => {
+      const [kind, id] = ref.split(":");
+      if (kind === "tab") openTab(`panel-${id}`);
+      else if (kind === "project") { openTab("panel-programs"); document.dispatchEvent(new CustomEvent("szmelc:project", { detail: id })); }
+      else {
+        openTab("panel-sernik");
+        if (kind === "view") setView(id);
+        else if (kind === "mind") { setView("mind", true); pickMind?.(id); if (window.matchMedia("(max-width: 56rem)").matches) { const m = document.getElementById(`mind-${id}`); m?.classList.add("open"); flash(m); } else snPanel.scrollTop = 0; }
+        else if (kind === "paper") { setView("papers", true); $("[data-kind='all']", ppF)?.click(); flash(document.getElementById(`paper-${id}`)); }
+      }
+    };
+    snPanel.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) { goTo(b.dataset.go); buzz(6); } });
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1)), m = /^(mind|paper)-([\w-]+)$/.exec(id);
+      if (m) goTo(`${m[1]}:${m[2]}`); else if (/^(cv|mind|papers|stats)$/.test(id)) setView(id);
+    };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
   }
 
   /* ---------------- Discord widget: tabs + live data (invite API + widget.json, CORS-enabled) ---------------- */
@@ -1404,4 +1285,5 @@
   const runStats = () => fetchStats().catch(() => { /* built-in numbers stay when rate-limited */ });
   if ("requestIdleCallback" in window) requestIdleCallback(runStats, { timeout: 2500 });
   else setTimeout(runStats, 1200);
+  window.szmelc = { $, $$, root, store, sfx, buzz, motionOn, announce };
 })();
