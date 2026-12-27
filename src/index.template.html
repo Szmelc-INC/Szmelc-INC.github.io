@@ -206,9 +206,10 @@
             <p class="prompt"><span class="pr" aria-hidden="true">❯</span> {{sernik.factsTitle}}</p>
             <dl class="kv">
               <dt>{{sernik.fact.handle}}</dt><dd>sernik77</dd>
-              <dt>{{sernik.fact.align}}</dt><dd>{{sernik.fact.alignValue}}</dd>
-              <dt>{{sernik.fact.ethics}}</dt><dd>{{sernik.fact.ethicsValue}}</dd>
-              <dt>{{sernik.fact.philo}}</dt><dd>{{sernik.fact.philoValue}}</dd>
+              <dt>{{sernik.fact.trait}}</dt><dd><a class="wiki" href="{{wiki.align}}" target="_blank" rel="noopener noreferrer">{{sernik.fact.traitValue}}</a></dd>
+            <dt>{{sernik.fact.persona}}</dt><dd><a class="wiki" href="{{wiki.ea}}" target="_blank" rel="noopener noreferrer">{{sernik.fact.personaValue}}</a></dd>
+            <dt>{{sernik.fact.ethics}}</dt><dd><a class="wiki" href="{{wiki.deon}}" target="_blank" rel="noopener noreferrer">{{sernik.fact.ethicsValue}}</a></dd>
+            <dt>{{sernik.fact.philo}}</dt><dd><a class="wiki" href="{{wiki.absurd}}" target="_blank" rel="noopener noreferrer">{{sernik.fact.philoValue}}</a></dd>
             </dl>
           </div>
         </div>
@@ -223,8 +224,8 @@
           <div data-r>
             <h3 class="label">{{sernik.interests}}</h3>
             <ul class="tags">
-              <li class="hot">{{sernik.i.math}}</li><li>{{sernik.i.ml}}</li><li>{{sernik.i.ds}}</li><li>{{sernik.i.cs}}</li><li>{{sernik.i.phys}}</li>
-              <li>{{sernik.i.quantum}}</li><li>{{sernik.i.astro}}</li><li>{{sernik.i.bio}}</li><li>{{sernik.i.chem}}</li>
+              <li class="hot"><a href="{{wiki.math}}" target="_blank" rel="noopener noreferrer">{{sernik.i.math}}</a></li><li><a href="{{wiki.ml}}" target="_blank" rel="noopener noreferrer">{{sernik.i.ml}}</a></li><li><a href="{{wiki.ds}}" target="_blank" rel="noopener noreferrer">{{sernik.i.ds}}</a></li><li><a href="{{wiki.cs}}" target="_blank" rel="noopener noreferrer">{{sernik.i.cs}}</a></li><li><a href="{{wiki.phys}}" target="_blank" rel="noopener noreferrer">{{sernik.i.phys}}</a></li>
+              <li><a href="{{wiki.quantum}}" target="_blank" rel="noopener noreferrer">{{sernik.i.quantum}}</a></li><li><a href="{{wiki.astro}}" target="_blank" rel="noopener noreferrer">{{sernik.i.astro}}</a></li><li><a href="{{wiki.bio}}" target="_blank" rel="noopener noreferrer">{{sernik.i.bio}}</a></li><li><a href="{{wiki.chem}}" target="_blank" rel="noopener noreferrer">{{sernik.i.chem}}</a></li>
             </ul>
           </div>
         </div>
@@ -337,8 +338,7 @@
           <p class="sub" data-r>{{discord.lead}}</p>
           <ul class="notices" data-r>
             <li class="n18"><b>18+</b><span>{{discord.n18}}</span></li>
-            <li><b>PL</b><span>{{discord.nPl}}</span></li>
-            <li><b>WWW</b><span>{{discord.nWorld}}</span></li>
+            <li><b>PL/EN</b><span>{{discord.nPl}}</span></li>
           </ul>
           <h3 class="label" data-r>{{discord.rulesTitle}}</h3>
           <ol class="rules" data-r>
@@ -348,6 +348,31 @@
             <li>{{discord.rule4}}</li>
           </ol>
         </div>
+
+        <article class="du" data-r data-du aria-label="{{du.label}}"
+                 data-l-online="{{du.status.online}}" data-l-idle="{{du.status.idle}}" data-l-dnd="{{du.status.dnd}}" data-l-offline="{{du.status.offline}}">
+          <div class="du-banner" aria-hidden="true"><span>sx66</span></div>
+          <header class="du-head">
+            <span class="du-av"><img src="{{LANG_DIR}}assets/sernik.webp" width="460" height="460" alt="" data-du-avatar /><i class="du-st" data-du-st hidden></i></span>
+            <div class="du-id">
+              <h3 data-du-name>Sernik</h3>
+              <p class="du-handle">@sx66 <span class="du-status" data-du-status hidden></span></p>
+            </div>
+          </header>
+          <p class="du-role"><span class="eye-mini" aria-hidden="true"></span>{{du.role}}</p>
+          <p class="du-about">{{du.about}}</p>
+          <p class="du-activity" data-du-activity hidden></p>
+          <h4 class="du-k">{{du.find}}</h4>
+          <ol class="du-steps">
+            <li><span>{{du.step1}} <button type="button" class="du-chip" data-copy="sx66" data-label="sx66" data-done="{{du.copied}}" aria-label="{{du.copy}}: sx66"><em>sx66</em></button></span></li>
+            <li><span>{{du.step2}}</span></li>
+            <li><span>{{du.step3}}</span></li>
+          </ol>
+          <footer class="du-foot">
+            <a class="btn btn-fill" href="https://discord.com/users/818166724641030193" target="_blank" rel="noopener noreferrer">{{du.open}} <span class="arr" aria-hidden="true">↗</span></a>
+            <button class="btn" type="button" data-copy="sx66" data-label="{{du.copy}}" data-done="{{du.copied}}"><em>{{du.copy}}</em></button>
+          </footer>
+        </article>
 
         <article class="dw" data-r data-dw aria-label="{{discord.widgetLabel}}">
           <div class="dw-banner">

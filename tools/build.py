@@ -19,6 +19,7 @@ LOCALES = ROOT / "locales"
 OUT = ROOT
 
 I18N_RE = re.compile(r"\{\{([a-zA-Z0-9_.-]+)\}\}")
+INLINE_LINKS = {"MUH": ("wiki.muh", "sernik.muh")}
 TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR"}
 
 
@@ -55,6 +56,13 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
     messages = load(locale)
     template = (SRC / "index.template.html").read_text(encoding="utf-8")
     rendered = translate(template, messages)
+    # Inline links that locale strings reference as {{NAME}}: resolved in a second pass.
+    for name, (href_key, text_key) in INLINE_LINKS.items():
+        rendered = rendered.replace(
+            "{{" + name + "}}",
+            '<a class="wiki" href="{{' + href_key + '}}" target="_blank" rel="noopener noreferrer">{{' + text_key + "}}</a>",
+        )
+    rendered = translate(rendered, messages)
 
     # Locale-specific document attributes and hreflang.
     rendered = rendered.replace("{{DISCORD_QR}}", (SRC / "discord-qr.svg").read_text(encoding="utf-8").strip())
