@@ -85,6 +85,7 @@
   </script>
 </head>
 <body>
+  {{ICONS}}
   <a class="skip" href="#stage">{{skip}}</a>
 
   <div class="shell">
@@ -317,10 +318,10 @@
         <section class="car" id="car" data-r data-car aria-roledescription="carousel" aria-label="{{car.label}}"
                  data-l-play="{{car.play}}" data-l-pause="{{car.pause}}">
           <div class="car-stage" data-car-stage aria-live="off"></div>
-          <div class="car-rail"><span class="car-prog" data-car-prog></span><div class="car-dots" data-car-dots></div></div>
+          <div class="car-rail"><span class="car-prog" data-car-prog></span><p class="car-kind" data-car-kind></p><div class="car-dots" data-car-dots></div></div>
           <div class="car-body">
             <div class="car-top">
-              <h3 class="car-name" data-car-name aria-live="polite">CONVENTIONS.md</h3>
+              <span class="car-ico" data-car-ico></span><h3 class="car-name" data-car-name aria-live="polite">CONVENTIONS.md</h3>
               <p class="car-meta"><span class="car-ix" data-car-ix>01 / 64</span><span data-car-line></span><span class="car-stars" data-car-stars hidden></span></p>
             </div>
             <p class="car-desc" data-car-desc></p>
