@@ -128,7 +128,7 @@
   "timeline.2026.text": "The dead weight retired. What stays public stays maintained: tools, AI agents, synths, security labs.",
   "footer.rights": "© Szmelc.INC",
   "footer.status": "open · honest · no ads · never for sale",
-  "footer.hint": "←/→ tabs · 1–6 jump · t theme",
+  "footer.hint": "←/→ tabs · 1–6 jump · t theme · m sound",
   "aria.filterStatus": "Program filter status",
   "aria.tabChanged": "Section:",
   "aria.themeChanged": "Theme:",
@@ -233,5 +233,15 @@
   "car.random": "Random project",
   "car.play": "Play the gallery",
   "car.pause": "Pause the gallery",
-  "car.site": "Website"
+  "car.site": "Website",
+  "org.label": "Sernik's organizations",
+  "org.szmelc": "independent technology, the main workshop",
+  "org.entropy": "the Entropy Linux distribution, now sunset",
+  "org.szos": "a framework OS for power developers, in the oven",
+  "org.blockgame": "Minecraft macros, mods and client kits",
+  "org.szychta": "night shift in the fun factory: game mods and packs",
+  "org.cyber": "Szmelc Intelligence: the AI conspiracy lab",
+  "settings.sound": "Sound (m)",
+  "settings.soundOn": "on",
+  "settings.soundOff": "muted"
 }

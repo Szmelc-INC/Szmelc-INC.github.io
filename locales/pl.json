@@ -128,7 +128,7 @@
   "timeline.2026.text": "Martwy balast poszedł na emeryturę. Co publiczne, to utrzymywane: narzędzia, agenci AI, syntezatory, laboratoria security.",
   "footer.rights": "© Szmelc.INC",
   "footer.status": "otwarcie · uczciwie · bez reklam · nigdy na sprzedaż",
-  "footer.hint": "←/→ zakładki · 1–6 skok · t motyw",
+  "footer.hint": "←/→ zakładki · 1–6 skok · t motyw · m dźwięk",
   "aria.filterStatus": "Stan filtra programów",
   "aria.tabChanged": "Sekcja:",
   "aria.themeChanged": "Motyw:",
@@ -233,5 +233,15 @@
   "car.random": "Losowy projekt",
   "car.play": "Odtwarzaj galerię",
   "car.pause": "Zatrzymaj galerię",
-  "car.site": "Strona"
+  "car.site": "Strona",
+  "org.label": "Organizacje Sernika",
+  "org.szmelc": "niezależna technologia, główny warsztat",
+  "org.entropy": "dystrybucja Entropy Linux, wygaszona",
+  "org.szos": "frameworkowy OS dla power developerów, w piecu",
+  "org.blockgame": "makra, mody i klienty do Minecrafta",
+  "org.szychta": "nocna szychta w fabryce zabawy: mody i paczki do gier",
+  "org.cyber": "Szmelc Intelligence: konspiratornia EjAj",
+  "settings.sound": "Dźwięk (m)",
+  "settings.soundOn": "włączony",
+  "settings.soundOff": "wyciszony"
 }
