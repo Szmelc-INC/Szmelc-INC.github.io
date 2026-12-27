@@ -34,6 +34,7 @@ src/index.template.html   template with {{i18n}} tokens and {{LANG_DIR}} asset p
 locales/en.json           English (default locale)
 locales/pl.json           Polish
 tools/build.py            static generator (also checks that every locale has exactly the keys of en.json)
+tools/repo_rec.py         records a terminal session of a repo for the Projects carousel
 tools/og-image.svg        source of og-image.png (rsvg-convert -w 1200 -h 630)
 src/projects.json         Projects tab: index + carousel data (EN/PL text, tags, links, media frames)
 src/symbols.json          math seals orbiting the eye (symbol, name, meaning, uses; EN/PL)
@@ -47,14 +48,17 @@ og-image.png              1200×630 social card
 
 ## Projects carousel
 
-`src/projects.json` drives both the index and the carousel. Each project has `media` frames, shown after an
-automatic title card and auto-advanced with rotating transitions (fade, wipe, slide, scan):
+`src/projects.json` drives both the index (pages of 24) and the carousel. Every project opens the same way: its first
+recording starts at once under a title card, after 3 s the card fades out and the gallery fades in, 3 s per image, then a
+swipe to the next one. Recordings are replayed in full after the gallery. `media` frames:
 
-- `{"img": "assets/projects/x.webp", "alt": "…"}`: a screenshot (960 px webp, lazy-loaded).
-- `{"term": "command", "out": "output lines"}`: typed out like an asciinema recording; `$ ` lines are typed too.
+- `{"img": "assets/projects/x.webp", "alt": "…"}`: a screenshot (up to 1200 px webp, lazy-loaded), filling the width; tall ones pan.
+  Add `"fit": true` for logos and portrait shots that should be shown whole.
+- `{"term": "command", "out": "output lines"}`: typed out like an asciinema recording; `$ ` lines are prompts.
+  Record a real one with `python3 tools/repo_rec.py OWNER/REPO` or `--cmd "tool --help"`.
 - `{"ascii": "…"}`: ASCII art; `{"dvd": true}`: the bouncing DVD box.
 
-Buttons: previous, random, next, play/pause, GitHub, website. Arrow keys and swipe work; hovering the image pauses.
+Buttons: previous, random, next, play/pause, GitHub, website. Arrow keys and swipe work; keyboard focus inside pauses.
 
 ## Data files
 

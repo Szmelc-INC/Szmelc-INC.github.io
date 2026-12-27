@@ -15,6 +15,10 @@
   "pl": "Jeden wspólny regulamin dla ludzi i agentów AI: meta SKILL.md plus AGENTS.md, CLAUDE.md i reszta, do przeglądania jako strona. Zasadę piszesz raz, każdy agent czyta to samo.",
   "media": [
    {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/CONVENTIONS.md",
+    "out": "Cloning into 'CONVENTIONS.md'...\n$ cd CONVENTIONS.md && ls\nADOPTERS.md         CONTRIBUTING     HUMANS.md              README.md     examples\nAGENTS              CONTRIBUTING.md  INDEX.md               SKILL.md      go.mod\nAGENTS.md           CONVENTIONS      LICENSE                SPEC          go.sum\nCHANGELOG.md        CONVENTIONS.md   META                   TEMPLATES     index.json\nCLAUDE.md           GEMINI.md        META.md                TEMPLATES.md  install.sh\nCODE_OF_CONDUCT.md  GOVERNANCE.md    MIGRATION-v2-to-v3.md  claude        internal\nCOMPATIBILITY.md    HUMANS           PROFILES               cmd           llms.txt\n$ git log -1 --format='%h  %ad  %s' --date=short\na387b38  2026-12-20  docs: one Arch packaging layout, versions from tags (#162)\n$ less README.md\n# CONVENTIONS.md\n\n**One set of rules for humans and AI agents, built into every format that agent tools read.**\n\n```sh\ngit clone https://github.com/Szmelc-INC/CONVENTIONS.md ~/.config/szmelc/conventions && ~/.confi…\n```\n\nLive site: szmelc-inc.github.io/CONVENTIONS.md · made by Szmelc™\n\nMore screenshots (click to expand)\n\n[MENU]\nProjects"
+   },
+   {
     "img": "assets/projects/conventions-1.webp",
     "alt": "CONVENTIONS.md site, dark theme"
    },
@@ -68,6 +72,10 @@
    {
     "term": "curl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash",
     "out": "# trusts the SAUR signing key, adds [saur] with SigLevel = Required,\n# then runs pacman -Syy\n$ sudo pacman -S szmelc\n$ sudo pacman -Syu      # keeps every Szmelc package fresh"
+   },
+   {
+    "img": "assets/projects/saur-1.webp",
+    "alt": "SAUR package index"
    }
   ],
   "gh": "https://github.com/Szmelc-INC/SAUR"
@@ -98,6 +106,10 @@
    {
     "term": "szmelc --help",
     "out": "Szmelc Core finds, installs, updates and switches Szmelc software on any sy…\nwhatever package manager and tools are already there. Run without arguments…\nterminal to open the TUI.\n\n Usage \n  szmelc [flags]\n  szmelc <command>\n\n Find \n  detect      System, package managers, repositories and tools found here\n  info        Details of one app"
+   },
+   {
+    "img": "assets/projects/core-2.webp",
+    "alt": "szmelc-core site"
    }
   ],
   "gh": "https://github.com/Szmelc-INC/szmelc-core"
@@ -135,7 +147,25 @@
   ],
   "en": "A sharper Vencord+ for developers and serniks: the Discord client, tuned the way it should have shipped.",
   "pl": "Ostrzejszy Vencord+ dla developerów i serników: klient Discorda podkręcony tak, jak powinien wyjść z fabryki.",
-  "media": [],
+  "media": [
+   {
+    "term": "sernicord --help",
+    "out": "███████Sernicord v1.5.0 — A Better Vencord+ for devs & serniks\n     universal Discord mod sideloader\n\nUsage   ./sernicord [command] [options]\n\n── Development ─────────────────────────────────────\n  (default)|dev|up     Build target (dev), sync plugins, inject, watch, launch\n  menu                     Interactive menu\n  setup                    Clone target, install deps, download Discord bootstrap + client\n  sync-plugins             Copy plugins/ → <target>/src/userplugins/\n  build [--prod]           Build target (default: --dev)\n  watch                    Rebuild on save\n  restart                  Stop everything, then dev\n\n── Injection / lifecycle ────────────────────────────\n  inject                   Inject built mod into the profile's Discord\n  uninject                 Remove injection from the profile's Discord\n  launch                   Launch isolated Discord for the profile\n  fix                      Re-inject after Discord self-update / broken patch\n  update                   git pull target + deps + rebuild + reinject\n  upgrade                  Full auto update: Sernicord repo, every cloned target, deps,\n                           missing Discord pieces, completions, plugins, rebuild, reinject\n                           --no-self skips the repo pull, --no-build only syncs plugins\n  stop                     Stop watch + this profile's Discord\n\n── Maintenance ──────────────────────────────────────\n  check                    Scan plugins/ for removed target APIs + type-check them\n  rebuild                  Stop watch, clean dist/, full build, verify, restart watch\n  repair                   Fix pnpm, kill stale watchers, check, clean rebuild, reinject\n  reinstall                Uninject, wipe node_modules + dist, reinstall, rebuild, reinject\n  clean-build              Remove target dist/ (keeps sources)\n  wizard                   Check toolchain, paths, build artifacts, injection, fences\n  status                   Show profiles, targets, watch/discord PIDs\n  profiles                 List local profiles\n  logs [N]                 Show the last N lines of the watch log (-f to follow)\n\n── Backup / migration ───────────────────────────────\n  backup [out.zip]           Zip configs, themes, QuickCSS, plugins (+ session cache)\n                           --full also packs Chromium caches; --plugins-only just plugins/\n  restore <file.zip>         Restore a backup into the current profile\n                           --plugins-only / --data-only limit what is restored\n  scan                       Find other Discord/Vencord/Vesktop/BetterDiscord traces\n                           --import settings|themes|quickcss|cache|plugins|all --from <dir>\n                           imports into Sernicord (no import without an explicit --import)\n\n── Misc ─────────────────────────────────────────────\n…"
+   },
+   {
+    "img": "assets/projects/sernicord-1.webp",
+    "alt": "Sernicord plugins"
+   },
+   {
+    "img": "assets/projects/sernicord-2.webp",
+    "alt": "Szmelc HQ: modules, profiles, themes"
+   },
+   {
+    "img": "assets/projects/sernicord-3.webp",
+    "alt": "Discord, BetterDiscord, Vencord, Sernicord: expanding brain meme",
+    "fit": true
+   }
+  ],
   "gh": "https://github.com/Szmelc-INC/Sernicord"
  },
  {
@@ -150,7 +180,27 @@
   ],
   "en": "Szmelc Commander for Windows NT, written in pure PowerShell: the Szmelc toolbox, at home on the other side of the fence.",
   "pl": "Szmelc Commander dla Windows NT, w czystym PowerShellu: skrzynka narzędzi Szmelca, jak u siebie po drugiej stronie płotu.",
-  "media": [],
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/CommanDOS",
+    "out": "Cloning into 'CommanDOS'...\n$ cd CommanDOS && ls\nLICENSE  MISC  README-PL.md  README.md  install.ps1  logo.txt  main.ps1  menu  test.ps1\n$ git log -1 --format='%h  %ad  %s' --date=short\n53f58ff  2026-12-25  Merge pull request #1 from Szmelc-INC/feat/szmelc-core\n$ less README.md\n# CommanDOS [v1.4]\n> ***A Power User Toolkit 4 Powershell by Szmelc*** \\\n> ***- CommanDOS*** is an interactive CLI/TUI tool for Windows users, created in PowerShell by …\nIt allows you to create your own operating menus based on .conf files, which allow you to launc…\n> Szmelc Commander 2.0 for Windows (XP,7,10,11) [x86_64] \\\n\n---\n\n```\n                                                           __\n  ,- _~.                                     -_____      ,-||-,     -_-/\n (' /|                             _           ' | -,   ('|||  )   (_ /\n((  ||    /'\\\\ \\\\/\\\\/\\\\ \\\\/\\\\/\\\\  < \\, \\\\/\\\\  /| |  |` (( |||--)) (_ --_\n((  ||   || || || || || || || ||  /-|| || ||  || |==|| (( |||--))   --_ )"
+   },
+   {
+    "img": "assets/projects/commandos-1.webp",
+    "alt": "CommanDOS setup",
+    "fit": true
+   },
+   {
+    "img": "assets/projects/commandos-2.webp",
+    "alt": "Admin menu",
+    "fit": true
+   },
+   {
+    "img": "assets/projects/commandos-3.webp",
+    "alt": "Networking menu",
+    "fit": true
+   }
+  ],
   "gh": "https://github.com/Szmelc-INC/CommanDOS"
  },
  {
@@ -171,10 +221,19 @@
   "media": [
    {
     "img": "assets/projects/entropy-1.webp",
-    "alt": "Entropy Linux logo"
+    "alt": "Entropy Linux logo",
+    "fit": true
    },
    {
     "ascii": "Entropy Linux · release history\n\n  Alpha v1  [Trinity]          2024-01-14\n  Alpha v2  [Crossroads]\n  Alpha v3  [Sandstone]\n  Alpha v4  [Ranger]\n  Alpha v5  [Greenhouse]\n  Alpha v6  [Buster Jungle]\n  Alpha v7  [Tumbler Snapper]\n  Alpha v8  [Ivy]\n  Alpha v9  [Upshot Knothole]  2025-01-01\n\n  status: sunset"
+   },
+   {
+    "img": "assets/projects/entropy-2.webp",
+    "alt": "Entropy Operating System wallpaper"
+   },
+   {
+    "img": "assets/projects/entropy-3.webp",
+    "alt": "Entropy Linux website"
    }
   ]
  },
@@ -216,6 +275,10 @@
   "pl": "Terminalowy agent do kodowania dla lokalnych modeli i niezależnych profili: widok drzewa, rozszerzenia i tak, odpala Dooma.",
   "media": [
    {
+    "term": "szmelc-code --help",
+    "out": "szmelc-code - AI coding assistant with read, bash, edit, write tools\n\nUsage:\n  szmelc-code [options] [--] [@files...] [messages...]\n\nCommands:\n  szmelc-code install <source> [-l]     Install extension source and add to settings\n  szmelc-code remove <source> [-l]      Remove extension source from settings\n  szmelc-code uninstall <source> [-l]   Alias for remove\n  szmelc-code update [source|self|pi]   Update pi, extensions, or model catalogs\n  szmelc-code list                      List installed extensions from settings\n  szmelc-code config [-l]               Open TUI to enable/disable package resources (Tab switc…\n  szmelc-code auth <command>            Print credentials or check provider readiness\n  szmelc-code mcp <command>             Manage MCP servers\n  szmelc-code profile <command>         List, create, select, and delete profiles\n  szmelc-code <command> --help          Show help for install/remove/uninstall/update/list/conf…\n\nOptions:\n  --profile, -P <name>           Run with this profile (independent settings, models, sessions,…\n  --provider <name>              Provider to search for --model (requires --model)\n  --model <pattern>              Model pattern or ID (supports \"provider/id\" and optional \":<th…\n  --api-key <key>                API key (defaults to env vars)\n  --system-prompt <text>         System prompt (default: coding assistant prompt)\n  --append-system-prompt <text>  Append text or file contents to the system prompt (can be used…\n  --mode <mode>                  Output mode: text (default), json, or rpc\n  --print, -p                    Non-interactive mode: process prompt and exit\n  --continue, -c                 Continue the most recent session for the current directory\n  --resume, -r                   Pick a session to resume\n  --session <path|id>            Open a session by file path or full/partial ID\n  --session-id <id>              Use the current directory's existing session with the ID, crea…\n  --fork <path|id>               Fork a session by file path or full/partial ID into the curren…\n  --session-dir <dir>            Directory for session storage and lookup\n  --no-session                   Don't save session (ephemeral)\n  --name, -n <name>              Set session display name\n  --models <patterns>            Comma-separated model patterns for Ctrl+P cycling\n                                 Supports globs (anthropic/*, *sonnet*) and fuzzy matching\n  --no-tools, -nt                Disable all tools by default (built-in and extension)\n  --no-builtin-tools, -nbt       Disable built-in tools by default but keep extension/custom to…\n  --tools, -t <tools>            Comma-separated allowlist of tool names or patterns (*) to ena…\n                                 Keeps MCP tools unless an entry starts with mcp__\n                                 Only +name/-name entries add to or remove from the defaults\n  --exclude-tools, -xt <tools>   Comma-separated denylist of tool names or patterns (*) to disa…\n                                 Applies to all tools, MCP tools included\n  --thinking <level>             Set thinking level: off, minimal, low, medium, high, xhigh, max\n  --extension, -e <path>         Load an extension file or builtin:<name> (can be used multiple…\n  --no-extensions, -ne           Disable extension discovery and built-in extensions (explicit …\n…"
+   },
+   {
     "img": "assets/projects/code-1.webp",
     "alt": "Interactive mode"
    },
@@ -249,7 +312,7 @@
     "out": "agentic answers: what agents and providers do I have, what state are they i…\nwhat are they allowed to do, and how do I switch or restore them.\nEvery command is scriptable (--json); `agentic tui` browses the same data.\n\nUsage:\n  agentic [flags]\n  agentic [command]\n\nCommands:\n  army        ARMY: provider limits, queue, health, worker roster, quota le…\n  autopilot   Unattended worker pool over a task queue, sized by the budget…\n  backup      Backups of harness configs, session boards and agentic data: …"
    }
   ],
-  "gh": "https://github.com/Szmelc-INC/Agentic-101"
+  "gh": "https://github.com/Szmelc-INC/Agentic"
  },
  {
   "slug": "interlace",
@@ -287,8 +350,16 @@
   "pl": "Publiczne laboratorium kryptografii zero-knowledge: lekcje, zweryfikowane wektory testowe i zadania zaszyfrowane age, które odszyfrowujesz w przeglądarce.",
   "media": [
    {
+    "term": "p123 --help",
+    "out": " p123  Password123 zero-knowledge cryptography lab\n\np123 is the reference CLI for the Password123 repository.\n\nIt lists public lessons, verifies published test vectors, encrypts and\ndecrypts age challenge payloads, rotates recipients, validates the repository\nbefore a commit, and builds the static GitHub Pages portal.\n\nPrivate identities stay outside the repository. Plaintext never enters Git.\n\nUsage\n  p123 <command> [flags]\n\nLearn\n  lessons     List and read public lessons\n  tui         Open the interactive terminal browser\n  vectors     List and verify published test vectors\n\nVault\n  decrypt     Decrypt a payload locally with your private identity\n  encrypt     Encrypt a challenge payload to the enrolled recipients\n  recipients  List, check and enroll public recipients\n  rotate      Re-encrypt payloads to the current recipient set\n\nRepository\n  pages       Build, serve and verify the static browser portal\n  validate    Run every fail-closed repository check\n\nOther\n  completion  Generate the autocompletion script for the specified shell\n  config      Show or create the p123 config file\n  help        Help about any command\n  version     Print the p123 version\n\nFlags\n  -h, --help  help for p123\n\nGlobal flags\n      --color string   color mode: auto, always, never\n      --config string  config file (default: ~/.config/password123/config.yaml)\n      --json           machine-readable JSON output\n      --no-color       disable colors (NO_COLOR is also honoured)\n      --repo string    repository checkout (default: search upward from the current directory)\n\nRun 'p123 <command> --help' for details on a command."
+   },
+   {
     "img": "assets/projects/password-1.webp",
     "alt": "Password123 card"
+   },
+   {
+    "img": "assets/projects/password-2.webp",
+    "alt": "Password123 web portal, Caesar cipher lesson"
    }
   ],
   "gh": "https://github.com/Szmelc-INC/Password123"
@@ -309,6 +380,18 @@
    {
     "term": "tesserae --help",
     "out": "Tesserae 1.1.0 — universal TUI dashboards and control panels\n\nUsage:\n  tesserae [options] [dashboard.toml]\n\nOptions:\n  -e, --edit          edit mode: right-click menus, drag to add/move/resize\n                      (a missing file is created on first save)\n      --check         validate the config and exit\n      --probe DUR     run all sources for DUR (e.g. 3s) without a TUI and\n                      print every variable — handy for writing parse rules\n      --themes        list theme presets"
+   },
+   {
+    "img": "assets/projects/tesserae-1.webp",
+    "alt": "Dashboard for a local inference engine"
+   },
+   {
+    "img": "assets/projects/tesserae-2.webp",
+    "alt": "Edit mode, right-click menu"
+   },
+   {
+    "img": "assets/projects/tesserae-3.webp",
+    "alt": "Widget properties"
    }
   ],
   "gh": "https://github.com/Szmelc-INC/Tesserae"
@@ -368,6 +451,10 @@
   "pl": "Automatycznie nagrywa dema CLI i TUI w ludzkim tempie i renderuje je do pokazowych PNG, żeby nikt nie ustawiał screenów ręcznie.",
   "media": [
    {
+    "term": "demomaker --help",
+    "out": "▓▒░ DemoMaker v1.0.0 — automated human-paced CLI/TUI demo engine\nRun without arguments on a terminal to open the interactive TUI.\n\n Usage\n  demomaker [flags]\n  demomaker <command>\n\n Record\n  tui           Open the interactive TUI dashboard (default on a TTY)\n  record        Record a single TOML/JSON demo tape (alias: rec)\n  suite         Record all tapes in tapes/ and build master gallery (alias: all)\n  quick         Instant zero-config demo from CLI commands (alias: run)\n\n Render & Export\n  shot          Render a pretty PNG from an ANSI file or stdin (alias: render)\n  export        Export an existing .cast file to GIF / WebM / MP4\n  gallery       Rebuild index.html and README.md from recorded demos\n\n Author\n  new           Scaffold a new TOML demo tape\n  list          List available tapes with status and estimated duration (alias: ls)\n  validate      Validate one or all tape files\n\n System\n  check         Audit recorders, fonts, and target apps (alias: doctor)\n  themes        List built-in terminal & backdrop themes\n  version       Print DemoMaker version"
+   },
+   {
     "img": "assets/projects/demomaker-1.webp",
     "alt": "Szmelc demo"
    },
@@ -397,6 +484,10 @@
   "media": [
    {
     "dvd": true
+   },
+   {
+    "img": "assets/projects/cdvd-1.webp",
+    "alt": "cdvd bouncing in a terminal"
    }
   ],
   "gh": "https://github.com/Szmelc-INC/cdvd"
@@ -415,6 +506,10 @@
   "en": "Algorithmic music toys in the browser: waveform synthesizers and an endless generative acid tracker.",
   "pl": "Algorytmiczne zabawki muzyczne w przeglądarce: syntezatory przebiegów i niekończący się generatywny acid tracker.",
   "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Synthesizers",
+    "out": "Cloning into 'Synthesizers'...\n$ cd Synthesizers && ls\nLICENSE  README.md  eternal-acid-tracker  sin-the-sizer\n$ git log -1 --format='%h  %ad  %s' --date=short\n6d2306a  2026-12-25  Merge pull request #1 from Szmelc-INC/merge-sources\n$ less README.md\n# Synthesizers\n\nAlgorithmic music toys: waveform synthesizers and an endless generative acid tracker.\n\nEach project lives in its own directory with its original README and full git history (merged w…\n\n| Directory | What it is | Merged from |\n|---|---|---|\n| `sin-the-sizer/` | Algorithmic waveform synthesizer (concept notes) | `Szmelc-INC/sin-the-siz…\n| `eternal-acid-tracker/` | Infinite algorithmic acid tracker in the browser (TypeScript) | `Sz…\n\n## License\n\nMIT, see LICENSE. Third-party files keep their original credits."
+   },
    {
     "img": "assets/projects/synth-1.webp",
     "alt": "Eternal acid tracker"
@@ -437,8 +532,16 @@
   "pl": "Robi ładne karty alertów w stylu GitHuba jako SVG, do wrzucenia w dowolne README.",
   "media": [
    {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/SVG-Alert-Studio",
+    "out": "Cloning into 'SVG-Alert-Studio'...\n$ cd SVG-Alert-Studio && ls\nLICENSE  README.md  index.html  og-image.png\n$ git log -1 --format='%h  %ad  %s' --date=short\nc91ed4c  2026-12-27  Merge pull request #2 from Szmelc-INC/chore/meta-tags-og-2026-12-27\n$ less README.md\n# SVG-Alert-Studio\n> ### A tool for creating aesthetic 'Alert' cards to embed in your README.md\n>\n> Try it live: \\\n> SVG-Alert-Studio\n>\n> This tool is a result of struggle and response to a \"Markdown Alert Crisis\" at: \\\n> Markdown An option to highlight a \"Note\" and \"Warning\" using blockquote (Beta) #16925\n\n---\n\n> ## Example \"Alert\"\n>\n"
+   },
+   {
     "img": "assets/projects/svg-1.webp",
     "alt": "SVG Alert Studio card"
+   },
+   {
+    "img": "assets/projects/svg-2.webp",
+    "alt": "SVG Alert Studio editor"
    }
   ],
   "gh": "https://github.com/Szmelc-INC/SVG-Alert-Studio"
@@ -458,8 +561,16 @@
   "pl": "Bot na Discorda, w którym każda funkcja to jeden plik: wrzucasz moduł i działa, wyjmujesz i nic innego się nie sypie.",
   "media": [
    {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Universal-Discord-Bot",
+    "out": "Cloning into 'Universal-Discord-Bot'...\n$ cd Universal-Discord-Bot && ls\nCLAUDE.md   README.md    docker-compose.yml    main.js          package-lock.json\nDockerfile  TODO.md      docker-entrypoint.sh  minimal-main.js  package.json\nLICENSE     config       docker.sh             misc             setup.sh\nMODULES.md  config.json  docs                  modules\n$ git log -1 --format='%h  %ad  %s' --date=short\n2e73107  2026-12-27  Merge pull request #36 from Szmelc-INC/chore/meta-tags-og-2026-12-27\n$ less README.md\n# Universal Discord Bot (Node.js)\n\nA powerful, modular Discord bot written in Node.js with modern slash commands, dynamic module l…\n\n**Website:**  (branches: `main` Node.js, `python` legacy, `agent` agent framework)\n\n## Features\n\n- 📦 **Fully modular** — Every feature is a standalone `.js` file in `modules/`\n- 🧩 **Dynamic slash commands** with autocomplete support\n- 🔄 **Runtime module management** — enable/disable/reload modules without restarting\n- 🛠️ **Rich admin tools** — settings, webhooks, presence, shell access, message cleanup, etc.\n- 📜 **Comprehensive documentation** — see `MODULES.md` for full details on every module\n- 🐳 **Full Docker support** — `docker.sh` (interactive), node:22-alpine, proper volume layout, …"
+   },
+   {
     "img": "assets/projects/udb-1.webp",
     "alt": "Universal Discord Bot card"
+   },
+   {
+    "img": "assets/projects/udb-2.webp",
+    "alt": "Universal Discord Bot site"
    }
   ],
   "gh": "https://github.com/Szmelc-INC/Universal-Discord-Bot"
@@ -500,7 +611,12 @@
   ],
   "en": "A framework operating system for power developers. Early days: the org and its own AUR are up, the rest is in the oven.",
   "pl": "Frameworkowy system operacyjny dla power developerów. Wczesny etap: organizacja i jej własny AUR już stoją, reszta jest w piecu.",
-  "media": []
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-OS/.github",
+    "out": "Cloning into '.github'...\n$ cd .github && ls\nREADME.md  profile\n$ git log -1 --format='%h  %ad  %s' --date=short\n773ba91  2026-09-06  Enhance README with visuals and badges\n$ less README.md"
+   }
+  ]
  },
  {
   "slug": "hyperspace",
@@ -514,7 +630,954 @@
   ],
   "en": "An all-in-one Hyprland environment: modular Lua config plus a TUI and CLI manager for binds, settings and themes.",
   "pl": "Kompletne środowisko Hyprland: modułowy config w Lua plus menedżer TUI i CLI do bindów, ustawień i motywów.",
-  "media": [],
+  "media": [
+   {
+    "term": "hyperspace --help",
+    "out": " HYPERSPACE  v0.2.0 — all-in-one Hyprland environment\n\nUSAGE\n  hyperspace [command] [options] [args...]\n  no command in a terminal opens the TUI; 'hyperspace help <command>' for details\n\nCOMMANDS\n  INTERFACE\n  tui [tab]                      Open the interactive manager (default in a terminal)\n  COMPONENTS\n  list                           List modules and where they install\n  status [mods]                  Compare the source (repo or --from profile) with live configs\n  diff [mods]                    Unified diff source → live\n  install [mods]                 Deploy configs (snapshots what it replaces)\n  sync [mods]                    Pull live edits back into the repo\n  edit [module|file]             Open a module's main config in $EDITOR\n  reload [mods]                  Reload running components\n  HYPRLAND\n  bind <action>                  Key bindings: list, add, set, rm, toggle, run, move\n  set <option> <value>           Set a Hyprland option (general.gaps_in 4)\n  get [option]                   Show option values (all when no option)\n  unset <option>                 Remove an option (back to Hyprland's default)\n  options [filter]               List every hl.config option with its type and value\n  hypr <action>                  Monitors, env, vars, autostart, rules, curves, animations, dev…\n  PROFILES & STATE\n  backup [mods]                  Snapshot live configs\n  backups                        List snapshots\n  restore <id>                   Restore a snapshot\n  history <action>               Edit history of every tracked config: log, diff, restore\n  profile <action>               Save, switch and edit whole-environment profiles\n  prune [keep]                   Delete old snapshots, keep the newest (default 20)\n  session <action>               Save and relaunch the open windows of the desktop\n  SYSTEM\n  wizard                         Check programs, Hyprland version, config and dead paths\n  pkg <action>                   Packages the environment needs: status, install, extras\n  META\n  completion bash|zsh|fish       Print a completion script\n  version                        Print version\n  help [command]                 Show help (per command too)\n  __complete                     internal: completion values\n\nOPTIONS\n  -n, --dry-run                  Print actions, change nothing\n  -j, --json                     JSON output where data is printed\n  -q, --quiet                    Less output\n  -y, --yes                      Do not ask for confirmation\n…"
+   }
+  ],
   "gh": "https://github.com/Szmelc-INC/Hyperspace"
+ },
+ {
+  "slug": "router",
+  "name": "szmelc-router",
+  "f": "ai cli",
+  "line": "Go · LLM router",
+  "tags": [
+   "Go",
+   "OpenAI-compatible",
+   "Fallback",
+   "TUI"
+  ],
+  "en": "One OpenAI-compatible endpoint over all your free and low-cost LLM providers, with automatic fallback, key rotation and a task router. CLI, TUI and daemon in one binary.",
+  "pl": "Jeden endpoint zgodny z OpenAI nad wszystkimi darmowymi i tanimi dostawcami LLM: automatyczny fallback, rotacja kluczy i router zadań. CLI, TUI i demon w jednej binarce.",
+  "media": [
+   {
+    "term": "szmelc-router --help",
+    "out": "szmelc-router routes chat completions across all your free and\nlow-cost LLM providers with automatic fallback, key rotation, and\ncooldown management.\n\nIt speaks a standard OpenAI-compatible API (server mode) and offers\na friendly CLI (chat, probe, models, providers, …).\n\nAdding a new source is a config line or a small plugin — never a\ncode change to the core.\n\nUsage:\n  szmelc-router [command]\n\nAvailable Commands:\n  chat        Send a chat prompt to the LLM chain (streaming by default)\n  completion  Generate the autocompletion script for the specified shell\n  config      Config lifecycle: path, show, validate, init\n  ctl         Control plane: profiles (auto ⇄ control), pause, providers, fallback, budgets, ho…\n  env         Print environment variables that point any OpenAI-compatible tool at the router\n  exec        One-shot call for scripts and harnesses (stdin in, answer out, stable exit codes)\n  help        Help about any command\n  history     Full history: every request, upstream call, task decision, session and control ch…\n  live        FreeLLMAPI live: key, license, signed live catalog and the live default\n  mode        Show or set the agentic task router's default mode\n  models      List route aliases + per-provider model catalog\n  notes       Show the free-tier cheat sheet (from catalog data, nothing hardcoded)\n  probe       Ping every configured provider with a 'pong' prompt\n  providers   Manage configured providers (list, add, remove, test)\n  route       Show what the agentic task router would pick for a prompt (no upstream call)\n  serve       Run the OpenAI-compatible HTTP server\n  stats       Aggregate the usage journal (top providers, error rates, per-key usage)\n  tui         Interactive terminal UI: dashboard, usage & limits, history, sessions, chat, cont…\n  usage       Current usage & limits across every provider and model\n  wrap        Run any command/harness against the router, as one tracked session\n\nFlags:\n      --config string     path to config file (default: $FREELLM_CONFIG or ~/.config/szmelc/con…\n  -h, --help              help for szmelc-router\n      --json              output JSON instead of human-readable text\n  -m, --model string      default model / route alias\n      --provider string   default provider filter\n      --timeout int       per-request timeout (seconds) (default 120)\n      --url string        running server to talk to (default: $FREELLM_URL or the configured ho…\n  -v, --version           version for szmelc-router\n\nUse \"szmelc-router [command] --help\" for more information about a command."
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/szmelc-router"
+ },
+ {
+  "slug": "kombinat",
+  "name": "Kombinat",
+  "f": "cli ai sys",
+  "line": "Go + PHP · command center",
+  "tags": [
+   "Go",
+   "PHP",
+   "Modules",
+   "SkyNET"
+  ],
+  "en": "Universe Command Center meets SkyNET: one tiny core, everything else a module. One central API that the CLI, the web panel and the agents all share.",
+  "pl": "Centrum Dowodzenia Wszechświatem skrzyżowane ze SkyNETem: maleńki rdzeń, a cała reszta to moduły. Jedno centralne API dla CLI, panelu web i agentów.",
+  "media": [
+   {
+    "term": "kombinat --help",
+    "out": "kombinat — Kombinat MkII core: one tiny spine, everything else a module\n\nUsage\n  kombinat [global flags] <command> [args]\n\nCommands\n  completion <shell>  Print the shell completion script (bash, zsh, fish)\n  config              Inspect the merged configuration\n  help [command...]   Show help for kombinat or one command\n  log                 Show the event log, oldest first; filter it or follow it live\n  module              List, check and run the lifecycle of modules\n  serve               Serve the HTTP JSON API on 127.0.0.1 until interrupted\n  version             Print the core version\n\nGlobal flags\n  --json      Print data as JSON\n  --no-color  Plain output without colors (also NO_COLOR)\n  --help      Show help (also -h)\n\nRun 'kombinat <command> --help' for one command."
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Kombinat"
+ },
+ {
+  "slug": "kplugins",
+  "name": "Kombinat-Plugins",
+  "f": "cli sys",
+  "line": "Go · modules",
+  "tags": [
+   "Go",
+   "Kombinat",
+   "Workshop"
+  ],
+  "en": "The plugin shelf of Kombinat MkII, one directory per module. Its workshop module lists, installs and updates them.",
+  "pl": "Półka z wtyczkami do Kombinatu MkII, jeden katalog na moduł. Listuje, instaluje i aktualizuje je moduł workshop.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Kombinat-Plugins",
+    "out": "Cloning into 'Kombinat-Plugins'...\n$ cd Kombinat-Plugins && ls\nAGENTS.md  CLAUDE.md  GEMINI.md  LICENSE  README.md  modules  tools\n$ git log -1 --format='%h  %ad  %s' --date=short\nbf45e15  2026-12-26  Merge pull request #40 from Szmelc-INC/ap/T-0263-router-backend\n$ less README.md\n# Kombinat-Plugins\n\nPlugins for Kombinat MkII, one directory each under `modules/`, in the Ultimate Module Format.\n\n## Use\nThe `workshop` module of Kombinat manages plugins from this repository:\n\n```sh\nkombinat module enable workshop\nkombinat module run workshop -- list\nkombinat module run workshop -- install NAME     # copied in, off\n# restart kombinat serve, then:\nkombinat module enable NAME\n```"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Kombinat-Plugins"
+ },
+ {
+  "slug": "research",
+  "name": "Research",
+  "f": "ai web",
+  "line": "Python · papers",
+  "tags": [
+   "Cybernetics",
+   "Mathematics",
+   "Security",
+   "Machine learning"
+  ],
+  "en": "All Szmelc research in one repo: papers, equation catalogues and write-ups on mathematics, cybernetics, security, machine learning and epistemology, plus the Artifactory of knowledge artifacts.",
+  "pl": "Całe szmelcowe badania w jednym repo: papery, katalogi równań i opracowania z matematyki, cybernetyki, bezpieczeństwa, uczenia maszynowego i epistemologii, plus Artifactory z artefaktami wiedzy.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Research",
+    "out": "Cloning into 'Research'...\n$ cd Research && ls\nArtifactory    Epistemology      Makefile     README.md   Semiotics  scripts\nCybernetics    LICENSE           Mathematics  ROADMAP.md  Sernityka\nCybersecurity  Machine-Learning  Networks     Semantics   Skills\n$ git log -1 --format='%h  %ad  %s' --date=short\nee7bbcf  2026-12-27  Merge pull request #13 from Szmelc-INC/repo/pre-public-cleanup\n$ less README.md\n# Research\n\nCentral point for Sernik's own research: papers, whitepapers, equation catalogues and write-ups\nthat carry an original idea or real effort. One top-level folder per field; each paper or\ncollection keeps its sources, renders (HTML/PDF) and notes together.\n\nWhat to research next, ranked: ROADMAP.md.\n\n## Layout\n\n- `/README.md` — what the field covers; the first paragraph line is shown in the index.\n- `//` — one paper or series: the latest version at the top, older versions\n  in `versions/`, drafts and supporting material in `notes/`, imported files listed in `MANIFES…\n  (file, md5, original source paths) so provenance and deduplication stay checkable."
+   },
+   {
+    "img": "assets/projects/research-1.webp",
+    "alt": "P, PI and PID step response",
+    "fit": true
+   },
+   {
+    "img": "assets/projects/research-2.webp",
+    "alt": "Homeostat: double loop against single loop",
+    "fit": true
+   },
+   {
+    "img": "assets/projects/research-3.webp",
+    "alt": "Second-order control of a learning rate",
+    "fit": true
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Research"
+ },
+ {
+  "slug": "ada",
+  "name": "Assertion-Driven-Architecture",
+  "f": "ai cli",
+  "line": "Go · agent loop",
+  "tags": [
+   "Go",
+   "LLM agents",
+   "Assertions",
+   "ada"
+  ],
+  "en": "The model proposes an action together with a check a machine can run; a plain runtime executes it and verifies the result. The model never grades its own homework.",
+  "pl": "Model proponuje akcję razem z testem, który sprawdzi maszyna, a zwykły runtime ją wykonuje i weryfikuje wynik. Model nigdy nie ocenia sam siebie.",
+  "media": [
+   {
+    "term": "ada --help",
+    "out": "Usage of ada:\n  -color string\n        colorize the live log: auto|always|never (default \"auto\")\n  -debug\n        enable debug log mode (records full run details for debugging)\n  -debug-combined\n        write a single combined report file per run (false → a folder of per-channel files) (de…\n  -debug-config string\n        JSON file with debug sub-settings (what to log); uses all-on defaults if absent\n  -debug-dir string\n        override the debug log folder (default: $XDG_STATE_HOME/ada/debug)\n  -demo\n        run the offline, model-free demonstration\n  -goal-steps int\n        planning mode: step budget per sub-goal (default 40)\n  -max-attempts int\n        per-proposition tries within a strategy before forcing a new approach (0 disables) (def…\n  -max-entropy int\n        entropy ceiling that triggers a Hard Context Fork (default 6)\n  -max-facts int\n        fact-folding cap (default 15)\n  -max-rounds int\n        planning mode: max plan/execute rounds (default 8)\n  -max-routes int\n        bounded alternative strategies (forks) before abandoning a goal (0 disables) (default 3)\n  -max-steps int\n        global step budget (hard stop) (default 200)\n  -max-stuck int\n        abandon a goal after this many steps with no new verified fact (0 disables) (default 10)\n  -memory\n        persist & reuse re-validated durable facts across runs (default true)\n  -memory-file string\n        persistent knowledge file (default: $XDG_STATE_HOME/ada/knowledge.json)\n  -meta\n        enable the heuristic meta-controller\n  -model string\n        Ollama model tag for the worker (default \"qwen2.5-coder:14b\")\n  -objective string\n        the pinned, immutable objective for the agent\n  -ollama string\n        Ollama base URL (default \"http://localhost:11434\")\n  -plan\n        planning mode: decompose an open-ended objective into sub-goals and work them\n  -stall int\n        stop after this many consecutive no-progress successes (0 disables) (default 2)\n  -v    log one structured line per loop event (default true)"
+   },
+   {
+    "img": "assets/projects/ada-1.webp",
+    "alt": "ada running a benchmark suite"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Assertion-Driven-Architecture"
+ },
+ {
+  "slug": "ultui",
+  "name": "Ultimate-Tui",
+  "f": "cli",
+  "line": "Go · TUI framework",
+  "tags": [
+   "Go",
+   "JSON config",
+   "Panes"
+  ],
+  "en": "A config-driven TUI framework: one file describes a whole terminal interface, with its layout, panes, keys and shell commands, and ultui renders it.",
+  "pl": "Framework TUI sterowany konfiguracją: jeden plik opisuje cały interfejs terminalowy, czyli układ, panele, klawisze i komendy, a ultui go renderuje.",
+  "media": [
+   {
+    "term": "ultui render examples/tour.json 100x24",
+    "out": "╭────────────────────────────────────────────────╮╭────────────────────────────────────────────…\n│welcome to ULTIMATE TUI                         ││keys                                        …\n│This whole screen is one JSON file,             ││arrows    move focus                        …\n│split into panes.                               ││Enter     lock into a pane                  …\n│                                                ││Esc       unlock                            …\n│You move between panes, then lock               ││: / ?     commands / help                   …\n│into one to use it.                             ││F2        control panel                     …\n│                                                ││F3        global settings                   …\n│Try these, in order:                            ││alt+arrow grow the pane                     …\n│                                                ││alt+w     pane menu                         …\n│1. Press → to focus the next pane               ││Ctrl+C    quit                              …\n│   (it gets a coloured border).                 │╰────────────────────────────────────────────…\n│2. Press Enter to lock into it.                 │╭────────────────────────────────────────────…\n│   Esc unlocks.                                 ││your pane                                   …\n│3. Press : and type split, then Enter.          ││                                            …\n│4. Press F1 or ? for every key.                 ││                                            …\n│   / searches the list.                         ││                                            …\n│5. Focus the empty pane, press alt+w            ││                                            …\n│   and pick Edit to fill it.                    ││                                            …\n│                                                ││                                            …\n│Ctrl+C quits (it asks first).                   ││                                            …\n│Make your own: ultui new my.json                ││                                            …\n╰────────────────────────────────────────────────╯╰────────────────────────────────────────────…\n 󰈈 NAV   welcome to ULTIMATE TUI            ↑↓←→  focus  ·   enter  lock  ·   F1  help  ·   ^C …"
+   },
+   {
+    "term": "ultui --help",
+    "out": "ultui 0.1.0 — config-driven TUI runtime\n\nusage:\n  ultui run <config.json>              render and run a TUI\n  ultui validate <config.json>         parse and type-check a config\n  ultui render <config.json> [WxH] [theme=N] [style=N]   print one headless frame\n  ultui config                         show the global runner config + effective settings\n  ultui version\n  ultui help\n\nglobal config: ~/.config/ultui/config.json\nwidget types:  [command form input list markdown shell text]"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Ultimate-Tui"
+ },
+ {
+  "slug": "msh",
+  "name": "Modern-Shell",
+  "f": "cli sys",
+  "line": "Go + zsh · shell",
+  "tags": [
+   "zsh",
+   "Go",
+   "zinit",
+   "Snapshots"
+  ],
+  "en": "A modular, colourful and safe zsh environment, plus msh: a TUI and CLI for addons, aliases, functions, secrets, directories and snapshots.",
+  "pl": "Modularne, kolorowe i bezpieczne środowisko zsh oraz msh: TUI i CLI do dodatków, aliasów, funkcji, sekretów, katalogów i snapshotów.",
+  "media": [
+   {
+    "term": "msh --help",
+    "out": "msh — Modern Shell — manage your zsh: addons, aliases, functions, env, secrets, dirs, snapshots…\n\n  Without a command, msh opens the interactive TUI (F1 = help, ? = keys, : = commands).\n  Every change is written to your layer in ~/.config/msh/user and applies to new shells\n  (run 'reload' or 'exec zsh' in an open one).\n\nUSAGE\n  msh [command] [flags]\n\nCOMMANDS\n  tui          Open the interactive TUI\n  addon        List, inspect, enable/disable, create, edit and remove addons (addons, a)\n  alias        Manage your aliases (user/aliases.zsh) (aliases, al)\n  func         Manage your functions (user/functions/<name>.zsh) (function, functions, fn)\n  env          Manage environment variables (user/env.zsh) (var, vars)\n  secret       Manage secrets — masked, mode 600 (user/secrets.zsh) (secrets, sec)\n  dir          Manage zoxide directories (what 'cd <keyword>' jumps to) (dirs, z)\n  snapshot     Snapshots of everything msh modifies (~/.BACKUP/msh) (snap, backup)\n  completions  Find, import and enable/disable zsh completions of installed programs (comp)\n  configs      Find the config files of installed programs and which ones were edited by hand (…\n  wizard       Check the installation and dependencies\n  paths        Show where msh keeps everything\n  update       Re-run the installer from the recorded source (takes a snapshot first) (install)\n  completion   Print a shell completion script (zsh, bash, fish)\n  version      Print the version\n  help         Help for a command\n\nFLAGS\n  -t, --tab TAB  TUI: start on a tab (addons, aliases, functions, env, secrets, dirs, snapshots…\n\nGLOBAL FLAGS\n      --json      machine-readable JSON output (list/show/info commands)\n      --no-color  disable colors (also: NO_COLOR=1)\n  -y, --yes       assume yes for confirmations\n  -h, --help      help for any command\n\nEXAMPLES\n  $ msh                         # open the TUI\n  $ msh addon list --json\n  $ msh alias add gs 'git status -sb' -d 'short git status'\n  $ msh secret set OPENAI_API_KEY   # prompts without echo\n  $ msh snapshot create -l before-experiment\n  $ msh completions scan        # what could complete but does not\n\nRun 'msh <command> --help' for details on a command."
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Modern-Shell"
+ },
+ {
+  "slug": "asciiviz",
+  "name": "asciiviz",
+  "f": "cli fun",
+  "line": "C · eyecandy",
+  "tags": [
+   "C",
+   "Fractals",
+   "ANSI",
+   "Presets"
+  ],
+  "en": "Math as terminal eyecandy: plasma, moiré, Mandelbrot and Julia fractals or your own expression, with 25 colour palettes and live panning and zooming.",
+  "pl": "Matematyka jako cukierek dla oka w terminalu: plazma, mora, fraktale Mandelbrota i Julii albo własne wyrażenie, 25 palet kolorów, przesuwanie i zoom na żywo.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/asciiviz",
+    "out": "Cloning into 'asciiviz'...\n$ cd asciiviz && ls\nLICENSE   README.md  functions  packaging  terminal.c  util.c\nMakefile  flake.nix  main.c     palettes   terminal.h  util.h\n$ git log -1 --format='%h  %ad  %s' --date=short\ne94f229  2026-12-20  Merge pull request #10 from Szmelc-INC/packaging/arch-layout\n$ less README.md\nasciiviz\n\nASCII/ANSI function visualizer for your terminal\nRender math expressions, Mandelbrot and Julia fractals with colorful palettes\n\n---\n\n> [!TIP]\n> ## Quick Install\n> Clone\n> ```sh\n> git clone https://github.com/Szmelc-INC/asciiviz && cd asciiviz\n> ```\n> Build, install and clean"
+   },
+   {
+    "img": "assets/projects/asciiviz-1.webp",
+    "alt": "asciiviz drawing a function"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/asciiviz"
+ },
+ {
+  "slug": "lfs",
+  "name": "Linux-From-Something",
+  "site": "https://asciinema.org/a/1265310",
+  "f": "sys cli",
+  "line": "Shell · Linux from source",
+  "tags": [
+   "Shell",
+   "QEMU",
+   "Kernel",
+   "Idempotent"
+  ],
+  "en": "Linux From Nothing 2.0: a staged build driver that compiles a bootable, self-hosting Linux from source, one package at a time, and boots it in QEMU.",
+  "pl": "Linux From Nothing 2.0: etapowy sterownik, który kompiluje ze źródeł bootowalnego, samowystarczalnego Linuksa, paczka po paczce, i odpala go w QEMU.",
+  "media": [
+   {
+    "term": "./lfn",
+    "out": "lfn — build driver for \"Linux From Nothing\", Arch host edition\n\nUsage: lfn <command> [args]\n\n  list                 show all stages and their state\n  build [stage...]     run stages (default: everything not yet stamped)\n  redo <stage>...      clear stamps and rebuild those stages\n  status               summarise the tree\n  check                verify that every dynamic link resolves inside the tree\n  boot [--disk]        boot the guest interactively\n  test [name]          run the automated boot tests (default: all)\n  shell                open a host shell with the build env exported\n  help, -h, --help     show this help\n\nWithout a command it prints this help and touches nothing."
+   },
+   {
+    "img": "assets/projects/lfs-1.webp",
+    "alt": "GRUB menu of Linux From Nothing",
+    "fit": true
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Linux-From-Something"
+ },
+ {
+  "slug": "localui",
+  "name": "LocalUI",
+  "f": "web sys",
+  "line": "PHP + JS · local panel",
+  "tags": [
+   "PHP",
+   "JSON config",
+   "Shell"
+  ],
+  "en": "A tiny local web panel: describe buttons, toggles and live metrics in a JSON file, and it wires them to shell commands on your machine.",
+  "pl": "Malutki lokalny panel WWW: opisujesz przyciski, przełączniki i metryki w pliku JSON, a on podpina je pod komendy na twojej maszynie.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/LocalUI",
+    "out": "Cloning into 'LocalUI'...\n$ cd LocalUI && ls\nLICENSE    api  browser  flake.lock  lib        public\nREADME.md  bin  config   flake.nix   packaging  test.sh\n$ git log -1 --format='%h  %ad  %s' --date=short\n2633e75  2026-12-20  Merge pull request #35 from Szmelc-INC/packaging/arch-layout\n$ less README.md\n# LocalUI\n\n> ***LocalUI*** is a tiny **PHP/JS/HTML/TAILWIND** *Local Web Interface* \\\n> **UI that renders controls defined in JSON config and interfaces with operating system via sh…\n\nAdditional ready-to-run layouts are available in `config/`. Screenshots for each layout accompa…\n\n- `ui.operations.json` — control-room style dashboard for runtime operations with grouped actio…\n- `ui.triage.json` — incident triage workspace with stacked status blocks, log tooling, and saf…\n- `ui.workspace.json` — repository-focused cockpit with project summaries, environment checks, …\n\nSwap any of them into place with:\n\n```sh"
+   },
+   {
+    "img": "assets/projects/localui-1.webp",
+    "alt": "System controls layout"
+   },
+   {
+    "img": "assets/projects/localui-2.webp",
+    "alt": "Operations layout"
+   },
+   {
+    "img": "assets/projects/localui-3.webp",
+    "alt": "Workspace layout"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/LocalUI"
+ },
+ {
+  "slug": "pragmatic",
+  "name": "Pragmatic-CSS",
+  "f": "web",
+  "line": "CSS · design system",
+  "tags": [
+   "CSS",
+   "OKLCH",
+   "Zero dependencies",
+   "Tailwind preset"
+  ],
+  "en": "Pragmatic UI: one stylesheet without dependencies that turns bare HTML into a coherent, accessible, dark-first product. Change one hue and the whole system follows.",
+  "pl": "Pragmatic UI: jeden arkusz bez zależności, który z gołego HTML-a robi spójny, dostępny, ciemny z natury produkt. Zmieniasz jeden odcień, a cały system idzie za nim.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Pragmatic-CSS",
+    "out": "Cloning into 'Pragmatic-CSS'...\n$ cd Pragmatic-CSS && ls\nLICENSE    SKILL.md   dist  legacy             package.json  tailwind\nREADME.md  build.mjs  docs  package-lock.json  src\n$ git log -1 --format='%h  %ad  %s' --date=short\n59dcfd3  2026-11-16  docs: pixel-perfect screenshot gallery + two cmdk fixes\n$ less README.md\n# Pragmatic UI\n\n> **The universal pragmatic WebUI design system.**\n> One dependency-free stylesheet that turns any WebUI — admin panels, dashboards,\n> monitoring consoles, AI chat frontends — into a coherent, accessible,\n> dark-first product. Bare HTML already looks right. Everything else is opt-in.\n\n```html\n\n```\n\n---\n\n## Gallery"
+   },
+   {
+    "img": "assets/projects/pragmatic-1.webp",
+    "alt": "Pragmatic UI hero"
+   },
+   {
+    "img": "assets/projects/pragmatic-2.webp",
+    "alt": "Dashboard demo"
+   },
+   {
+    "img": "assets/projects/pragmatic-3.webp",
+    "alt": "Chat demo"
+   },
+   {
+    "img": "assets/projects/pragmatic-4.webp",
+    "alt": "Admin panel demo"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Pragmatic-CSS"
+ },
+ {
+  "slug": "languages",
+  "name": "Szmelc-Languages",
+  "f": "web fun",
+  "line": "JavaScript · languages",
+  "tags": [
+   "Vibe-C",
+   "Szajs Script",
+   "Markdebil",
+   "R3000"
+  ],
+  "en": "Vibe-C, Szajs Script, Szmelc.inc, Markdebil, Machen and R3000: specs, TextMate grammars, Linguist definitions and editor support for languages nobody asked for.",
+  "pl": "Vibe-C, Szajs Script, Szmelc.inc, Markdebil, Machen i R3000: specyfikacje, gramatyki TextMate, definicje Linguista i wsparcie edytorów dla języków, o które nikt nie prosił.",
+  "media": [
+   {
+    "term": "cat samples/Vibe-C/*.vc | head -n 34",
+    "out": "//! vibe-c 0.3\n//! @vibe immaculate\n//! @model claude-opus-5-5\n//! @license MIT\n#include <stdio.h>\n#include <stdlib.h>\n#vibe strict\n\n/*~ prompt: a function that doubles a number, but make it bussin ~*/\nvibe int double_it(chill int x) {\n    send x * 2;\n}\n\nlowkey int counter = 0;\n\nint main(void) {\n    nocap(double_it(21) == 42);\n    yolo {\n        int *p = NULL;\n        if (p == NULL) {\n            printf(\"null pointer, no cap\\n\");\n        }\n    }\n    for (int i = 0; i < 3; i++) {\n        counter += double_it(i);\n    }\n    if (counter != 6) {\n        bruh(\"math is not mathing\");\n    }\n    printf(\"%d %s\\n\", double_it(21), fr ? \"fr\" : \"cap\");\n    send 0;\n}"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Szmelc-Languages"
+ },
+ {
+  "slug": "linguist",
+  "name": "linguist",
+  "f": "web fun",
+  "line": "Ruby · fork",
+  "tags": [
+   "Ruby",
+   "GitHub Linguist",
+   "Fork"
+  ],
+  "en": "Our edition of GitHub's language detector. It also recognises Vibe-C, Szajs Script, Szmelc.inc, Markdebil, Machen and R3000.",
+  "pl": "Nasza edycja detektora języków GitHuba. Rozpoznaje też Vibe-C, Szajs Script, Szmelc.inc, Markdebil, Machen i R3000.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/linguist",
+    "out": "Cloning into 'linguist'...\n$ cd linguist && ls\nAGENTS.md        Dockerfile  README.md  docs                     go.work       samples  tools\nBrewfile         Gemfile     Rakefile   ext                      grammars.yml  script   vendor\nCONTRIBUTING.md  LICENSE     bin        github-linguist.gemspec  lib           test\n$ git log -1 --format='%h  %ad  %s' --date=short\nd5ebb78  2026-11-26  Merge pull request #1 from Szmelc-INC/szmelc-languages\n$ less README.md\n# Linguist\n\nThis library is used on GitHub.com to detect blob languages, ignore binary or vendored files, s…\n\n## Documentation\n\n- How Linguist works\n- Change Linguist's behaviour with overrides\n- Troubleshooting\n- Contributing guidelines\n\n## Installation\n\nInstall the gem:"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/linguist"
+ },
+ {
+  "slug": "deployments",
+  "name": "Deployments",
+  "site": "https://szmelc-inc.github.io/Deployments/",
+  "f": "web",
+  "line": "HTML · WebUI doctrine",
+  "tags": [
+   "Doctrine",
+   "Templates",
+   "Weekly audit"
+  ],
+  "en": "The Szmelc WebUI doctrine: one locked core, a few flavor knobs per project, and an audit of every public Szmelc page.",
+  "pl": "Doktryna szmelcowego WebUI: jeden zamknięty rdzeń, kilka pokręteł na projekt i audyt każdej publicznej strony Szmelcu.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Deployments",
+    "out": "Cloning into 'Deployments'...\n$ cd Deployments && ls\nAGENTS.md  AUDIT.md  DOCTRINE.md  LICENSE  README.md  RULES  audit  site  templates  tools\n$ git log -1 --format='%h  %ad  %s' --date=short\n0f03bef  2026-12-27  Merge pull request #3 from Szmelc-INC/chore/meta-tags-og-2026-12-27\n$ less README.md\n# Deployments\n\n**The Szmelc WebUI doctrine: one locked core, a few per-project flavor knobs, and a weekly audi…\n\nIt is built on CONVENTIONS.md and adds what that repo does not cover: scopes, flavors, archetyp…\n\n```sh\n# start a new project UI from the starter and the Pages workflow\ncurl -fsSL https://szmelc-inc.github.io/Deployments/templates/starter.html -o site/index.html\ncurl -fsSL https://szmelc-inc.github.io/Deployments/templates/pages.yml --create-dirs -o .githu…\n```\n\n## Start here\n"
+   },
+   {
+    "img": "assets/projects/deployments-1.webp",
+    "alt": "Deployments site, doctrine tab"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Deployments"
+ },
+ {
+  "slug": "landing",
+  "name": "Szmelc-INC.github.io",
+  "site": "https://szmelc-inc.github.io/",
+  "f": "web",
+  "line": "HTML + JS · this page",
+  "tags": [
+   "Vanilla JS",
+   "Zero dependencies",
+   "EN / PL"
+  ],
+  "en": "The page you are looking at. Vanilla JS, no dependencies, two languages, six palettes, and an eye with a combination lock.",
+  "pl": "Strona, na którą patrzysz. Czysty JS bez zależności, dwa języki, sześć palet i oko z zamkiem szyfrowym.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Szmelc-INC.github.io",
+    "out": "Cloning into 'Szmelc-INC.github.io'...\n$ cd Szmelc-INC.github.io && ls\nLICENSE    app.js                assets          favicon.svg  locales       pl   styles.css\nREADME.md  apple-touch-icon.png  favicon-32.png  index.html   og-image.png  src  tools\n$ git log -1 --format='%h  %ad  %s' --date=short\n1613837  2026-12-27  Merge pull request #17 from Szmelc-INC/fix/infinity-combo\n$ less README.md\n# szmelc-inc.github.io\n\nSingle-viewport landing page of **Szmelc.INC** — independent, open-source, no-bloat technology.\n\nSeven sections, one screen: **Szmelc · Sernik · Projects · Systems · Discord · About · Support*…\nEach tab has its own layout; a square ink block glides under the selected tab and panels enter …\ndirection-aware, staggered reveal. Terminal / CONVENTIONS.md look: monospace only, hard edges, …\nno rounded corners, no blur, no gradients.\n\n## Locales\n\n| Path     | Language | `lang`  | Canonical                          |\n| -------- | -------- | ------- | ---------------------------------- |\n| `/`      | English  | `en`    | `https://szmelc-inc.github.io/`    |"
+   },
+   {
+    "img": "assets/projects/landing-1.webp",
+    "alt": "Szmelc.INC landing page"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Szmelc-INC.github.io"
+ },
+ {
+  "slug": "trash",
+  "name": "Trash-Upload",
+  "f": "web",
+  "line": "JS + HTML · file drop",
+  "tags": [
+   "Node.js",
+   "Docker",
+   "curl"
+  ],
+  "en": "Throw a file at it with curl or the browser and get a temporary link back. Links work once or for 24 hours. Inspired by bashupload.",
+  "pl": "Rzucasz plikiem przez curl albo przeglądarkę i dostajesz tymczasowy link, jednorazowy albo na 24 godziny. Inspirowane bashuploadem.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Trash-Upload",
+    "out": "Cloning into 'Trash-Upload'...\n$ cd Trash-Upload && ls\nDockerfile  LICENSE  README.md  index.html  package.json  server.mjs  setup.sh  ssl\n$ git log -1 --format='%h  %ad  %s' --date=short\n7e326a6  2025-10-26  Merge pull request #1 from Szmelc-INC/codex/improve-command-syntax-to-matc…\n$ less README.md\n# Trash-Upload\n### > Temporary file upload service (inspired by bashupload.com)\n\n## Quick Setup w Docker:\n```bash\ngit clone https://github.com/GNU-Szmelc/Trash-Upload && cd Trash-Upload && bash setup.sh\n```\n\n## Usage:\n### === Client ===\n> Upload file (single use only)\n```bash\ncurl -T /path/to/your/file https://server-ip/\n```"
+   },
+   {
+    "img": "assets/projects/trash-1.webp",
+    "alt": "Trash Upload logo",
+    "fit": true
+   },
+   {
+    "img": "assets/projects/trash-2.webp",
+    "alt": "Trash Upload page"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Trash-Upload"
+ },
+ {
+  "slug": "gohz",
+  "name": "GoHz",
+  "f": "cli",
+  "line": "Go · audio",
+  "tags": [
+   "Go",
+   "ffmpeg",
+   "Stems",
+   "LUFS"
+  ],
+  "en": "Audio analysis from the terminal: loudness, spectrum, silences and track-to-track comparison, plus a splitter for bass, drums, music and vocals.",
+  "pl": "Analiza dźwięku z terminala: głośność, widmo, cisza i porównywanie utworów, do tego rozdzielanie na bas, perkusję, muzykę i wokal.",
+  "media": [
+   {
+    "term": "analize --help",
+    "out": "analit — overkill audio analysis\n\nUsage:\n  analit full <input> [flags]\n  analit compare <inputA> <inputB> [flags]\n\n  -astats-window float\n        astats window sec (0=overall)\n  -aubio string\n        path to aubio (tempo/key/pitch/onset) (default \"aubio\")\n  -bands string\n        bands Hz: \"20-60,60-120,...\" (default \"20-60,60-120,120-250,250-500,500-2000,2000-5000,…\n  -bpm-engine string\n        bpm engine: aubio|none (default \"none\")\n  -ffmpeg string\n        path to ffmpeg (default \"ffmpeg\")\n  -ffprobe string\n        path to ffprobe (default \"ffprobe\")\n  -no-bands\n        disable band loudness\n  -no-ebur128\n        disable LUFS ebur128/true peak\n  -o string\n        output path (default \"out.log\")\n  -report string\n        report: txt|json|md (default \"txt\")\n  -silence-threshold float\n        silence threshold dBFS (default -45)\n  -split-on-silence float\n        split input on silence >= seconds (0=off)\n  -trim-ends float\n        trim this many seconds from start/end of segments"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/GoHz"
+ },
+ {
+  "slug": "ocr",
+  "name": "OCR",
+  "f": "cli",
+  "line": "Go · screen to text",
+  "tags": [
+   "Go",
+   "Tesseract",
+   "scrot"
+  ],
+  "en": "Select a piece of the screen, get the text. Optical character recognition in Go, on top of Tesseract.",
+  "pl": "Zaznaczasz kawałek ekranu i masz tekst. Rozpoznawanie znaków w Go na bazie Tesseracta.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/OCR",
+    "out": "Cloning into 'OCR'...\n$ cd OCR && ls\nLICENSE  README.md  main.go  packaging\n$ git log -1 --format='%h  %ad  %s' --date=short\nb3dc236  2026-12-20  Merge pull request #2 from Szmelc-INC/packaging/arch-layout\n$ less README.md\n# OCR\n> ### Optical Character Recognition in Go\n\n# Building\n> Install required dependencies\n```golang scrot tesseract-ocr tesseract-ocr-eng``` \\\n> And make sure you'r go installation is on $PATH, eg do `export PATH=$PATH:/usr/local/go/bin`\n\n> Run this script to make it quick and easy!\n```bash\ngit clone https://github.com/Szmelc-INC/OCR/ && cd OCR\n\n# Compiling binary\ngo mod init ocr"
+   },
+   {
+    "img": "assets/projects/ocr-1.webp",
+    "alt": "OCR banner"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/OCR"
+ },
+ {
+  "slug": "scrapers",
+  "name": "Scrapers",
+  "f": "cli web",
+  "line": "Shell · scrapers",
+  "tags": [
+   "Shell",
+   "Pinterest",
+   "Suno",
+   "News"
+  ],
+  "en": "Grab-it-all scripts straight from the shell: Pinterest boards, Suno songs, whole-site mirrors and LessBS, a news reader with less bullshit.",
+  "pl": "Skrypty typu „bierz wszystko\" prosto z powłoki: tablice z Pinteresta, utwory z Suno, kopie całych stron i LessBS, czyli wiadomości z mniejszą ilością bullshitu.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Scrapers",
+    "out": "Cloning into 'Scrapers'...\n$ cd Scrapers && ls\nLICENSE  README.md  lessbs  omniscrape  pinterest-scraper  suno-scrapers\n$ git log -1 --format='%h  %ad  %s' --date=short\n280f977  2026-12-25  Merge pull request #1 from Szmelc-INC/merge-sources\n$ less README.md\n# Scrapers\n\nGrab-it-all scripts: media, music, mirrors and news, straight from the shell.\n\nEach project lives in its own directory with its original README and full git history (merged w…\n\n| Directory | What it is | Merged from |\n|---|---|---|\n| `pinterest-scraper/` | Pinterest board and media downloader | `Szmelc-INC/Pinterest-Scraper` …\n| `suno-scrapers/` | Suno song downloader | `Szmelc-INC/Suno-Scrapers` (archived) |\n| `omniscrape/` | General web scraper and site mirror | `Szmelc-INC/OmniScrape` (archived) |\n| `lessbs/` | Less Bullshit News: news reader and digest in the CLI and Markdown | `Szmelc-INC/…\n\n## License"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Scrapers"
+ },
+ {
+  "slug": "streampipes",
+  "name": "StreamPipes",
+  "f": "cli fun sys",
+  "line": "C · virtual /dev",
+  "tags": [
+   "C",
+   "/dev/szmelc",
+   "LLM pipe"
+  ],
+  "en": "Pseudo-devices in the spirit of /dev/null: read system vitals, replay your terminal, or write a question to /dev/szmelc/gpt and read the answer back.",
+  "pl": "Pseudourządzenia w duchu /dev/null: odczytasz parametry systemu, odtworzysz swój terminal albo wpiszesz pytanie do /dev/szmelc/gpt i odczytasz odpowiedź.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/StreamPipes",
+    "out": "Cloning into 'StreamPipes'...\n$ cd StreamPipes && ls\nLICENSE   README.md    flake.nix  packaging  shortlog\nMakefile  asciibuffer  gpt        setup.sh   syspeek\n$ git log -1 --format='%h  %ad  %s' --date=short\n59b78a3  2026-12-20  Merge pull request #5 from Szmelc-INC/packaging/arch-layout\n$ less README.md\n# StreamPipes\n\nA collection of user-space pseudo device files (`/dev/szmelc/*`) that simulate real-time stream…\n\n> Blurs the line between `/dev/null`-tier trash and cutting-edge terminal wizardry. Built for m…\n\n## Quick Start (Arch Linux)\n\n```sh\ngit clone https://github.com/szmelc/StreamPipes.git && cd StreamPipes\nmake                         # build all binaries\nsudo make install            # install to /usr/local/bin\n# or build and install via pacman\nmakepkg -si"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/StreamPipes"
+ },
+ {
+  "slug": "injectty",
+  "name": "InjecTTY",
+  "f": "cli security",
+  "line": "C · TTY",
+  "tags": [
+   "C",
+   "TIOCSTI",
+   "Terminals"
+  ],
+  "en": "A small C tool that types a command into another terminal through TIOCSTI. A practical lesson on why that ioctl is disabled today.",
+  "pl": "Małe narzędzie w C, które wpisuje komendę do innego terminala przez TIOCSTI. Praktyczna lekcja, dlaczego ten ioctl jest dziś wyłączany.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/InjecTTY",
+    "out": "Cloning into 'InjecTTY'...\n$ cd InjecTTY && ls\nLICENSE  README.md  flake.nix  injectty.c  packaging\n$ git log -1 --format='%h  %ad  %s' --date=short\ne47c633  2026-12-20  Merge pull request #1 from Szmelc-INC/packaging/arch-layout\n$ less README.md\n# InjecTTY\nSimple C binary to inject commands over tty. (TIOCSTI based)"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/InjecTTY"
+ },
+ {
+  "slug": "basharmor",
+  "name": "BashArmor",
+  "f": "cli security",
+  "line": "PHP + Shell · obfuscation",
+  "tags": [
+   "PHP",
+   "Bash",
+   "Obfuscation"
+  ],
+  "en": "An improved fork of Blind-Bash: turns a shell script into an obfuscated one that still runs. Faster, simpler, and it can loop a single file.",
+  "pl": "Ulepszony fork Blind-Bash: zamienia skrypt powłoki w zaciemniony, który dalej działa. Szybszy, prostszy i umie przepuścić jeden plik w pętli.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/BashArmor",
+    "out": "Cloning into 'BashArmor'...\n$ cd BashArmor && ls\nLICENSE  README.md  exec.php  exec.sh  flake.nix  packaging\n$ git log -1 --format='%h  %ad  %s' --date=short\n3b39dfd  2026-12-25  Merge pull request #2 from Szmelc-INC/ap/T-0093-handle\n$ less README.md\n# Bash/Armor ~ BlindBash fork\n\n## Improved performance and structure\n> [By $X] / [Szmelc GNU]\n\n### Usage\n> Run `bash exec.sh` for better experience\n> Script limitation is 80.6kb size for some reason.\n\n# Misc\n> Changes compared to original:\n> Can process single file in a loop\n> `.bin` instead of `bin`\n> `in` & `out` dirs removed entirely"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/BashArmor"
+ },
+ {
+  "slug": "venom",
+  "name": "Venom",
+  "f": "cli",
+  "line": "Shell · Python venv",
+  "tags": [
+   "Python",
+   "venv",
+   "Shell"
+  ],
+  "en": "One global Python environment for the whole system. Type venom and you are in it; pip works without sudo.",
+  "pl": "Jedno globalne środowisko Pythona dla całego systemu. Wpisujesz venom i już w nim jesteś, a pip działa bez sudo.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Venom",
+    "out": "Cloning into 'Venom'...\n$ cd Venom && ls\nLICENSE  README.md  venv.sh\n$ git log -1 --format='%h  %ad  %s' --date=short\na8be710  2026-09-19  Update README to reflect version 2.1\n$ less README.md\n# Venom v2.1\n## Python Virtual Environment Manager\n### A global venv for your entire system\n\nVenom is a lightweight shell script that creates and manages a **single global Python virtual e…\n\n---\n\n## Features\n\n- **Global environment:** Uses one shared virtual environment at `/usr/local/venv/default`.\n- **Automatic bootstrap:** Creates the directory and initializes the venv during the first run.\n- **Proper permissions:** Recursively sets ownership so `pip` works without `sudo`.\n- **Custom prompt:** Starts a new Bash session with a styled Venom prompt."
+   },
+   {
+    "img": "assets/projects/venom-1.webp",
+    "alt": "Venom logo",
+    "fit": true
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Venom"
+ },
+ {
+  "slug": "pkmax",
+  "name": "PackerMax",
+  "f": "cli",
+  "line": "Shell · archives",
+  "tags": [
+   "Shell",
+   "zip",
+   "tar",
+   "Split"
+  ],
+  "en": "Compress, split and extract archives with one short command. Handy when a site takes 10 MB at a time.",
+  "pl": "Kompresuje, dzieli i rozpakowuje archiwa jedną krótką komendą. Przydaje się, gdy strona przyjmuje po 10 MB naraz.",
+  "media": [
+   {
+    "term": "pkmax --help",
+    "out": "PackerMax: compress, split and extract archives\n\nUsage: pkmax [FORMAT] [OPTIONS]\n\nPacks the current directory into .packed/ (hidden files at its top level are skipped).\nWithout arguments it prints this help and touches nothing.\n\nFormats:\n  zip                    password-protected unless --no-password (default format)\n  tar.gz tar.xz tar.bz2  never password-protected\n\nOptions:\n  --password=PASSWORD  ZIP password (default: siusiak)\n  --no-password        create the ZIP without a password\n  --split=SIZE         split the archive into parts, e.g. --split=10mb\n  --extract            join and extract the split archive from .packed/\n  --bashupload         upload the packed files to bashupload.com\n  -h, --help           show this help\n\nExamples:\n  pkmax zip              pack the current directory as .packed/dir.zip\n  pkmax tar.xz --split=100mb\n  pkmax --extract"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/PackerMax"
+ },
+ {
+  "slug": "silver",
+  "name": "Silver-ZSH",
+  "f": "cli",
+  "line": "Shell · zsh",
+  "tags": [
+   "zsh",
+   "zoxide",
+   "fzf",
+   "Prompts"
+  ],
+  "en": "Sernik's personal zsh scripts, prompts and extras, together with the Shell Integration Bible that Modern-Shell grew from.",
+  "pl": "Prywatne skrypty, prompty i dodatki Sernika do zsh, razem z Shell Integration Bible, z której wyrósł Modern-Shell.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Silver-ZSH",
+    "out": "Cloning into 'Silver-ZSH'...\n$ cd Silver-ZSH && ls\nLICENSE    SHELL-INTEGRATION-BIBLE.md  config     packaging\nREADME.md  betterrc.rc                 flake.nix  setup-silver-zsh\n$ git log -1 --format='%h  %ad  %s' --date=short\n1e0293e  2026-12-25  Merge pull request #2 from Szmelc-INC/ap/T-0093-handle\n$ less README.md\n### **┏ Scripts, configs and extras for ZSH ┓**\n\n---\n# Dependencies:\n**Ubuntu / Debian:** `sudo apt install zsh zoxide git fzf` \\\n**Arch:** `sudo pacman -S zsh zoxide git fzf` \\\n**Alpine:** `sudo apk add zsh git && sudo apk add cargo && cargo install zoxide fzf` \\\n**RedHat:** `sudo yum install zsh git && sudo yum install rust cargo && cargo install zoxide fz…\n**Fedora:** `sudo dnf install zsh zoxide git fzf`\n\n---\n\n# Configs:\n> **Minimal** (Entropy v9) \\"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Silver-ZSH"
+ },
+ {
+  "slug": "zrc",
+  "name": "ZRC",
+  "f": "cli",
+  "line": "Shell · run commands",
+  "tags": [
+   "zsh",
+   "Modules"
+  ],
+  "en": "A shelf of useful .zshrc modules: better less, one command for every archive, silent nohup, recent files and more. Take what you need.",
+  "pl": "Półka z przydatnymi modułami do .zshrc: lepszy less, jedna komenda na każde archiwum, cichy nohup, ostatnie pliki i inne. Bierzesz, co potrzebujesz.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/ZRC",
+    "out": "Cloning into 'ZRC'...\n$ cd ZRC && ls\nCONTRIBUTE.md  LICENSE  README.md  modules  testrc\n$ git log -1 --format='%h  %ad  %s' --date=short\nd1ee148  2026-11-17  Add MIT license\n$ less README.md\n---\n\n ⚙️ Modules Showcase ⚙️\n\n  [Click to Expand]\n\n| Module | Description |\n|--------|-------------|\n| **Better Less** `modules/better-less.zsh` | Enhanced wrappers around `less` with color-preser…\n| **List Recent Files** `modules/list-recent-files.zsh` | Trimmed, color-safe view of recently …\n| **Extract Archives** `modules/extract-archives.zsh` | One command to unpack many common archi…\n| **Silent nohup** `modules/silent-nohup.zsh` | Background commands without generating `nohup.o…\n| **SSH Destination** `modules/ssh-destinations.zsh` | Export a reusable remote target for `ssh…\n| **Current Shell RC** `modules/current-shell-rc.zsh` | Detect the active shell and expose its …"
+   },
+   {
+    "img": "assets/projects/zrc-1.webp",
+    "alt": ".zshrc animated logo"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/ZRC"
+ },
+ {
+  "slug": "tmuxcnc",
+  "name": "Tmux-CnC",
+  "f": "cli",
+  "line": "Shell · tmux",
+  "tags": [
+   "tmux",
+   "Shell",
+   "Aliases"
+  ],
+  "en": "Command and control for tmux: stop, pause, split and resize panes by ID, with short aliases instead of chords.",
+  "pl": "Dowodzenie tmuxem: zatrzymujesz, pauzujesz, dzielisz i skalujesz panele po ID, krótkimi aliasami zamiast akordów na klawiaturze.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Tmux-CnC",
+    "out": "Cloning into 'Tmux-CnC'...\n$ cd Tmux-CnC && ls\nLICENSE  README.md  demo.sh  flake.nix  packaging  tmuxcnc.sh\n$ git log -1 --format='%h  %ad  %s' --date=short\n998c2af  2026-12-25  Merge pull request #2 from Szmelc-INC/ap/T-0093-handle\n$ less README.md\n# Tmux-CnC\n\nCommand &amp; Control interface for tmux. \\\nHas few handy aliases to make using tmux easier\n\n### Available aliases\n- `stop ID` - Stop currently running process [Ctrl + C]\n- `terminate ID` - Terminate currently running process [Ctrl + Z]\n- `pause ID` - Pause process [Ctrl + S]\n- `unpause ID` - Unpause process [Ctrl + Q]\n- `res up|down|left|right [size]` - Resize current pane\n- `split ID h/v [Percent]` - Split pane\n- `close ID` - Close pane\n- `focus ID` - Focus on a pane"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Tmux-CnC"
+ },
+ {
+  "slug": "fsc",
+  "name": "Final-Szmelc-Commander",
+  "f": "cli fun",
+  "line": "Shell · commander",
+  "tags": [
+   "Shell",
+   "Loader",
+   "System info"
+  ],
+  "en": "The final szmelc commander of all szmelc commanders. It checks who you are and what you run, then loads the rest.",
+  "pl": "Ostateczny szmelc commander szmelc commanderów. Sprawdza, kim jesteś i na czym siedzisz, a potem ładuje resztę.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Final-Szmelc-Commander",
+    "out": "Cloning into 'Final-Szmelc-Commander'...\n$ cd Final-Szmelc-Commander && ls\nLICENSE  README.md  info.sh  init.sh  szmelc\n$ git log -1 --format='%h  %ad  %s' --date=short\n6d4ae7f  2026-11-17  Add MIT license\n$ less README.md\n> # Final-Szmelc-Commander\n> ### Ostateczny szmelc commander szmelc commanderów!!!\n\n---\n\n> # Setup\n> ## Online installer\n> Szmelc.com (short-form)\n> ```sh\n> sh -c \"$(curl -fsSL https://szmelc.com/commander/)\"\n> ```\n> OG GitHub (long-form)\n> ```bash\n> sh -c \"$(curl -fsSL https://raw.githubusercontent.com/Szmelc-INC/Final-Szmelc-Commander/refs/…"
+   },
+   {
+    "img": "assets/projects/fsc-1.webp",
+    "alt": "Final Szmelc Commander loader",
+    "fit": true
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Final-Szmelc-Commander"
+ },
+ {
+  "slug": "etcher",
+  "name": "Szmelc-Etcher",
+  "f": "cli sys",
+  "line": "Shell · live USB",
+  "tags": [
+   "Shell",
+   "dialog",
+   "dd"
+  ],
+  "en": "Pick an ISO, pick a stick, confirm. A small dialog-based writer for bootable USB drives.",
+  "pl": "Wybierasz ISO, wybierasz pendrive, potwierdzasz. Mały program na dialog do robienia bootowalnych USB.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Szmelc-Etcher",
+    "out": "Cloning into 'Szmelc-Etcher'...\n$ cd Szmelc-Etcher && ls\nLICENSE  README.md  flake.nix  packaging  setch\n$ git log -1 --format='%h  %ad  %s' --date=short\n9cb6b07  2026-12-20  Merge pull request #1 from Szmelc-INC/packaging/arch-layout\n$ less README.md\n# Szmelc-Etcher\nSimple CLI utility for creating bootable Live USB systems\n### Setup:\n> Make sure you have `dialog` & `pv` installed on Your system.\n### Debian:\n```\nsudo apt install dialog pv\n```\n```\ncd {path to downloaded file} (usually $HOME/Downloads)\nchmod +x setch\nsudo cp setch /bin\n```\n### Usage:"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Szmelc-Etcher"
+ },
+ {
+  "slug": "wikiscripts",
+  "name": "WikiScripts",
+  "f": "cli web",
+  "line": "Shell · Wikipedia",
+  "tags": [
+   "Shell",
+   "Wikipedia",
+   "PDF"
+  ],
+  "en": "Wikipedia from the command line: random articles, article PDFs and file details.",
+  "pl": "Wikipedia z wiersza poleceń: losowe artykuły, artykuły w PDF i szczegóły plików.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/WikiScripts",
+    "out": "Cloning into 'WikiScripts'...\n$ cd WikiScripts && ls\nLICENSE    download-article-in-pdf.sh  flake.lock  packaging          random.sh\nREADME.md  file-details.sh             flake.nix   random-article.sh\n$ git log -1 --format='%h  %ad  %s' --date=short\nbce8ef0  2026-12-20  Merge pull request #3 from Szmelc-INC/packaging/arch-layout\n$ less README.md\n# WikiScripts\nScripts, scrappers, and other CLI tools for scripting Wikipedia.org\n\n## Install\n\n**Arch Linux** via SAUR:\n\n```sh\ncurl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash   # once: adds [saur] to pacman.co…\nsudo pacman -S wikiscripts\n```\n\n**Nix**:\n"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/WikiScripts"
+ },
+ {
+  "slug": "sernikjs",
+  "name": "Sernik.js",
+  "f": "web fun",
+  "line": "JavaScript · framework",
+  "tags": [
+   "JavaScript",
+   "Templates",
+   "JSON"
+  ],
+  "en": "A super duper framework: HTML templates, ${placeholders} and JSON files that fill them. Written by people of allegedly sober body and mind.",
+  "pl": "Super duper fajny framework: szablony HTML, ${templatki} i pliki JSON, które je wypełniają. Pisany przez ludzi rzekomo trzeźwych ciałem i umysłem.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Sernik.js",
+    "out": "Cloning into 'Sernik.js'...\n$ cd Sernik.js && ls\nLICENSE  README.md  engine.js  render.js\n$ git log -1 --format='%h  %ad  %s' --date=short\n6c25432  2026-11-17  Add MIT license\n$ less README.md\n# { Sernik.JS }\n### Super duper fajny framework xD\n***Ani troche upośledzony, a ludzie którzy go pisali totalnie byli trzeźwi ciałem i umysłem. ~ …\n\n---\n\n# \"Ale co to kurwa jest?\" - (spis treści + FAQ)\n\n## W Skład Sernik.JS wchodzi:\n---\n## { Sernik Engine }\n### **`render.js`**\n- Oryginalny sernikowy silnik do templatkowania strony, \\\n  zawiera takie bajery jak: `${templatki}`, \\"
+   },
+   {
+    "img": "assets/projects/sernikjs-1.webp",
+    "alt": "Sernik.js logo: a cheesecake",
+    "fit": true
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Sernik.js"
+ },
+ {
+  "slug": "zendocs",
+  "name": "Zen-Docs",
+  "f": "web",
+  "line": "Markdown · templates",
+  "tags": [
+   "Markdown",
+   "README",
+   "Templates"
+  ],
+  "en": "README templates and GitHub Markdown tricks: alerts, collapsibles, badges and layouts to copy.",
+  "pl": "Szablony README i sztuczki z Markdownem GitHuba: alerty, zwijane sekcje, odznaki i układy do skopiowania.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Szmelc-INC/Zen-Docs",
+    "out": "Cloning into 'Zen-Docs'...\n$ cd Zen-Docs && ls\nELEMENTS.md  EXTRAS.md  LICENSE  NEW.md  NEW2.md  NEW3.md  README.md\n$ git log -1 --format='%h  %ad  %s' --date=short\n359589a  2026-12-25  Merge pull request #1 from Szmelc-INC/ap/T-0093-handle\n$ less README.md\nProject Title\n\nProject description...\n    Desc 2...\n\n  >\n\n---\n\n> [!TIP]\n>> # Demo / Screenshots 🎬\n>>\n>> Demo / Scr title\n>>"
+   }
+  ],
+  "gh": "https://github.com/Szmelc-INC/Zen-Docs"
+ },
+ {
+  "slug": "szmelcinstall",
+  "name": "SzmelcInstall",
+  "f": "sys cli",
+  "line": "Python · installer",
+  "tags": [
+   "Python",
+   "archinstall",
+   "Textual"
+  ],
+  "en": "The Entropy Linux installer: a fork of archinstall with Entropy and Arch tweaks, install-from-ISO mode and a package conflict solver.",
+  "pl": "Instalator Entropy Linux: fork archinstall z tweakami Entropy i Archa, instalacją z ISO i rozwiązywaniem konfliktów paczek.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Entropy-Linux/szmelcinstall",
+    "out": "Cloning into 'szmelcinstall'...\n$ cd szmelcinstall && ls\nAI_POLICY.md     LICENSE    archinstall  pyproject.toml  stubs\nCONTRIBUTING.md  PKGBUILD   docs         renovate.json   test_tooling\nINFO.md          README.md  examples     schema.json     tests\n$ git log -1 --format='%h  %ad  %s' --date=short\n11def41  2026-12-16  Merge: CI only by dispatch [skip ci]\n$ less README.md\n# SzmelcInstall\n> ### *Archinstall fork for Entropy Linux*\n> ## Version: 13\n> Rebased onto upstream **archinstall 4.5** (Textual TUI).\n\n---\n\n# Screenshots\n> *Captured before the 4.4 Textual rewrite — the layout differs, the features do not.*\n>\n> ### **Main TUI layout**\n>\n>\n> ---"
+   },
+   {
+    "img": "assets/projects/szmelcinstall-2.webp",
+    "alt": "Package conflict solver"
+   },
+   {
+    "img": "assets/projects/szmelcinstall-1.webp",
+    "alt": "Entropy Linux Installer main menu",
+    "fit": true
+   }
+  ],
+  "gh": "https://github.com/Entropy-Linux/szmelcinstall"
+ },
+ {
+  "slug": "entropyiso",
+  "name": "Entropy ISO",
+  "f": "sys",
+  "line": "Shell · archiso",
+  "tags": [
+   "archiso",
+   "Calamares",
+   "Beta 1.3"
+  ],
+  "en": "The archiso profile that built Entropy Linux, Calamares branding included. Kept as history of a finished distro.",
+  "pl": "Profil archiso, z którego powstawał Entropy Linux, razem z oprawą Calamaresa. Pamiątka po zakończonym distro.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Entropy-Linux/Entropy-ISO-Prototype",
+    "out": "Cloning into 'Entropy-ISO-Prototype'...\n$ cd Entropy-ISO-Prototype && ls\nREADME.md  bootstrap_packages.x86_64  grub       packages.x86_64  profiledef.sh\nairootfs   efiboot                    machen.sh  pacman.conf      syslinux\n$ git log -1 --format='%h  %ad  %s' --date=short\n1569e74  2025-05-01  Update packages.x86_64\n$ less README.md\n# Entropy ISO Prototype\n> [01.05.2025]\n> [Beta v1.3]\n\n## Build Tools:\n```bash\nmachen.sh - Main\n.build-scripts\n├── buildfs.sh - Build FS\n├── build-repo.sh - Build Repo\n├── build.sh - Build Iso\n├── clean.sh - Clean out, work, vmdrive\n└── test.sh - Test iso\n```"
+   },
+   {
+    "img": "assets/projects/entropyiso-1.webp",
+    "alt": "Installer slide 1"
+   },
+   {
+    "img": "assets/projects/entropyiso-2.webp",
+    "alt": "Installer slide 2"
+   }
+  ],
+  "gh": "https://github.com/Entropy-Linux/Entropy-ISO-Prototype"
+ },
+ {
+  "slug": "recovery",
+  "name": "Archtropy Recovery",
+  "f": "sys",
+  "line": "Shell · rescue ISO",
+  "tags": [
+   "archiso",
+   "Rescue",
+   "GRUB"
+  ],
+  "en": "A prototype rescue ISO for Arch and Entropy systems, built with archiso.",
+  "pl": "Prototyp ratunkowego ISO dla Archa i Entropy, zbudowany na archiso.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Entropy-Linux/archtropy-recovery-iso-prototype",
+    "out": "Cloning into 'archtropy-recovery-iso-prototype'...\n$ cd archtropy-recovery-iso-prototype && ls\nLICENSE    airootfs                   build.sh  efiboot  packages.x86_64  profiledef.sh\nREADME.md  bootstrap_packages.x86_64  clean.sh  grub     pacman.conf      syslinux\n$ git log -1 --format='%h  %ad  %s' --date=short\nc05798d  2025-04-30  polkit no passwd\n$ less README.md\n# archtropy-recovery-iso-prototype"
+   }
+  ],
+  "gh": "https://github.com/Entropy-Linux/archtropy-recovery-iso-prototype"
+ },
+ {
+  "slug": "esm",
+  "name": "Entropy-Setup-Manager",
+  "f": "sys cli",
+  "line": "Shell · setup scripts",
+  "tags": [
+   "Shell",
+   "dialog",
+   "JSON"
+  ],
+  "en": "Tick the setup scripts you want in a dialog menu and it runs them. Scripts are listed in plain JSON.",
+  "pl": "Zaznaczasz w menu skrypty instalacyjne, które chcesz, a on je odpala. Lista skryptów to zwykły JSON.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Entropy-Linux/Entropy-Setup-Manager",
+    "out": "Cloning into 'Entropy-Setup-Manager'...\n$ cd Entropy-Setup-Manager && ls\nLICENSE  README.md  data  esm.sh  scripts  setup.sh\n$ git log -1 --format='%h  %ad  %s' --date=short\nacfbc30  2025-03-01  Update README.md\n$ less README.md\n# Entropy Setup Manager\n> Simple CLI manager script for setup scripts in Entropy Linux\n\n### Screenshots & Demo\n\n---\n\n## Setup\n> Run `setup.sh` for quick install, or execute:\n```bash\nsudo sh -c 'curl -fsSL https://raw.githubusercontent.com/Entropy-Linux/Entropy-Setup-Manager/re…\n```\n\n---"
+   },
+   {
+    "img": "assets/projects/esm-1.webp",
+    "alt": "Script picker",
+    "fit": true
+   }
+  ],
+  "gh": "https://github.com/Entropy-Linux/Entropy-Setup-Manager"
+ },
+ {
+  "slug": "wtfaur",
+  "name": "WTF-AUR",
+  "f": "sys fun",
+  "line": "Shell · shitpost packages",
+  "tags": [
+   "pacman",
+   "PKGBUILD",
+   "Do not install"
+  ],
+  "en": "Shitpost packages for pacman: free-df reclaims space by deleting random files, annoying-popups does what it says. 0% safe, 100% fun.",
+  "pl": "Shitpostowe paczki dla pacmana: free-df odzyskuje miejsce, kasując losowe pliki, annoying-popups robi to, co w nazwie. 0% bezpieczeństwa, 100% zabawy.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/Entropy-Linux/WTF-AUR",
+    "out": "Cloning into 'WTF-AUR'...\n$ cd WTF-AUR && ls\nREADME.md        beep-boop  loosing-my-sans  terapixel\nannoying-popups  free-df    raw-random       wallpicsum\n$ git log -1 --format='%h  %ad  %s' --date=short\n9b99061  2025-05-04  Update PKGBUILD\n$ less README.md\n# WTF-AUR\n> Shitpost packages for [szmelc-wtf] repo for pacman.\n\n---"
+   },
+   {
+    "img": "assets/projects/wtfaur-1.webp",
+    "alt": "Szmelc-WTF warning poster",
+    "fit": true
+   }
+  ],
+  "gh": "https://github.com/Entropy-Linux/WTF-AUR"
+ },
+ {
+  "slug": "jsmacros",
+  "name": "JsMacros Examples",
+  "f": "fun",
+  "line": "JavaScript · Minecraft",
+  "tags": [
+   "JsMacros",
+   "Meteor Client",
+   "HUD"
+  ],
+  "en": "A pack of ready macros for JsMacros and Meteor Client: HUDs, chat listeners, crafting helpers, sign scanner and a creeper shield.",
+  "pl": "Paczka gotowych makr do JsMacros i Meteor Client: HUD-y, nasłuch czatu, pomoce do craftingu, skaner tabliczek i tarcza na creepery.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/BlockGame-Stuff/JsMacros_Examples",
+    "out": "Cloning into 'JsMacros_Examples'...\n$ cd JsMacros_Examples && ls\nLICENSE  README.md  macros\n$ git log -1 --format='%h  %ad  %s' --date=short\n62afdbf  2026-07-21  Update README.md\n$ less README.md\n# JsMacros Examples\n\nJsMacros Discord Server\n\n**JSForDummies2** / **JsMacros Examples** — a chaotic but plentiful collection of ready-to-use …\n\nThese are \"out of the box\" examples covering:\n- Custom HUDs & Draw2D/Draw3D overlays\n- Event listeners (chat, death, dimension change, sounds, entity load, etc.)\n- Inventory & crafting automation\n- Player movement / input recording & replay\n- Remote control via chat\n- Ray tracing, ESP, sign scanning\n- Utility snippets and templates"
+   }
+  ],
+  "gh": "https://github.com/BlockGame-Stuff/JsMacros_Examples"
+ },
+ {
+  "slug": "bgmacros",
+  "name": "Macros",
+  "f": "fun",
+  "line": "Python · Minecraft",
+  "tags": [
+   "JsMacros",
+   "Jython",
+   "Shell"
+  ],
+  "en": "Jython macros for JsMacros that run shell commands from inside Minecraft. Yes, including a video player.",
+  "pl": "Makra w Jythonie do JsMacros, które odpalają komendy powłoki z wnętrza Minecrafta. Tak, odtwarzacz wideo też.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/BlockGame-Stuff/Macros",
+    "out": "Cloning into 'Macros'...\n$ cd Macros && ls\nREADME.md  run_shell.jython.py\n$ git log -1 --format='%h  %ad  %s' --date=short\nf58ec07  2023-03-13  Update run_shell.jython.py\n$ less README.md\n# Macros\nMacros for JsMacros mod. (.minecraft/config/jsMacros/Macros)"
+   }
+  ],
+  "gh": "https://github.com/BlockGame-Stuff/Macros"
+ },
+ {
+  "slug": "assembler",
+  "name": "Assembler",
+  "f": "cli fun",
+  "line": "Shell · Minecraft client",
+  "tags": [
+   "Shell",
+   "PowerShell",
+   "Git"
+  ],
+  "en": "Puts a Minecraft client together with one script: clones mods and configs and drops them into .minecraft. Linux and Windows.",
+  "pl": "Składa klienta Minecrafta jednym skryptem: klonuje mody i configi i wrzuca je do .minecraft. Linux i Windows.",
+  "media": [
+   {
+    "term": "git clone --depth 1 https://github.com/BlockGame-Stuff/Assembler",
+    "out": "Cloning into 'Assembler'...\n$ cd Assembler && ls\nREADME.md  assembler1.sh  auto.ps1  auto.sh\n$ git log -1 --format='%h  %ad  %s' --date=short\n6cca809  2023-03-13  Update README.md\n$ less README.md\n# Assembler\n## Bash script uses Git package\nClient assembly scripts\n\n- Create new instance [1.19.3]\n- Import shell script or open Terminal inside `.minecraft` folder\n- Execute script or run command (Windows takes longer to process so give it a minute)\n\n# Bash [Linux] (auto.sh)\n\n- Open terminal inside `.minecraft` and run:\n\n`wget https://raw.githubusercontent.com/Chimera-INC/Assembler/main/auto.sh && bash auto.sh`\n"
+   }
+  ],
+  "gh": "https://github.com/BlockGame-Stuff/Assembler"
  }
 ]

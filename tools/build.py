@@ -21,6 +21,7 @@ LOCALES = ROOT / "locales"
 OUT = ROOT
 
 I18N_RE = re.compile(r"\{\{([a-zA-Z0-9_.-]+)\}\}")
+PAGE_SIZE = 24  # projects per index page, same as PAGE in app.js
 INLINE_LINKS = {"MUH": ("wiki.muh", "sernik.muh")}
 TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR", "DATA_SYMBOLS", "PROJECTS_INDEX", "DATA_PROJECTS", "DATA_GHSTATS", "DATA_DONATE"}
 
@@ -65,19 +66,29 @@ def symbols_json(locale: str) -> str:
 
 
 def load_projects() -> list[dict]:
-    return json.loads((SRC / "projects.json").read_text(encoding="utf-8"))
+    projects = json.loads((SRC / "projects.json").read_text(encoding="utf-8"))
+    for p in projects:
+        for m in p["media"]:
+            if "img" in m and not (ROOT / m["img"]).is_file():
+                raise FileNotFoundError(f"{p['slug']}: {m['img']}")
+    return projects
 
 
 def projects_json(locale: str) -> str:
     keep = ("slug", "name", "line", "tags", "gh", "site", "f", "media")
-    return safe_json([{**{k: p[k] for k in keep if k in p}, "desc": p[locale]} for p in load_projects()])
+    base = "" if locale == "en" else "../"  # same as {{LANG_DIR}}
+    projects = load_projects()
+    for m in (m for p in projects for m in p["media"] if "img" in m):
+        m["img"] = base + m["img"]
+    return safe_json([{**{k: p[k] for k in keep if k in p}, "desc": p[locale]} for p in projects])
 
 
 def projects_index(locale: str) -> str:
     rows = []
     for i, p in enumerate(load_projects()):
+        off = ' class="off"' if i >= PAGE_SIZE else ""
         rows.append(
-            f'<li data-program="{html.escape(p["f"])}"><button type="button" class="pj" data-pick="{i}" aria-controls="car">'
+            f'<li data-program="{html.escape(p["f"])}"{off}><button type="button" class="pj" data-pick="{i}" aria-controls="car">'
             f'<span class="ix">{i + 1:02d}</span><span class="nm"><b>{html.escape(p["name"])}</b>'
             f'<small>{html.escape(p["line"])}</small></span><span class="arr" aria-hidden="true">›</span></button></li>'
         )

@@ -589,17 +589,46 @@
     c.textContent = String(f === "all" ? rows.length : rows.filter((r) => r.dataset.program.split(" ").includes(f)).length);
   });
 
+  /* index pages: 24 projects each (PAGE_SIZE in tools/build.py) */
+  const PAGE = 24;
+  const pg = $("[data-pg]");
+  let page = 0;
+  const shownRows = () => rows.filter((r) => !r.hidden);
+  function setPage(n, force) {
+    const list = shownRows(), pages = Math.max(1, Math.ceil(list.length / PAGE));
+    const next = ((n % pages) + pages) % pages;
+    if (next === page && !force) return;
+    page = next;
+    let j = 0;
+    rows.forEach((r) => r.classList.remove("in"));
+    list.forEach((r, i) => {
+      const on = Math.floor(i / PAGE) === page;
+      r.classList.toggle("off", !on);
+      if (on) r.style.setProperty("--j", String(j++));
+    });
+    if (motionOn()) { void pg?.offsetWidth; list.forEach((r) => { if (!r.classList.contains("off")) r.classList.add("in"); }); }
+    const box = $("[data-pjx]"); if (box) box.scrollTop = 0;
+    if (!pg) return;
+    const two = (v) => String(v).padStart(2, "0"), from = page * PAGE;
+    $("[data-pg-range]", pg).textContent = list.length ? `${two(from + 1)}–${two(Math.min(from + PAGE, list.length))} / ${two(list.length)}` : "0";
+    $$("button", pg).forEach((b) => { b.disabled = pages < 2; });
+    $("[data-pg-dots]", pg).replaceChildren(...Array.from({ length: pages }, (_, i) => {
+      const d = document.createElement("i"); if (i === page) d.className = "on"; return d;
+    }));
+  }
+  if (pg) {
+    $("[data-pg-prev]", pg).addEventListener("click", () => { setPage(page - 1); buzz(6); sfx.whoosh(-1); });
+    $("[data-pg-next]", pg).addEventListener("click", () => { setPage(page + 1); buzz(6); sfx.whoosh(1); });
+    setPage(0, true);
+  }
+
   function applyFilter(f) {
     let shown = 0;
     rows.forEach((r) => {
-      const on = f === "all" || r.dataset.program.split(" ").includes(f);
-      r.hidden = !on;
-      r.classList.remove("in");
-      if (on) {
-        r.style.setProperty("--j", String(shown++));
-        if (motionOn()) { void r.offsetWidth; r.classList.add("in"); }
-      }
+      r.hidden = !(f === "all" || r.dataset.program.split(" ").includes(f));
+      if (!r.hidden) shown++;
     });
+    setPage(0, true);
     $$("button[data-filter]", filterBar).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
     if (empty) empty.hidden = shown > 0;
     if (fStatus) fStatus.textContent = `${shown} ${fStatus.dataset.label || ""}`;
@@ -611,7 +640,10 @@
   });
   $("[data-filter-clear]")?.addEventListener("click", () => applyFilter("all"));
 
-  /* ---------------- projects carousel: one project at a time, frames auto-advance ---------------- */
+  /* ---------------- projects carousel ----------------
+     Every project opens the same way: its recording starts at once under a title card, after 3 s the card
+     fades out and the gallery fades in, 3 s per image, then a swipe to the next. With no images the
+     recording simply plays on. Recordings get a full, uncovered replay after the gallery. */
   const car = $("[data-car]");
   if (car) {
     let P = [];
@@ -620,20 +652,25 @@
     const playBtn = $("[data-car-play]", car);
     const idxRows = $$("[data-pick]");
     const stars = {};
-    const TRANS = ["fade", "wipe", "slide", "scan"];
-    let cur = -1, fi = 0, frames = [], timer = 0, playing = true, hold = false, tcount = 0, typeTimer = 0;
+    const TITLE_MS = 3000, IMG_MS = 3000;
+    let cur = -1, fi = 0, frames = [], timer = 0, playing = true, hold = false, typeTimer = 0, titleTimer = 0, outTimer = 0;
     const visible = () => idxRows.filter((b) => !b.closest("li").hidden).map((b) => Number(b.dataset.pick));
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
+    const titleEl = (p) => {
+      const t = el("div", "car-title");
+      const owner = (p.gh.split("github.com/")[1] || "Szmelc-INC").split("/")[0];
+      t.append(el("span", "fr-k", owner + " /"), el("b", "fr-n", p.name), el("p", "fr-l", p.line), el("span", "fr-tri"));
+      return t;
+    };
+    const setTitle = (on) => {
+      clearTimeout(titleTimer);
+      stage.classList.toggle("titled", on);
+      if (on) titleTimer = setTimeout(() => stage.classList.remove("titled"), TITLE_MS);
+    };
     const frameEl = (p, m) => {
-      if (m.card) {
-        const f = el("div", "fr fr-card");
-        const owner = (p.gh.split("github.com/")[1] || "Szmelc-INC").split("/")[0];
-        f.append(el("span", "fr-k", owner + " /"), el("b", "fr-n", p.name), el("p", "fr-l", p.line), el("span", "fr-tri"));
-        return f;
-      }
       if (m.img) {
-        const f = el("div", "fr fr-img");
+        const f = el("div", "fr fr-img" + (m.fit ? " fit" : ""));
         const im = el("img"); im.alt = m.alt || p.name; im.decoding = "async"; im.dataset.src = m.img;
         f.append(im);
         return f;
@@ -647,7 +684,9 @@
       if (m.dvd) { const f = el("div", "fr fr-dvd"); const b = el("span", "dvd-box"); b.append(el("span", "dvd", "DVD")); f.append(b); return f; }
       return el("div", "fr");
     };
-    const durationOf = (m, f) => f && f.roll ? f.roll + 1800 : m.term ? 1400 + (m.term.length * 28) + (m.out || "").split("\n").length * 140 + 2600 : m.dvd ? 6000 : m.ascii ? 4200 : m.card ? 3000 : 4200;
+    const keyMs = (cmd) => Math.min(32, 900 / cmd.length);
+    const recMs = (m) => m.term ? 260 + m.term.length * (keyMs(m.term) + 4) + (m.out || "").split("\n").length * 110 + 2800 : m.dvd ? 6000 : 4500;
+    const durationOf = (f) => f.m.img ? f.roll || IMG_MS : f.intro && frames[1]?.m.img ? TITLE_MS : recMs(f.m) + (f.intro ? 1500 : 0);
 
     const typeTerm = (f) => {
       clearTimeout(typeTimer);
@@ -664,7 +703,7 @@
       f.append(head, document.createTextNode("\n"));
       let k = 0, j = 0;
       const typeCmd = () => {
-        if (k < cmd.length) { typed.data += cmd[k++]; typeTimer = setTimeout(typeCmd, 18 + Math.random() * 30); return; }
+        if (k < cmd.length) { typed.data += cmd[k++]; typeTimer = setTimeout(typeCmd, keyMs(cmd) * (0.5 + Math.random())); return; }
         $(".caret", head)?.remove();
         typeTimer = setTimeout(outLine, 260);
       };
@@ -679,43 +718,48 @@
       typeCmd();
     };
 
-    // Images fill the width; a tall one rolls slowly from top to bottom, like end credits.
+    // Images fill the width; a taller one pans from top to bottom while it is on.
     const rollImage = (f) => {
       const im = $("img", f.el);
       if (!im || !f.el.classList.contains("on")) return;
-      f.anim?.cancel();
-      const over = im.offsetHeight - f.el.clientHeight;
-      im.classList.toggle("short", over <= 0);
-      if (over > 8 && motionOn()) {
-        const ms = Math.min(12000, Math.max(4000, (over / 26) * 1000));
-        f.roll = ms + 1400;
-        f.anim = im.animate([{ transform: "translateY(0)" }, { transform: "translateY(0)", offset: 0.12 }, { transform: `translateY(${-over}px)`, offset: 0.92 }, { transform: `translateY(${-over}px)` }],
-          { duration: f.roll, easing: "linear", fill: "forwards" });
-      } else {
-        f.roll = 0;
+      f.anim?.cancel(); f.roll = 0;
+      if (!f.m.fit) {
+        const over = im.offsetHeight - f.el.clientHeight;
+        im.classList.toggle("short", over <= 0);
+        if (over > 8 && motionOn()) {
+          f.roll = Math.min(5000, IMG_MS + over * 3);
+          f.anim = im.animate([{ transform: "translateY(0)" }, { transform: "translateY(0)", offset: 0.2 }, { transform: `translateY(${-over}px)`, offset: 0.9 }, { transform: `translateY(${-over}px)` }],
+            { duration: f.roll, easing: "linear", fill: "forwards" });
+        }
       }
       if (frames[fi] === f) schedule();
     };
-    const showFrame = (k, animate = true) => {
-      clearTimeout(timer);
+    // how: "swipe" (default), "fade" (title card gives way to the gallery) or "cut"
+    const showFrame = (k, how = "swipe") => {
+      clearTimeout(timer); clearTimeout(typeTimer); clearTimeout(outTimer);
       if (!frames.length) return;
+      const old = frames[fi];
+      const back = k < fi;
       fi = (k + frames.length) % frames.length;
-      frames.forEach((f, n) => {
-        const on = n === fi;
-        f.el.classList.toggle("on", on);
-        f.el.setAttribute("aria-hidden", String(!on));
-        if (on) {
-          TRANS.forEach((t) => f.el.classList.remove("t-" + t));
-          if (animate && motionOn()) { void f.el.offsetWidth; f.el.classList.add("t-" + TRANS[tcount++ % TRANS.length]); }
-          const im = $("img", f.el);
-          if (im) {
-            if (!im.src) im.src = im.dataset.src;
-            const prep = () => rollImage(f);
-            if (im.complete && im.naturalWidth) prep(); else im.onload = prep;
-          }
-          if (f.m.term) typeTerm(f.el);
-        }
-      });
+      const f = frames[fi];
+      if (old?.intro && f !== old && how === "swipe") how = "fade";
+      if (old === f || !motionOn()) how = "cut";
+      frames.forEach((x) => { x.el.classList.remove("on", "out", "t-fade", "t-swipe"); x.el.setAttribute("aria-hidden", String(x !== f)); });
+      stage.style.setProperty("--sw", back ? "-1" : "1");
+      void stage.offsetWidth;
+      f.el.classList.add("on");
+      if (how !== "cut") {
+        f.el.classList.add("t-" + how); old.el.classList.add("out", "t-" + how);
+        outTimer = setTimeout(() => old.el.classList.remove("out", "t-" + how), 850);
+      }
+      setTitle(!!f.intro);
+      const im = $("img", f.el);
+      if (im) {
+        if (!im.src) im.src = im.dataset.src;
+        const prep = () => rollImage(f);
+        if (im.complete && im.naturalWidth) prep(); else im.onload = prep;
+      }
+      if (f.m.term) typeTerm(f.el);
       $$("button", dotsEl).forEach((d, n) => d.setAttribute("aria-current", String(n === fi)));
       // preload the next image
       const nx = frames[(fi + 1) % frames.length]; const nim = nx && $("img", nx.el); if (nim && !nim.src) nim.src = nim.dataset.src;
@@ -725,7 +769,7 @@
       clearTimeout(timer);
       prog.style.transition = "none"; prog.style.transform = "scaleX(0)";
       if (!playing || hold || !motionOn() || car.offsetParent === null) return;
-      const d = durationOf(frames[fi].m, frames[fi]);
+      const d = durationOf(frames[fi]);
       void prog.offsetWidth;
       prog.style.transition = `transform ${d}ms linear`; prog.style.transform = "scaleX(1)";
       timer = setTimeout(() => {
@@ -734,12 +778,16 @@
       }, d);
     };
 
+    const pageOf = (i) => Math.max(0, Math.floor(visible().indexOf(i) / PAGE));
     const go = (i, dir = 1, auto = false) => {
       if (!P[i]) return;
+      // The index follows the carousel, unless the visitor is browsing another page of it.
+      const follow = !auto || cur < 0 || page === pageOf(cur);
       cur = i;
+      if (follow) setPage(pageOf(i));
       const p = P[i];
       $("[data-car-name]", car).textContent = p.name;
-      $("[data-car-desc]", car).textContent = p.desc;
+      const desc = $("[data-car-desc]", car); desc.textContent = p.desc; desc.title = p.desc;
       $("[data-car-line]", car).textContent = p.line;
       const vis = visible(), pos = vis.indexOf(i);
       $("[data-car-ix]", car).textContent = `${String((pos < 0 ? i : pos) + 1).padStart(2, "0")} / ${String(vis.length || P.length).padStart(2, "0")}`;
@@ -749,9 +797,11 @@
       const repo = p.gh.split("/").pop(), st = $("[data-car-stars]", car);
       if (stars[repo] > 0) { st.textContent = `★ ${stars[repo]}`; st.hidden = false; } else st.hidden = true;
       idxRows.forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.pick) === i)));
-      const media = [{ card: true }, ...(p.media || [])];
-      stage.replaceChildren();
-      frames = media.map((m) => { const f = frameEl(p, m); stage.append(f); return { el: f, m }; });
+      const imgs = p.media.filter((m) => m.img), recs = p.media.filter((m) => !m.img);
+      const plan = [{ m: recs[0] || {}, intro: true }, ...imgs.map((m) => ({ m })), ...(imgs.length ? recs : recs.slice(1)).map((m) => ({ m }))];
+      frames = plan.map((f) => ({ ...f, el: frameEl(p, f.m) }));
+      stage.replaceChildren(...frames.map((f) => f.el), titleEl(p));
+      fi = 0;
       dotsEl.replaceChildren(...frames.map((f, n) => {
         const d = el("button"); d.type = "button"; d.setAttribute("aria-label", `${n + 1} / ${frames.length}`);
         d.addEventListener("click", () => { showFrame(n); buzz(5); });
@@ -759,7 +809,7 @@
       }));
       car.classList.remove("swap-l", "swap-r"); void car.offsetWidth;
       if (motionOn()) car.classList.add(dir < 0 ? "swap-l" : "swap-r");
-      showFrame(0, !auto || true);
+      showFrame(0, "cut");
     };
     const step = (dir, auto = false) => {
       const vis = visible(); if (!vis.length) return;
@@ -793,9 +843,8 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     });
-    stage.addEventListener("pointerenter", () => { hold = true; schedule(); });
-    stage.addEventListener("pointerleave", () => { hold = false; schedule(); });
-    car.addEventListener("focusin", () => { hold = true; schedule(); });
+    // Keyboard focus inside holds the show; a mouse click on a button does not.
+    car.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) { hold = true; schedule(); } });
     car.addEventListener("focusout", (e) => { if (!car.contains(e.relatedTarget)) { hold = false; schedule(); } });
     let sx = null;
     stage.addEventListener("pointerdown", (e) => { sx = e.clientX; });
@@ -817,9 +866,32 @@
         if (stars[repo] > 0) { st.textContent = `★ ${stars[repo]}`; st.hidden = false; }
       }
     });
-    document.addEventListener("szmelc:tab", (e) => { if (e.detail === "projects") schedule(); else { clearTimeout(timer); clearTimeout(typeTimer); } });
+    document.addEventListener("szmelc:tab", (e) => { if (e.detail === "projects") { fit(); showFrame(fi, "cut"); } else { clearTimeout(timer); clearTimeout(typeTimer); } });
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else schedule(); });
+
+    // Desktop: the stage is always 16:9, so its width follows from the height that is left in the panel.
+    const panel = car.closest(".panel"), body = $(".car-body", car), wide = window.matchMedia("(min-width: 56.01rem)");
+    const fit = () => {
+      if (!wide.matches) { panel.style.removeProperty("--car-w"); return; }
+      if (!panel.clientHeight) return;
+      const cs = getComputedStyle(panel), n = (k) => parseFloat(cs[k]) || 0, rem = parseFloat(getComputedStyle(root).fontSize);
+      const W = panel.clientWidth - n("paddingLeft") - n("paddingRight"), gap = n("columnGap");
+      const H = panel.clientHeight - n("paddingTop") - n("paddingBottom") - $(".phead", panel).offsetHeight - n("rowGap");
+      const cap = Math.min(W * 0.72, W - gap - Math.max(20 * rem, Math.min(28 * rem, W * 0.36)));
+      let w = cap;
+      body.style.flex = "none";
+      for (let k = 0; k < 2; k++) { // the description takes 3 lines on a narrow card, so measure again
+        panel.style.setProperty("--car-w", `${w}px`);
+        w = Math.max(26 * rem, Math.min(cap, w, ((H - (body.offsetHeight + $(".car-rail", car).offsetHeight + 4)) * 16) / 9));
+      }
+      body.style.flex = "";
+      panel.style.setProperty("--car-w", `${Math.floor(w)}px`);
+      panel.classList.toggle("tight", W - gap - w < 31 * rem); // GitHub box: header and numbers on separate rows
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(panel);
+    document.fonts?.ready.then(fit);
     if (P.length) go(0, 1, true);
+    fit();
   }
 
   /* ---------------- terminal tabs ---------------- */
