@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{LANG}}" data-theme="dark" data-palette="szmelc">
+<html lang="{{LANG}}" data-theme="dark" data-palette="ice">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://szmelc-inc.github.io/og-image.png" />
   <meta name="twitter:image:alt" content="{{meta.ogAlt}}" />
 
-  <meta name="theme-color" content="#105c5c" />
+  <meta name="theme-color" content="#0f3d5c" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="{{LANG_DIR}}favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="{{LANG_DIR}}favicon-32.png" type="image/png" sizes="32x32" />
@@ -65,6 +65,26 @@
   }
   </script>
   <script>
+    /* Language: Polish for visitors in Poland or with Polish settings, English for everyone else. The EN/PL button wins and is
+       remembered; ?lang= forces one; crawlers and link previews always get the page they asked for. */
+    (function () {
+      var here = document.documentElement.lang, want = null, n = navigator;
+      if (n.webdriver || /bot|crawl|spider|slurp|preview|facebookexternalhit|embed|lighthouse|whatsapp|telegram/i.test(n.userAgent)) return;
+      try { want = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+      if (want === "pl" || want === "en") { try { localStorage.setItem("szmelc-lang", want); } catch (e) {} }
+      else { try { want = localStorage.getItem("szmelc-lang"); } catch (e) { want = null; } }
+      if (want !== "pl" && want !== "en") {
+        var tz = "", ls = n.languages && n.languages.length ? n.languages : [n.language || ""];
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        want = tz === "Europe/Warsaw" || tz === "Poland" || ls.some(function (l) { return /^pl\b/i.test(l); }) ? "pl" : "en";
+      }
+      if (want === here) return;
+      document.documentElement.dataset.away = "1";            // app.js and oracle.js stay asleep: touching history now would cancel this
+      document.documentElement.style.visibility = "hidden";
+      location.replace((here === "pl" ? "../" : "pl/") + (location.protocol === "file:" ? "index.html" : "") + location.search.replace(/([?&])lang=\w+&?/, "$1").replace(/[?&]$/, "") + location.hash);
+    })();
+  </script>
+  <script>
     /* Resolve theme before first paint: ?theme= / ?palette= beat storage; dark is the default. */
     (function () {
       var d = document.documentElement, q = null, modes = ["dark", "light"],
@@ -76,7 +96,7 @@
         return list.indexOf(v) < 0 ? fallback : v;
       }
       d.dataset.theme = pick("theme", modes, "dark");
-      d.dataset.palette = pick("palette", pals, "szmelc");
+      d.dataset.palette = pick("palette", pals, "ice");
       var m = q && q.get("motion");
       if (m !== "off" && m !== "on") { try { m = localStorage.getItem("szmelc-motion"); } catch (e) { m = null; } }
       if (m === "off") d.dataset.motion = "off";
@@ -110,6 +130,7 @@
           <button class="tab" role="tab" id="tab-discord" aria-controls="panel-discord" aria-selected="false" tabindex="-1" data-key="discord"><span class="tab-n" aria-hidden="true">05</span><span class="tab-l">{{nav.discord}}</span></button>
           <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-key="about"><span class="tab-n" aria-hidden="true">06</span><span class="tab-l">{{nav.about}}</span></button>
           <button class="tab" role="tab" id="tab-donate" aria-controls="panel-donate" aria-selected="false" tabindex="-1" data-key="donate"><span class="tab-n" aria-hidden="true">07</span><span class="tab-l">{{nav.donate}}</span></button>
+          <button class="tab" role="tab" id="tab-oracle" aria-controls="panel-oracle" aria-selected="false" tabindex="-1" data-key="oracle"><span class="tab-n" aria-hidden="true">08</span><span class="tab-l">{{nav.oracle}}</span></button>
         </div>
       </nav>
 
@@ -170,29 +191,18 @@
         </div>
 
         <div class="hero-art">
-          <figure class="eye" data-r data-eye>
-            <svg class="eye-svg" viewBox="-70 -50 380 380" focusable="false">
-              <defs><filter id="aura" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-              <g aria-hidden="true">
-                <circle class="eye-orbit3" cx="120" cy="140" r="138" fill="none"/>
-                <circle class="eye-orbit" cx="120" cy="140" r="162" fill="none"/>
-                <circle class="eye-orbit2" cx="120" cy="140" r="186" fill="none"/>
-                <polygon class="eye-tri" points="120,12 232,206 8,206"/>
-                <polygon class="eye-tri2" points="120,36 211,194 29,194"/>
-                <g class="eye-bricks"><line x1="56" y1="168" x2="184" y2="168"/><line x1="43" y1="181" x2="197" y2="181"/></g>
-                <g class="eye-lid" data-lid>
-                  <polygon class="eye-line" points="64,128 92,108 148,108 176,128 148,148 92,148"/>
-                  <g data-pupil><g class="tess tess-iris" data-tess2 transform="translate(120 128)"></g><g class="tess" data-tess transform="translate(120 128)"></g></g>
-                </g>
-                <text class="eye-roman" x="120" y="190" text-anchor="middle">MMXXIII</text>
-              </g>
-              <g class="sigils" data-sigils></g>
+          <a class="portal" href="#panel-oracle" data-tab-link aria-label="{{oracle.portal}}">
+            <svg class="eye-svg" viewBox="-10 0 260 220" focusable="false" aria-hidden="true">
+              <polygon class="eye-tri" points="120,12 232,206 8,206"/>
+              <polygon class="eye-tri2" points="120,36 211,194 29,194"/>
+              <g class="eye-bricks"><line x1="56" y1="168" x2="184" y2="168"/><line x1="43" y1="181" x2="197" y2="181"/></g>
+              <polygon class="eye-line" points="64,128 92,108 148,108 176,128 148,148 92,148"/>
+              <g class="tess tess-iris" data-tess2 transform="translate(120 128)"></g><g class="tess" data-tess transform="translate(120 128)"></g>
+              <text class="eye-roman" x="120" y="190" text-anchor="middle">MMXXIII</text>
             </svg>
-            <p class="cast-msg" data-cast hidden></p>
-            <div class="sig-tip" data-sig-tip role="tooltip" id="sig-tip" hidden><b data-t-s></b><strong data-t-n></strong><p data-t-m></p><small data-t-u></small></div>
-            <figcaption>{{szmelc.eyeCaption}}</figcaption>
-            <script type="application/json" data-symbols>{{DATA_SYMBOLS}}</script>
-          </figure>
+            <span class="portal-c">{{szmelc.eyeCaption}}</span>
+            <span class="link">{{oracle.portal}} →</span>
+          </a>
           <a class="link eye-link" href="#panel-about" data-tab-link>{{szmelc.cardLink}} →</a>
         </div>
 
@@ -209,6 +219,9 @@
         <div class="sn-switch" role="group" aria-label="{{stats.switch}}" data-sn-switch>
           <button type="button" data-view="profile" aria-pressed="true">{{stats.profile}}</button>
           <button type="button" data-view="stats" aria-pressed="false">{{stats.stats}}</button>
+          <button type="button" data-view="cv" aria-pressed="false">{{stats.cv}}</button>
+          <button type="button" data-view="mind" aria-pressed="false">{{stats.mind}}</button>
+          <button type="button" data-view="papers" aria-pressed="false">{{stats.papers}}</button>
         </div>
         <div class="me">
           <figure class="portrait" data-r>
@@ -274,6 +287,18 @@
           <figure class="sn-box"><figcaption>{{stats.weekday}}</figcaption><div class="sn-wd" data-sn-wd></div></figure>
           <figure class="sn-box"><figcaption>{{stats.langs}}</figcaption><div data-sn-langs></div></figure>
           <script type="application/json" data-ghstats>{{DATA_GHSTATS}}</script>
+        </section>
+        <section class="sn-view v-cv" data-sn-view="cv" hidden aria-label="{{stats.cv}}">
+          <header class="sn-vh"><div><p class="kicker">{{cv.kicker}}</p><h2 class="title">{{cv.title}}</h2><p class="sub">{{cv.lead}}</p></div><a class="btn btn-fill" href="mailto:eval.atob@gmail.com">{{cv.hire}} <span class="arr" aria-hidden="true">→</span></a></header>
+          {{VIEW_CV}}
+        </section>
+        <section class="sn-view v-mind" data-sn-view="mind" hidden aria-label="{{stats.mind}}">
+          <header class="sn-vh"><div><p class="kicker">{{mind.kicker}}</p><h2 class="title">{{mind.title}}</h2><p class="sub">{{mind.lead}}</p></div></header>
+          {{VIEW_MIND}}
+        </section>
+        <section class="sn-view v-papers" data-sn-view="papers" hidden aria-label="{{stats.papers}}">
+          <header class="sn-vh"><div><p class="kicker">{{papers.kicker}}</p><h2 class="title">{{papers.title}}</h2><p class="sub">{{papers.lead}}</p></div></header>
+          {{VIEW_PAPERS}}
         </section>
       </section>
 
@@ -636,6 +661,52 @@
         <script type="application/json" data-donate>{{DATA_DONATE}}</script>
       </section>
 
+
+      <!-- 08 ORACLE : dial | the eye and its rings | what a symbol means -->
+      <section class="panel p-oracle" id="panel-oracle" role="tabpanel" aria-labelledby="tab-oracle" hidden data-oracle
+               data-idle="{{oracle.say.idle}}" data-miss="{{oracle.say.miss}}" data-near="{{oracle.say.near}}" data-hit="{{oracle.say.hit}}" data-levels="{{oracle.levels}}" data-locked="{{oracle.locked}}">
+        <header class="or-hd" data-r>
+          <p class="kicker">{{oracle.kicker}}</p>
+          <h2 class="title">{{oracle.title}}</h2>
+        </header>
+        <div class="or-side or-l" data-r>
+          <p class="sub">{{oracle.lead}}</p>
+          <div class="fr-box or-dial"><h3 class="label first">{{oracle.dial}}</h3><p class="or-num" data-or-num aria-hidden="true"></p><p class="or-say" data-or-say aria-live="polite"></p></div>
+          <div class="fr-box"><h3 class="label first">{{oracle.found}} <span data-or-count></span></h3><ol class="or-found" data-or-found></ol><button type="button" class="or-reset" data-or-reset hidden>{{oracle.reset}}</button></div>
+        </div>
+        <figure class="eye" data-eye>
+          <svg class="eye-svg" viewBox="-110 -86 460 452" focusable="false">
+            <defs><filter id="aura" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g aria-hidden="true">
+              <path class="eye-orbit" data-ring="0" fill="none"/>
+              <path class="eye-orbit2" data-ring="1" fill="none"/>
+              <g class="relics" data-relics></g>
+              <g class="eye-core" data-core>
+                <polygon class="eye-tri" points="120,12 232,206 8,206"/>
+                <polygon class="eye-tri2" points="120,36 211,194 29,194"/>
+                <g class="eye-bricks"><line x1="56" y1="168" x2="184" y2="168"/><line x1="43" y1="181" x2="197" y2="181"/></g>
+                <g class="eye-lid" data-lid>
+                  <polygon class="eye-line" points="64,128 92,108 148,108 176,128 148,148 92,148"/>
+                  <g data-pupil><g class="tess tess-iris" data-tess2 transform="translate(120 128)"></g><g class="tess" data-tess transform="translate(120 128)"></g></g>
+                </g>
+                <text class="eye-roman" x="120" y="190" text-anchor="middle">MMXXIII</text>
+              </g>
+              <g data-trails></g>
+            </g>
+            <g class="sigils" data-sigils></g>
+          </svg>
+          <p class="cast-msg" data-cast hidden></p>
+          <script type="application/json" data-symbols>{{DATA_SYMBOLS}}</script>
+        </figure>
+        <div class="or-side or-r" data-r>
+          <div class="fr-box or-sym" id="sig-tip" data-sig-tip>
+            <p class="or-idle" data-or-idle>{{oracle.idle}}</p>
+            <div class="or-info" data-or-info hidden><b data-t-s></b><strong data-t-n></strong><p data-t-m></p><small data-t-u></small></div>
+          </div>
+          <div class="fr-box or-hum"><p><span data-or-level></span><output data-or-sec>0</output></p><span class="or-bar"><i data-or-bar></i></span></div>
+          <p class="or-warn">{{oracle.warn}}</p>
+        </div>
+      </section>
     </main>
 
     <!-- ================= STATUS LINE ================= -->
@@ -653,5 +724,6 @@
 
   <div class="visually-hidden" aria-live="polite" data-live></div>
   <script src="{{LANG_DIR}}app.js" defer></script>
+  <script src="{{LANG_DIR}}oracle.js" defer></script>
 </body>
 </html>

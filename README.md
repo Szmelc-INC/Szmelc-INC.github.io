@@ -42,6 +42,8 @@ src/symbols.json          math seals orbiting the eye (symbol, name, meaning, us
 assets/                   self-hosted images (avatars, Discord art, project screenshots)
 src/discord-qr.svg        Discord invite QR, inlined at build time ({{DISCORD_QR}})
 styles.css                design tokens, layouts, motion
+oracle.js                 the Oracle tab: symbol physics, hum (Web Audio), hyperbolic shader (WebGL2)
+tools/pages.py            static HTML of Sernik's sub-tabs from src/cv.json, src/mind.json, src/papers.json
 app.js                    tabs, indicator, filters, copy, theme, GitHub stats
 favicon.svg               brand mark (favicon-32.png, apple-touch-icon.png rendered from it)
 og-image.png              1200×630 social card
@@ -69,6 +71,25 @@ commands and key presses per project; projects without a TUI of their own are sh
 
 `tools/icons.py` draws one icon per project (hard-edged, tile in the palette's accent) into `assets/icons/`; `build.py`
 inlines them as a sprite. Projects with their own logo use it (`IMAGES`). A project without an icon fails the build.
+
+## Oracle
+
+Symbols are bodies on springs, on two rings that turn in opposite directions; they fly in from outside the view. Hovering
+(or holding, or focusing) one builds its own drone for 60 s. Depth disturbs the orbits, then opens a WebGL2 view: a {p,q}
+tiling of the Poincaré disk whose tiles are windows into a raymarched pseudo-Kleinian crystal. `?trip=55` starts 55 s in.
+Right numbers (`COMBOS`) open a track and leave a relic on the set, kept in `localStorage`. With reduced motion there is
+sound but no flight and no shader; the shader lowers its own resolution on slow GPUs.
+
+## Sernik: CV, atlas, research
+
+`src/cv.json`, `src/mind.json` and `src/papers.json` hold both languages. Entries link to each other as `kind:id`
+(`project:cdvd`, `paper:final`, `mind:math`, `tab:oracle`); the build fails on an unknown name. Deep links: `#cv`, `#mind`,
+`#papers`, `#mind-<id>`, `#paper-<id>`.
+
+## Language and theme
+
+First visit: Polish if the time zone is Poland or any browser language is Polish, English otherwise. The EN/PL button is
+remembered, `?lang=pl|en` forces a language, crawlers and link previews are never redirected. The default palette is `ice`.
 
 ## Data files
 

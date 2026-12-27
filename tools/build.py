@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 
 import icons
+import pages
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -25,7 +26,7 @@ OUT = ROOT
 I18N_RE = re.compile(r"\{\{([a-zA-Z0-9_.-]+)\}\}")
 PAGE_SIZE = 24  # projects per index page, same as PAGE in app.js
 INLINE_LINKS = {"MUH": ("wiki.muh", "sernik.muh")}
-TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR", "DATA_SYMBOLS", "PROJECTS_INDEX", "DATA_PROJECTS", "DATA_GHSTATS", "DATA_DONATE", "ICONS"}
+TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR", "DATA_SYMBOLS", "PROJECTS_INDEX", "DATA_PROJECTS", "DATA_GHSTATS", "DATA_DONATE", "ICONS", "VIEW_CV", "VIEW_MIND", "VIEW_PAPERS"}
 
 
 def load(locale: str) -> dict[str, str]:
@@ -122,7 +123,7 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
         )
     rendered = translate(rendered, messages)
     # Cache-busting: GitHub Pages serves assets with max-age=600, so a new page could meet old CSS/JS.
-    for asset in ("styles.css", "app.js"):
+    for asset in ("styles.css", "app.js", "oracle.js"):
         digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:10]
         rendered = rendered.replace('{{LANG_DIR}}' + asset + '"', '{{LANG_DIR}}' + asset + "?v=" + digest + '"')
     rendered = rendered.replace("{{DATA_SYMBOLS}}", symbols_json(locale))
@@ -130,6 +131,8 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
     rendered = rendered.replace("{{DATA_GHSTATS}}", safe_json(json.loads((SRC / "ghstats.json").read_text(encoding="utf-8"))))
     rendered = rendered.replace("{{DATA_DONATE}}", safe_json(json.loads((SRC / "donate.json").read_text(encoding="utf-8"))))
     rendered = rendered.replace("{{ICONS}}", icons.sprite())
+    for name, view in pages.views(locale, messages, load_projects()).items():
+        rendered = rendered.replace("{{" + name + "}}", view)
     rendered = rendered.replace("{{DATA_PROJECTS}}", projects_json(locale))
 
     # Locale-specific document attributes and hreflang.
