@@ -109,7 +109,8 @@
   const tabFromHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!id) return null;
-    return tabs.find((t) => t.getAttribute("aria-controls") === id || t.dataset.key === id) || null;
+    const alias = { "panel-github": "panel-programs", github: "panel-programs" }[id] || id;   // old GitHub tab lives in Projects now
+    return tabs.find((t) => t.getAttribute("aria-controls") === alias || t.dataset.key === alias) || null;
   };
 
   if (tablist && tabs.length) {
@@ -391,7 +392,7 @@
     const el = e.target;
     if (el.closest?.("input, textarea, select, [contenteditable='true']")) return;
     try { if (settings?.matches(":popover-open")) return; } catch (err) {}
-    if (/^[1-7]$/.test(e.key) && tabs[Number(e.key) - 1]) {
+    if (/^[1-9]$/.test(e.key) && tabs[Number(e.key) - 1]) {
       e.preventDefault();
       select(tabs[Number(e.key) - 1], { focus: true });
     } else if (e.key === "t" || e.key === "T") {
