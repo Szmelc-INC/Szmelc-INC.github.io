@@ -1,34 +1,223 @@
 [
-  {"s": "Δ", "en": ["Delta", "Change or difference: Δx = x₂ − x₁. Also the Laplace operator and the discriminant of a quadratic.", "Calculus, physics, numerical methods, finance (option delta)."],
-             "pl": ["Delta", "Zmiana lub różnica: Δx = x₂ − x₁. Także operator Laplace'a i wyróżnik trójmianu kwadratowego.", "Analiza, fizyka, metody numeryczne, finanse (delta opcji)."]},
-  {"s": "Ψ", "en": ["Psi", "The wave function of a quantum system; |Ψ|² gives the probability density.", "Quantum mechanics, the Schrödinger equation."],
-             "pl": ["Psi", "Funkcja falowa układu kwantowego; |Ψ|² to gęstość prawdopodobieństwa.", "Mechanika kwantowa, równanie Schrödingera."]},
-  {"s": "φ", "en": ["Phi", "The golden ratio, (1 + √5) / 2 ≈ 1.618. Also Euler's totient and an angle in polar coordinates.", "Geometry, number theory, cryptography (RSA uses φ(n))."],
-             "pl": ["Fi", "Złoty podział, (1 + √5) / 2 ≈ 1,618. Także funkcja Eulera i kąt we współrzędnych biegunowych.", "Geometria, teoria liczb, kryptografia (RSA używa φ(n))."]},
-  {"s": "η", "en": ["Eta", "Efficiency, viscosity, and the learning rate: the step size of gradient descent.", "Machine learning, thermodynamics, fluid dynamics."],
-             "pl": ["Eta", "Sprawność, lepkość i learning rate: wielkość kroku w spadku gradientu.", "Uczenie maszynowe, termodynamika, mechanika płynów."]},
-  {"s": "Σ", "en": ["Sigma (sum)", "Adds a sequence of terms: Σ aᵢ. Lowercase σ is the standard deviation.", "Series, statistics, every loop that accumulates."],
-             "pl": ["Sigma (suma)", "Sumuje ciąg wyrazów: Σ aᵢ. Mała σ to odchylenie standardowe.", "Szeregi, statystyka, każda pętla, która coś zlicza."]},
-  {"s": "∫", "en": ["Integral", "Accumulates a quantity over a range: area under a curve, the inverse of differentiation.", "Physics, probability, signal processing."],
-             "pl": ["Całka", "Akumuluje wielkość na przedziale: pole pod wykresem, odwrotność różniczkowania.", "Fizyka, rachunek prawdopodobieństwa, przetwarzanie sygnałów."]},
-  {"s": "∂", "en": ["Partial derivative", "How a function changes when only one of its variables moves.", "Multivariable calculus, PDEs, backpropagation."],
-             "pl": ["Pochodna cząstkowa", "Jak zmienia się funkcja, gdy rusza się tylko jedna z jej zmiennych.", "Analiza wielu zmiennych, równania różniczkowe cząstkowe, backpropagation."]},
-  {"s": "∇", "en": ["Nabla", "The gradient: a vector pointing where a function rises fastest. Also divergence and curl.", "Optimisation, electromagnetism, gradient descent."],
-             "pl": ["Nabla", "Gradient: wektor wskazujący kierunek najszybszego wzrostu funkcji. Także dywergencja i rotacja.", "Optymalizacja, elektromagnetyzm, spadek gradientu."]},
-  {"s": "π", "en": ["Pi", "The ratio of a circle's circumference to its diameter, ≈ 3.14159; irrational and transcendental.", "Geometry, Fourier analysis, probability (the normal distribution)."],
-             "pl": ["Pi", "Stosunek obwodu okręgu do jego średnicy, ≈ 3,14159; liczba niewymierna i przestępna.", "Geometria, analiza Fouriera, rachunek prawdopodobieństwa (rozkład normalny)."]},
-  {"s": "∞", "en": ["Infinity", "Unboundedness: limits that grow without end, series with no last term.", "Analysis, set theory, the definition of a limit."],
-             "pl": ["Nieskończoność", "Brak ograniczenia: granice rosnące bez końca, szeregi bez ostatniego wyrazu.", "Analiza, teoria mnogości, definicja granicy."]},
-  {"s": "ℵ", "en": ["Aleph", "Sizes of infinite sets: ℵ₀ counts the natural numbers, and some infinities are bigger.", "Set theory, logic, Cantor's diagonal argument."],
-             "pl": ["Alef", "Moce zbiorów nieskończonych: ℵ₀ to moc liczb naturalnych, a niektóre nieskończoności są większe.", "Teoria mnogości, logika, przekątna Cantora."]},
-  {"s": "λ", "en": ["Lambda", "An eigenvalue, a wavelength, a decay rate, or an anonymous function in lambda calculus.", "Linear algebra, physics, functional programming."],
-             "pl": ["Lambda", "Wartość własna, długość fali, stała rozpadu albo funkcja anonimowa w rachunku lambda.", "Algebra liniowa, fizyka, programowanie funkcyjne."]},
-  {"s": "ε", "en": ["Epsilon", "An arbitrarily small positive number: the heart of the ε–δ definition of a limit.", "Analysis, numerical precision, differential privacy."],
-             "pl": ["Epsilon", "Dowolnie mała liczba dodatnia: serce definicji granicy ε–δ.", "Analiza, precyzja numeryczna, prywatność różnicowa."]},
-  {"s": "ζ", "en": ["Zeta", "The Riemann zeta function ζ(s) = Σ 1/nˢ; where its zeros lie is the Riemann hypothesis.", "Number theory, the distribution of primes."],
-             "pl": ["Dzeta", "Funkcja dzeta Riemanna ζ(s) = Σ 1/nˢ; położenie jej zer to hipoteza Riemanna.", "Teoria liczb, rozkład liczb pierwszych."]},
-  {"s": "Ω", "en": ["Omega", "A sample space, the ohm, or a lower bound on growth in Ω-notation.", "Probability, electronics, algorithm analysis."],
-             "pl": ["Omega", "Przestrzeń zdarzeń, om albo dolne ograniczenie wzrostu w notacji Ω.", "Rachunek prawdopodobieństwa, elektronika, analiza algorytmów."]},
-  {"s": "∃", "en": ["There exists", "The existential quantifier: at least one thing makes the statement true.", "Logic, proofs, type theory."],
-             "pl": ["Istnieje", "Kwantyfikator egzystencjalny: co najmniej jeden obiekt spełnia zdanie.", "Logika, dowody, teoria typów."]}
+ {
+  "s": "Δ",
+  "en": [
+   "Delta",
+   "Change or difference: Δx = x₂ − x₁. Also the Laplace operator and the discriminant of a quadratic.",
+   "Calculus, physics, numerical methods, finance (option delta)."
+  ],
+  "pl": [
+   "Delta",
+   "Zmiana lub różnica: Δx = x₂ − x₁. Także operator Laplace'a i wyróżnik trójmianu kwadratowego.",
+   "Analiza, fizyka, metody numeryczne, finanse (delta opcji)."
+  ]
+ },
+ {
+  "s": "Ψ",
+  "en": [
+   "Psi",
+   "The wave function of a quantum system; |Ψ|² gives the probability density.",
+   "Quantum mechanics, the Schrödinger equation."
+  ],
+  "pl": [
+   "Psi",
+   "Funkcja falowa układu kwantowego; |Ψ|² to gęstość prawdopodobieństwa.",
+   "Mechanika kwantowa, równanie Schrödingera."
+  ]
+ },
+ {
+  "s": "φ",
+  "en": [
+   "Phi",
+   "The golden ratio, (1 + √5) / 2 ≈ 1.618. Also Euler's totient and an angle in polar coordinates.",
+   "Geometry, number theory, cryptography (RSA uses φ(n))."
+  ],
+  "pl": [
+   "Fi",
+   "Złoty podział, (1 + √5) / 2 ≈ 1,618. Także funkcja Eulera i kąt we współrzędnych biegunowych.",
+   "Geometria, teoria liczb, kryptografia (RSA używa φ(n))."
+  ]
+ },
+ {
+  "s": "η",
+  "en": [
+   "Eta",
+   "Efficiency, viscosity, and the learning rate: the step size of gradient descent.",
+   "Machine learning, thermodynamics, fluid dynamics."
+  ],
+  "pl": [
+   "Eta",
+   "Sprawność, lepkość i learning rate: wielkość kroku w spadku gradientu.",
+   "Uczenie maszynowe, termodynamika, mechanika płynów."
+  ]
+ },
+ {
+  "s": "Σ",
+  "en": [
+   "Sigma (sum)",
+   "Adds a sequence of terms: Σ aᵢ. Lowercase σ is the standard deviation.",
+   "Series, statistics, every loop that accumulates."
+  ],
+  "pl": [
+   "Sigma (suma)",
+   "Sumuje ciąg wyrazów: Σ aᵢ. Mała σ to odchylenie standardowe.",
+   "Szeregi, statystyka, każda pętla, która coś zlicza."
+  ]
+ },
+ {
+  "s": "∫",
+  "en": [
+   "Integral",
+   "Accumulates a quantity over a range: area under a curve, the inverse of differentiation.",
+   "Physics, probability, signal processing."
+  ],
+  "pl": [
+   "Całka",
+   "Akumuluje wielkość na przedziale: pole pod wykresem, odwrotność różniczkowania.",
+   "Fizyka, rachunek prawdopodobieństwa, przetwarzanie sygnałów."
+  ]
+ },
+ {
+  "s": "∂",
+  "en": [
+   "Partial derivative",
+   "How a function changes when only one of its variables moves.",
+   "Multivariable calculus, PDEs, backpropagation."
+  ],
+  "pl": [
+   "Pochodna cząstkowa",
+   "Jak zmienia się funkcja, gdy rusza się tylko jedna z jej zmiennych.",
+   "Analiza wielu zmiennych, równania różniczkowe cząstkowe, backpropagation."
+  ]
+ },
+ {
+  "s": "∇",
+  "en": [
+   "Nabla",
+   "The gradient: a vector pointing where a function rises fastest. Also divergence and curl.",
+   "Optimisation, electromagnetism, gradient descent."
+  ],
+  "pl": [
+   "Nabla",
+   "Gradient: wektor wskazujący kierunek najszybszego wzrostu funkcji. Także dywergencja i rotacja.",
+   "Optymalizacja, elektromagnetyzm, spadek gradientu."
+  ]
+ },
+ {
+  "s": "π",
+  "en": [
+   "Pi",
+   "The ratio of a circle's circumference to its diameter, ≈ 3.14159; irrational and transcendental.",
+   "Geometry, Fourier analysis, probability (the normal distribution)."
+  ],
+  "pl": [
+   "Pi",
+   "Stosunek obwodu okręgu do jego średnicy, ≈ 3,14159; liczba niewymierna i przestępna.",
+   "Geometria, analiza Fouriera, rachunek prawdopodobieństwa (rozkład normalny)."
+  ]
+ },
+ {
+  "s": "∞",
+  "en": [
+   "Infinity",
+   "Unboundedness: limits that grow without end, series with no last term.",
+   "Analysis, set theory, the definition of a limit."
+  ],
+  "pl": [
+   "Nieskończoność",
+   "Brak ograniczenia: granice rosnące bez końca, szeregi bez ostatniego wyrazu.",
+   "Analiza, teoria mnogości, definicja granicy."
+  ]
+ },
+ {
+  "s": "0",
+  "en": [
+   "Zero",
+   "Nothing that counts: the additive identity, x + 0 = x, and the origin every axis starts from.",
+   "Arithmetic, coordinates, binary, the empty set's size."
+  ],
+  "pl": [
+   "Zero",
+   "Nic, które się liczy: element neutralny dodawania, x + 0 = x, i początek każdej osi.",
+   "Arytmetyka, współrzędne, system binarny, moc zbioru pustego."
+  ]
+ },
+ {
+  "s": "ℵ",
+  "en": [
+   "Aleph",
+   "Sizes of infinite sets: ℵ₀ counts the natural numbers, and some infinities are bigger.",
+   "Set theory, logic, Cantor's diagonal argument."
+  ],
+  "pl": [
+   "Alef",
+   "Moce zbiorów nieskończonych: ℵ₀ to moc liczb naturalnych, a niektóre nieskończoności są większe.",
+   "Teoria mnogości, logika, przekątna Cantora."
+  ]
+ },
+ {
+  "s": "λ",
+  "en": [
+   "Lambda",
+   "An eigenvalue, a wavelength, a decay rate, or an anonymous function in lambda calculus.",
+   "Linear algebra, physics, functional programming."
+  ],
+  "pl": [
+   "Lambda",
+   "Wartość własna, długość fali, stała rozpadu albo funkcja anonimowa w rachunku lambda.",
+   "Algebra liniowa, fizyka, programowanie funkcyjne."
+  ]
+ },
+ {
+  "s": "ε",
+  "en": [
+   "Epsilon",
+   "An arbitrarily small positive number: the heart of the ε–δ definition of a limit.",
+   "Analysis, numerical precision, differential privacy."
+  ],
+  "pl": [
+   "Epsilon",
+   "Dowolnie mała liczba dodatnia: serce definicji granicy ε–δ.",
+   "Analiza, precyzja numeryczna, prywatność różnicowa."
+  ]
+ },
+ {
+  "s": "ζ",
+  "en": [
+   "Zeta",
+   "The Riemann zeta function ζ(s) = Σ 1/nˢ; where its zeros lie is the Riemann hypothesis.",
+   "Number theory, the distribution of primes."
+  ],
+  "pl": [
+   "Dzeta",
+   "Funkcja dzeta Riemanna ζ(s) = Σ 1/nˢ; położenie jej zer to hipoteza Riemanna.",
+   "Teoria liczb, rozkład liczb pierwszych."
+  ]
+ },
+ {
+  "s": "Ω",
+  "en": [
+   "Omega",
+   "A sample space, the ohm, or a lower bound on growth in Ω-notation.",
+   "Probability, electronics, algorithm analysis."
+  ],
+  "pl": [
+   "Omega",
+   "Przestrzeń zdarzeń, om albo dolne ograniczenie wzrostu w notacji Ω.",
+   "Rachunek prawdopodobieństwa, elektronika, analiza algorytmów."
+  ]
+ },
+ {
+  "s": "∃",
+  "en": [
+   "There exists",
+   "The existential quantifier: at least one thing makes the statement true.",
+   "Logic, proofs, type theory."
+  ],
+  "pl": [
+   "Istnieje",
+   "Kwantyfikator egzystencjalny: co najmniej jeden obiekt spełnia zdanie.",
+   "Logika, dowody, teoria typów."
+  ]
+ }
 ]

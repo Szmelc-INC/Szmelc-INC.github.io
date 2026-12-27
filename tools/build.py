@@ -22,7 +22,7 @@ OUT = ROOT
 
 I18N_RE = re.compile(r"\{\{([a-zA-Z0-9_.-]+)\}\}")
 INLINE_LINKS = {"MUH": ("wiki.muh", "sernik.muh")}
-TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR", "DATA_SYMBOLS", "PROJECTS_INDEX", "DATA_PROJECTS"}
+TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR", "DATA_SYMBOLS", "PROJECTS_INDEX", "DATA_PROJECTS", "DATA_GHSTATS", "DATA_DONATE"}
 
 
 def load(locale: str) -> dict[str, str]:
@@ -101,6 +101,8 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
         rendered = rendered.replace('{{LANG_DIR}}' + asset + '"', '{{LANG_DIR}}' + asset + "?v=" + digest + '"')
     rendered = rendered.replace("{{DATA_SYMBOLS}}", symbols_json(locale))
     rendered = rendered.replace("{{PROJECTS_INDEX}}", projects_index(locale))
+    rendered = rendered.replace("{{DATA_GHSTATS}}", safe_json(json.loads((SRC / "ghstats.json").read_text(encoding="utf-8"))))
+    rendered = rendered.replace("{{DATA_DONATE}}", safe_json(json.loads((SRC / "donate.json").read_text(encoding="utf-8"))))
     rendered = rendered.replace("{{DATA_PROJECTS}}", projects_json(locale))
 
     # Locale-specific document attributes and hreflang.

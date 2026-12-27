@@ -1,0 +1,35 @@
+{
+ "currency": "USD",
+ "raised": 0,
+ "updated": "2026-12-27",
+ "links": {
+  "patronite": "",
+  "kofi": "",
+  "github": ""
+ },
+ "bank": {
+  "holder": "",
+  "iban": "",
+  "swift": "",
+  "title": "Szmelc donation"
+ },
+ "goals": [
+  {
+   "id": "ram",
+   "target": 650,
+   "raised": 0
+  },
+  {
+   "id": "gpu",
+   "target": 1299,
+   "raised": 0
+  },
+  {
+   "id": "claude",
+   "target": 100,
+   "raised": 0,
+   "monthly": true
+  }
+ ],
+ "sponsors": []
+}
