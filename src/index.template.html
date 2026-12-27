@@ -91,7 +91,7 @@
     <!-- ================= TOP BAR ================= -->
     <header class="top">
       <a class="brand" href="#panel-szmelc" data-tab-link aria-label="{{brand.name}} — {{brand.tag}}">
-        <span class="brand-mark" aria-hidden="true">S/</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><polygon points="32,7 59,55 5,55" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter"/><polygon points="17,40 25,34 39,34 47,40 39,46 25,46" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="32,35 37,40 32,45 27,40" fill="currentColor"/></svg></span>
         <span class="brand-text">
           <b>{{brand.name}}</b>
           <small>{{brand.tag}}</small>
@@ -167,29 +167,27 @@
           </div>
         </div>
 
-        <aside class="file" aria-labelledby="manifest-title" data-r>
-          <div class="file-bar">
-            <span class="file-dot" aria-hidden="true"></span>
-            <h2 id="manifest-title">MANIFEST.md</h2>
-            <span class="file-meta">{{szmelc.cardTitle}}</span>
-          </div>
-          <ol class="code">
-            <li><span class="h"># {{szmelc.cardTitle}}</span></li>
-            <li></li>
-            <li>{{szmelc.card1}}</li>
-            <li>{{szmelc.card2}}</li>
-            <li>{{szmelc.card3}}</li>
-            <li></li>
-            <li><span class="c">&gt; {{szmelc.card4}}</span></li>
-            <li><span class="c">&gt; {{szmelc.card5}}</span></li>
-            <li></li>
-            <li><a href="#panel-about" data-tab-link>[{{szmelc.cardLink}}](#about)</a></li>
-          </ol>
-        </aside>
+        <div class="hero-art">
+          <figure class="eye" data-r data-eye aria-hidden="true">
+            <svg class="eye-svg" viewBox="-60 -40 360 360" focusable="false">
+              <g class="eye-rays"><line x1="270.0" y1="140.0" x2="296.0" y2="140.0"/><line x1="266.8" y1="179.3" x2="278.4" y2="182.4"/><line x1="249.9" y1="215.0" x2="272.4" y2="228.0"/><line x1="227.5" y1="247.5" x2="236.0" y2="256.0"/><line x1="195.0" y1="269.9" x2="208.0" y2="292.4"/><line x1="159.3" y1="286.8" x2="162.4" y2="298.4"/><line x1="120.0" y1="290.0" x2="120.0" y2="316.0"/><line x1="80.7" y1="286.8" x2="77.6" y2="298.4"/><line x1="45.0" y1="269.9" x2="32.0" y2="292.4"/><line x1="12.5" y1="247.5" x2="4.0" y2="256.0"/><line x1="-9.9" y1="215.0" x2="-32.4" y2="228.0"/><line x1="-26.8" y1="179.3" x2="-38.4" y2="182.4"/><line x1="-30.0" y1="140.0" x2="-56.0" y2="140.0"/><line x1="-26.8" y1="100.7" x2="-38.4" y2="97.6"/><line x1="-9.9" y1="65.0" x2="-32.4" y2="52.0"/><line x1="12.5" y1="32.5" x2="4.0" y2="24.0"/><line x1="45.0" y1="10.1" x2="32.0" y2="-12.4"/><line x1="80.7" y1="-6.8" x2="77.6" y2="-18.4"/><line x1="120.0" y1="-10.0" x2="120.0" y2="-36.0"/><line x1="159.3" y1="-6.8" x2="162.4" y2="-18.4"/><line x1="195.0" y1="10.1" x2="208.0" y2="-12.4"/><line x1="227.5" y1="32.5" x2="236.0" y2="24.0"/><line x1="249.9" y1="65.0" x2="272.4" y2="52.0"/><line x1="266.8" y1="100.7" x2="278.4" y2="97.6"/></g>
+              <polygon class="eye-tri" points="120,12 232,206 8,206"/>
+              <polygon class="eye-tri2" points="120,36 211,194 29,194"/>
+              <g class="eye-bricks"><line x1="56" y1="168" x2="184" y2="168"/><line x1="43" y1="181" x2="197" y2="181"/></g>
+              <g class="eye-lid" data-lid>
+                <polygon class="eye-line" points="64,128 92,108 148,108 176,128 148,148 92,148"/>
+                <g data-pupil><polygon class="eye-iris" points="120,110 138,128 120,146 102,128"/><rect class="eye-pupil" x="114" y="122" width="12" height="12"/></g>
+              </g>
+              <text class="eye-roman" x="120" y="190" text-anchor="middle">MMXXIII</text>
+            </svg>
+            <figcaption>{{szmelc.eyeCaption}}</figcaption>
+          </figure>
+          <a class="link eye-link" href="#panel-about" data-tab-link>{{szmelc.cardLink}} →</a>
+        </div>
 
         <dl class="ticker" data-r>
           <div><dt>{{szmelc.statRepos}}</dt><dd data-stat="repos">53</dd></div>
-          <div><dt>{{szmelc.statActive}}</dt><dd data-stat="active">30</dd></div>
+          <div><dt>{{szmelc.statActive}}</dt><dd data-stat="active">47</dd></div>
           <div><dt>{{szmelc.statStars}}</dt><dd data-stat="stars">50</dd></div>
           <div><dt>{{szmelc.statSince}}</dt><dd>2023</dd></div>
         </dl>
@@ -209,7 +207,7 @@
           <h2 class="title" data-r>{{sernik.title}}</h2>
           <p class="role" data-r>{{sernik.role}}</p>
           <p data-r>{{sernik.bio1}}</p>
-          <p data-r>{{sernik.bio2}}</p>
+          <p data-r>{{sernik.bio3}}</p>
           <blockquote class="quote" data-r><p>{{sernik.quote}}</p></blockquote>
         </div>
 
@@ -217,14 +215,16 @@
           <p class="prompt"><span class="pr" aria-hidden="true">❯</span> {{sernik.factsTitle}}</p>
           <dl class="kv">
             <dt>{{sernik.fact.handle}}</dt><dd>sernik77</dd>
-            <dt>{{sernik.fact.role}}</dt><dd>{{sernik.role}}</dd>
+            <dt>{{sernik.fact.align}}</dt><dd>{{sernik.fact.alignValue}}</dd>
+            <dt>{{sernik.fact.ethics}}</dt><dd>{{sernik.fact.ethicsValue}}</dd>
+            <dt>{{sernik.fact.philo}}</dt><dd>{{sernik.fact.philoValue}}</dd>
             <dt>{{sernik.fact.base}}</dt><dd>{{sernik.fact.baseValue}}</dd>
             <dt>{{sernik.fact.since}}</dt><dd>2021</dd>
           </dl>
-          <h3 class="label">{{sernik.stack}}</h3>
+          <h3 class="label">{{sernik.interests}}</h3>
           <ul class="tags">
-            <li>{{sernik.stack.go}}</li><li>{{sernik.stack.shell}}</li><li>{{sernik.stack.c}}</li><li>{{sernik.stack.ts}}</li>
-            <li>{{sernik.stack.linux}}</li><li>{{sernik.stack.arch}}</li><li>{{sernik.stack.ai}}</li><li>{{sernik.stack.audio}}</li>
+            <li class="hot">{{sernik.i.math}}</li><li>{{sernik.i.ml}}</li><li>{{sernik.i.ds}}</li><li>{{sernik.i.cs}}</li><li>{{sernik.i.phys}}</li>
+            <li>{{sernik.i.quantum}}</li><li>{{sernik.i.astro}}</li><li>{{sernik.i.bio}}</li><li>{{sernik.i.chem}}</li>
           </ul>
           <h3 class="label">{{sernik.links}}</h3>
           <ul class="rows">
@@ -354,7 +354,7 @@
         </header>
         <dl class="tiles" data-r>
           <div><dt>{{github.statRepos}}</dt><dd data-stat="repos">53</dd></div>
-          <div><dt>{{github.statActive}}</dt><dd data-stat="active">30</dd></div>
+          <div><dt>{{github.statActive}}</dt><dd data-stat="active">47</dd></div>
           <div><dt>{{github.statStars}}</dt><dd data-stat="stars">50</dd></div>
           <div><dt>{{github.statLangs}}</dt><dd data-stat="langs">9</dd></div>
         </dl>
@@ -399,8 +399,22 @@
         <div class="ab-text">
           <p class="kicker" data-r>{{about.kicker}}</p>
           <h2 class="title" data-r>{{about.title}}</h2>
-          <p class="sub" data-r>{{about.p1}}</p>
-          <p class="sub" data-r>{{about.p2}}</p>
+          <div class="file" data-r>
+            <div class="file-bar"><span class="file-dot" aria-hidden="true"></span><h3>MANIFEST.md</h3><span class="file-meta">szmelc-inc</span></div>
+            <ol class="code">
+              <li><span class="h"># {{about.mTitle}}</span></li>
+              <li>{{about.m1}}</li>
+              <li>{{about.m2}}</li>
+              <li>{{about.m3}}</li>
+              <li></li>
+              <li><span class="em">{{about.m4}}</span></li>
+              <li><span class="em">{{about.m5}}</span></li>
+              <li><span class="h">{{about.m6}}</span></li>
+              <li></li>
+              <li><span class="c">&gt; {{about.m7}}</span></li>
+              <li><span class="c">&gt; {{about.m8}}</span></li>
+            </ol>
+          </div>
           <p class="colophon" data-r>{{about.colophon}}</p>
         </div>
         <div class="ab-log" data-r>

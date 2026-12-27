@@ -186,6 +186,33 @@
     $$("[data-scramble]", panel).forEach((el, i) => setTimeout(() => scramble(el), 120 + i * 160));
   }
 
+  /* ---------------- the eye: pupil follows the pointer, blinks now and then ---------------- */
+  const eye = $("[data-eye]");
+  if (eye) {
+    const pupil = $("[data-pupil]", eye);
+    const lid = $("[data-lid]", eye);
+    let raf = 0, px = 0, py = 0;
+    window.addEventListener("pointermove", (e) => {
+      px = e.clientX; py = e.clientY;
+      if (raf || !motionOn() || eye.offsetParent === null) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = eye.getBoundingClientRect();
+        const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * 0.5);
+        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 400);
+        pupil.style.transform = `translate(${((dx / d) * 12 * k).toFixed(1)}px, ${((dy / d) * 6 * k).toFixed(1)}px)`;
+      });
+    }, { passive: true });
+    const blink = () => {
+      if (motionOn() && !document.hidden && eye.offsetParent !== null) {
+        lid.classList.remove("blink"); void lid.getBBox(); lid.classList.add("blink");
+      }
+      setTimeout(blink, 3500 + Math.random() * 5000);
+    };
+    setTimeout(blink, 2500);
+    eye.addEventListener("click", () => { lid.classList.remove("blink"); void lid.getBBox(); lid.classList.add("blink"); buzz(10); });
+  }
+
   /* ---------------- display settings ---------------- */
   const PALETTES = ["szmelc", "mono", "blood", "amber", "matrix", "ice"];
   let keysOn = store.get("keys") !== "off";
