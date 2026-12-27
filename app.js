@@ -640,10 +640,86 @@
   });
   $("[data-filter-clear]")?.addEventListener("click", () => applyFilter("all"));
 
+  /* ---------------- terminal recordings (assets/casts/*.json, made by tools/recorder) ----------------
+     {w, h, end, styles: [[fg, bg, attrs]], frames: [[ms, [[row, [[text, style]…]]…], scroll?]]}: line deltas with the
+     colours the program really printed. fg/bg: null, 0-255 (ANSI) or "#rrggbb"; "bg"/"fg" mean the reversed defaults. */
+  const castCss = (() => {
+    const base = ["#1d2326", "#e0565b", "#5fc27e", "#d9b25f", "#5b9be0", "#b57bdc", "#3fb8b8", "#c7d0d3", "#66737a", "#ff7a7e", "#8be3a3", "#f2d08a", "#8bbcf5", "#d4a5f0", "#7fe3dc", "#f4f8f9"];
+    const col = (c) => {
+      if (c === "fg") return "var(--t-fg)"; if (c === "bg") return "var(--t-bg)";
+      if (typeof c === "string") return c;
+      if (c < 16) return base[c];
+      if (c > 231) { const g = 8 + (c - 232) * 10; return `rgb(${g} ${g} ${g})`; }
+      const v = (n) => (n ? 55 + n * 40 : 0), k = c - 16;
+      return `rgb(${v((k / 36) | 0)} ${v(((k / 6) | 0) % 6)} ${v(k % 6)})`;
+    };
+    return ([f, b, at]) => (f != null ? `color:${col(f)};` : "") + (b != null ? `background:${col(b)};` : "") + (at & 1 ? "font-weight:700;" : "") + (at & 2 ? "opacity:.62;" : "")
+      + (at & 8 ? "font-style:italic;" : "") + (at & 48 ? `text-decoration:${at & 32 ? "line-through" : "underline"};` : "");
+  })();
+  const castFiles = {};
+  const loadCast = (m, base) => castFiles[m.cast] ||= fetch(`${base}assets/casts/${m.cast}.json?v=${m.v}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .catch((e) => { delete castFiles[m.cast]; throw e; });
+  // Glyphs the font lacks come from another font and may be wider or narrower: those get a cell of their own.
+  const glyphs = { font: "", ctx: null, w: {} };
+  const offGrid = (ch) => {
+    if (ch < "\u007f") return false;
+    if (!(ch in glyphs.w)) {
+      const one = glyphs.ctx.measureText("0").width;
+      glyphs.w[ch] = Math.abs(glyphs.ctx.measureText(ch).width - one) > 1.5;
+    }
+    return glyphs.w[ch];
+  };
+  const castPlayer = (host) => {
+    let timer = 0, rows = [], css = [];
+    const paint = (row, runs) => {
+      row.replaceChildren(...runs.map(([txt, k]) => {
+        const s = document.createElement("span"); if (css[k]) s.style.cssText = css[k];
+        const block = /^([▀▄█])\1*$/.exec(txt); // half blocks are pixels: paint them, font glyphs leave seams
+        if (block) {
+          const cs = s.style, f = cs.color || "var(--t-fg)", b = cs.backgroundColor || "transparent";
+          s.style.cssText = `background:${block[1] === "█" ? f : `linear-gradient(${block[1] === "▀" ? `${f} 50%, ${b} 50%` : `${b} 50%, ${f} 50%`})`};`;
+          s.textContent = " ".repeat(txt.length); return s;
+        }
+        let buf = "";
+        for (const ch of txt) {
+          if (!offGrid(ch)) { buf += ch; continue; }
+          if (buf) { s.append(buf); buf = ""; }
+          const g = document.createElement("i"); g.textContent = ch; if (/\p{Emoji_Presentation}/u.test(ch)) g.className = "w2"; s.append(g);
+        }
+        if (buf) s.append(buf);
+        return s;
+      }));
+    };
+    const apply = ([, ch, scroll]) => {
+      if (scroll) { const top = rows.shift(); top.replaceChildren(); host.append(top); rows.push(top); }
+      ch.forEach(([i, runs]) => paint(rows[i], runs));
+    };
+    return {
+      stop: () => clearTimeout(timer),
+      play(d, still) {
+        clearTimeout(timer);
+        if (!glyphs.font) {
+          glyphs.font = getComputedStyle(host).fontFamily;
+          glyphs.ctx = document.createElement("canvas").getContext("2d"); glyphs.ctx.font = `100px ${glyphs.font}`;
+          root.style.setProperty("--chr", (glyphs.ctx.measureText("0").width / 100).toFixed(4)); // cell width of the visitor's font
+        }
+        css = d.styles.map(castCss);
+        rows = Array.from({ length: d.h }, () => document.createElement("div")); host.replaceChildren(...rows);
+        let k = 0; const t0 = performance.now();
+        const tick = () => {
+          const t = still ? Infinity : performance.now() - t0;
+          while (k < d.frames.length && d.frames[k][0] <= t) apply(d.frames[k++]);
+          if (k < d.frames.length) timer = setTimeout(tick, Math.max(16, d.frames[k][0] - (performance.now() - t0)));
+        };
+        tick();
+      },
+    };
+  };
+
   /* ---------------- projects carousel ----------------
-     Every project opens the same way: its recording starts at once under a title card, after 3 s the card
-     fades out and the gallery fades in, 3 s per image, then a swipe to the next. With no images the
-     recording simply plays on. Recordings get a full, uncovered replay after the gallery. */
+     Every project opens the same way: its CLI recording starts at once under the big title, which begins to fade
+     after 1.75 s and is gone at 3.5 s. When the CLI demo ends the TUI demo plays in full, then the gallery: 3 s per
+     image, then a swipe to the next. */
   const car = $("[data-car]");
   if (car) {
     let P = [];
@@ -652,19 +728,27 @@
     const playBtn = $("[data-car-play]", car);
     const idxRows = $$("[data-pick]");
     const stars = {};
-    const TITLE_MS = 3000, IMG_MS = 3000;
-    let cur = -1, fi = 0, frames = [], timer = 0, playing = true, hold = false, typeTimer = 0, titleTimer = 0, outTimer = 0;
+    const TITLE_MS = 1750, IMG_MS = 3000;
+    const base = root.lang === "pl" ? "../" : "";
+    let cur = -1, fi = 0, frames = [], timer = 0, playing = true, hold = false, titleTimer = 0, outTimer = 0;
     const visible = () => idxRows.filter((b) => !b.closest("li").hidden).map((b) => Number(b.dataset.pick));
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
+    const iconEl = (p) => {
+      if (p.icon) { const im = el("img", "pi"); im.src = `${base}assets/icons/${p.icon}`; im.alt = ""; return im; }
+      const NS = "http://www.w3.org/2000/svg", v = document.createElementNS(NS, "svg"), u = document.createElementNS(NS, "use");
+      v.setAttribute("class", "pi"); v.setAttribute("aria-hidden", "true"); u.setAttribute("href", `#i-${p.slug}`); v.append(u); return v;
+    };
     const titleEl = (p) => {
-      const t = el("div", "car-title");
+      const t = el("div", "car-title"), plate = el("div", "ct-plate"), ico = el("div", "ct-ico");
       const owner = (p.gh.split("github.com/")[1] || "Szmelc-INC").split("/")[0];
-      t.append(el("span", "fr-k", owner + " /"), el("b", "fr-n", p.name), el("p", "fr-l", p.line), el("span", "fr-tri"));
+      plate.append(el("span", "fr-k", owner + " /"), el("b", "fr-n", p.name), el("p", "fr-l", p.line));
+      ico.append(iconEl(p)); t.append(plate, ico);
       return t;
     };
     const setTitle = (on) => {
       clearTimeout(titleTimer);
+      stage.classList.toggle("ttl-off", !on); // left early: do not linger over the next frame
       stage.classList.toggle("titled", on);
       if (on) titleTimer = setTimeout(() => stage.classList.remove("titled"), TITLE_MS);
     };
@@ -675,47 +759,14 @@
         f.append(im);
         return f;
       }
-      if (m.term) {
-        const f = el("pre", "fr fr-term");
-        f.dataset.cmd = m.term; f.dataset.out = m.out || "";
-        return f;
-      }
-      if (m.ascii) { const f = el("pre", "fr fr-ascii", m.ascii); return f; }
-      if (m.dvd) { const f = el("div", "fr fr-dvd"); const b = el("span", "dvd-box"); b.append(el("span", "dvd", "DVD")); f.append(b); return f; }
+      if (m.cast) { const f = el("div", "fr fr-cast"); f.append(el("div", "cast")); return f; }
       return el("div", "fr");
     };
-    const keyMs = (cmd) => Math.min(32, 900 / cmd.length);
-    const recMs = (m) => m.term ? 260 + m.term.length * (keyMs(m.term) + 4) + (m.out || "").split("\n").length * 110 + 2800 : m.dvd ? 6000 : 4500;
-    const durationOf = (f) => f.m.img ? f.roll || IMG_MS : f.intro && frames[1]?.m.img ? TITLE_MS : recMs(f.m) + (f.intro ? 1500 : 0);
-
-    const typeTerm = (f) => {
-      clearTimeout(typeTimer);
-      const cmd = f.dataset.cmd, out = f.dataset.out.split("\n");
-      f.replaceChildren();
-      const line = (txt, cls) => { const s = el("span", cls, txt); f.append(s, document.createTextNode("\n")); return s; };
-      if (!motionOn()) {
-        const first = el("span", "tl"); first.append(el("span", "p", "$ "), document.createTextNode(cmd)); f.append(first, document.createTextNode("\n"));
-        out.forEach((l) => l.startsWith("$ ") ? (() => { const s = el("span", "tl"); s.append(el("span", "p", "$ "), document.createTextNode(l.slice(2))); f.append(s, document.createTextNode("\n")); })() : line(l, l.startsWith("#") ? "c" : ""));
-        return;
-      }
-      const head = el("span", "tl"); head.append(el("span", "p", "$ "));
-      const typed = document.createTextNode(""); head.append(typed, el("span", "caret"));
-      f.append(head, document.createTextNode("\n"));
-      let k = 0, j = 0;
-      const typeCmd = () => {
-        if (k < cmd.length) { typed.data += cmd[k++]; typeTimer = setTimeout(typeCmd, keyMs(cmd) * (0.5 + Math.random())); return; }
-        $(".caret", head)?.remove();
-        typeTimer = setTimeout(outLine, 260);
-      };
-      const outLine = () => {
-        if (j >= out.length) return;
-        const l = out[j++];
-        if (l.startsWith("$ ")) { const s = el("span", "tl"); s.append(el("span", "p", "$ "), document.createTextNode(l.slice(2))); f.append(s, document.createTextNode("\n")); }
-        else line(l, l.startsWith("#") ? "c" : "");
-        f.scrollTop = f.scrollHeight;
-        typeTimer = setTimeout(outLine, 110);
-      };
-      typeCmd();
+    const durationOf = (f) => f.m.img ? f.roll || IMG_MS : Math.max(f.intro ? 4200 : 0, (f.m.end || 2000) + 1300);
+    const playCast = (f) => {
+      f.player ||= castPlayer(f.el.firstChild);
+      loadCast(f.m, base).then((d) => { if (frames[fi] === f) { f.player.play(d, !motionOn()); schedule(); } })
+        .catch(() => { if (frames[fi] === f && playing && motionOn()) timer = setTimeout(() => showFrame(fi + 1), 2500); });
     };
 
     // Images fill the width; a taller one pans from top to bottom while it is on.
@@ -736,13 +787,14 @@
     };
     // how: "swipe" (default), "fade" (title card gives way to the gallery) or "cut"
     const showFrame = (k, how = "swipe") => {
-      clearTimeout(timer); clearTimeout(typeTimer); clearTimeout(outTimer);
+      clearTimeout(timer); clearTimeout(outTimer);
+      frames.forEach((f) => f.player?.stop());
       if (!frames.length) return;
       const old = frames[fi];
       const back = k < fi;
       fi = (k + frames.length) % frames.length;
       const f = frames[fi];
-      if (old?.intro && f !== old && how === "swipe") how = "fade";
+      if (old?.m.cast && f !== old && how === "swipe") how = "fade";
       if (old === f || !motionOn()) how = "cut";
       frames.forEach((x) => { x.el.classList.remove("on", "out", "t-fade", "t-swipe"); x.el.setAttribute("aria-hidden", String(x !== f)); });
       stage.style.setProperty("--sw", back ? "-1" : "1");
@@ -759,11 +811,11 @@
         const prep = () => rollImage(f);
         if (im.complete && im.naturalWidth) prep(); else im.onload = prep;
       }
-      if (f.m.term) typeTerm(f.el);
+      $("[data-car-kind]", car).replaceChildren(...(f.m.cast ? [el("b", "", f.m.cast.slice(-3).toUpperCase()), ` $ ${f.m.title}`] : [el("b", "", "IMG"), ` ${f.m.alt || ""}`]));
       $$("button", dotsEl).forEach((d, n) => d.setAttribute("aria-current", String(n === fi)));
-      // preload the next image
-      const nx = frames[(fi + 1) % frames.length]; const nim = nx && $("img", nx.el); if (nim && !nim.src) nim.src = nim.dataset.src;
-      schedule();
+      // preload what comes next
+      const nx = frames[(fi + 1) % frames.length]; if (nx.m.cast) loadCast(nx.m, base).catch(() => {}); const nim = nx && $("img", nx.el); if (nim && !nim.src) nim.src = nim.dataset.src;
+      if (f.m.cast) playCast(f); else schedule();
     };
     const schedule = () => {
       clearTimeout(timer);
@@ -787,6 +839,7 @@
       if (follow) setPage(pageOf(i));
       const p = P[i];
       $("[data-car-name]", car).textContent = p.name;
+      $("[data-car-ico]", car).replaceChildren(iconEl(p));
       const desc = $("[data-car-desc]", car); desc.textContent = p.desc; desc.title = p.desc;
       $("[data-car-line]", car).textContent = p.line;
       const vis = visible(), pos = vis.indexOf(i);
@@ -797,8 +850,8 @@
       const repo = p.gh.split("/").pop(), st = $("[data-car-stars]", car);
       if (stars[repo] > 0) { st.textContent = `★ ${stars[repo]}`; st.hidden = false; } else st.hidden = true;
       idxRows.forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.pick) === i)));
-      const imgs = p.media.filter((m) => m.img), recs = p.media.filter((m) => !m.img);
-      const plan = [{ m: recs[0] || {}, intro: true }, ...imgs.map((m) => ({ m })), ...(imgs.length ? recs : recs.slice(1)).map((m) => ({ m }))];
+      const plan = [...p.media.filter((m) => m.cast), ...p.media.filter((m) => m.img)].map((m, n) => ({ m, intro: n === 0 }));
+      frames.forEach((f) => f.player?.stop());
       frames = plan.map((f) => ({ ...f, el: frameEl(p, f.m) }));
       stage.replaceChildren(...frames.map((f) => f.el), titleEl(p));
       fi = 0;
@@ -866,7 +919,7 @@
         if (stars[repo] > 0) { st.textContent = `★ ${stars[repo]}`; st.hidden = false; }
       }
     });
-    document.addEventListener("szmelc:tab", (e) => { if (e.detail === "projects") { fit(); showFrame(fi, "cut"); } else { clearTimeout(timer); clearTimeout(typeTimer); } });
+    document.addEventListener("szmelc:tab", (e) => { if (e.detail === "projects") { fit(); showFrame(fi, "cut"); } else { clearTimeout(timer); frames.forEach((f) => f.player?.stop()); } });
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else schedule(); });
 
     // Desktop: the stage is always 16:9, so its width follows from the height that is left in the panel.

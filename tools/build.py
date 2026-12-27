@@ -15,6 +15,8 @@ import json
 import re
 from pathlib import Path
 
+import icons
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 LOCALES = ROOT / "locales"
@@ -23,7 +25,7 @@ OUT = ROOT
 I18N_RE = re.compile(r"\{\{([a-zA-Z0-9_.-]+)\}\}")
 PAGE_SIZE = 24  # projects per index page, same as PAGE in app.js
 INLINE_LINKS = {"MUH": ("wiki.muh", "sernik.muh")}
-TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR", "DATA_SYMBOLS", "PROJECTS_INDEX", "DATA_PROJECTS", "DATA_GHSTATS", "DATA_DONATE"}
+TEMPLATE_VARS = {"LANG", "LOCALE", "ALT_HREF", "ALT_LANG", "OG_LOCALE", "OG_ALT_LOCALE", "CANONICAL", "LANG_DIR", "DISCORD_QR", "DATA_SYMBOLS", "PROJECTS_INDEX", "DATA_PROJECTS", "DATA_GHSTATS", "DATA_DONATE", "ICONS"}
 
 
 def load(locale: str) -> dict[str, str]:
@@ -71,16 +73,29 @@ def load_projects() -> list[dict]:
         for m in p["media"]:
             if "img" in m and not (ROOT / m["img"]).is_file():
                 raise FileNotFoundError(f"{p['slug']}: {m['img']}")
+            if "cast" in m:  # length and title come from the recording, so the page can time it before it loads
+                raw = (ROOT / "assets/casts" / f"{m['cast']}.json").read_bytes()
+                rec = json.loads(raw)
+                m.update(end=rec["end"], title=rec["title"], v=hashlib.sha256(raw).hexdigest()[:8])
+        p["icon"] = icons.IMAGES.get(p["slug"], "")
+        if not p["icon"] and p["slug"] not in icons.G:
+            raise KeyError(f"no icon for {p['slug']}: draw one in tools/icons.py")
     return projects
 
 
 def projects_json(locale: str) -> str:
-    keep = ("slug", "name", "line", "tags", "gh", "site", "f", "media")
+    keep = ("slug", "name", "line", "tags", "gh", "site", "f", "icon", "media")
     base = "" if locale == "en" else "../"  # same as {{LANG_DIR}}
     projects = load_projects()
     for m in (m for p in projects for m in p["media"] if "img" in m):
         m["img"] = base + m["img"]
     return safe_json([{**{k: p[k] for k in keep if k in p}, "desc": p[locale]} for p in projects])
+
+
+def icon_html(p: dict, base: str) -> str:
+    if p["icon"]:
+        return f'<img class="pi" src="{base}assets/icons/{p["icon"]}" width="128" height="128" alt="" loading="lazy" />'
+    return f'<svg class="pi" aria-hidden="true"><use href="#i-{p["slug"]}"/></svg>'
 
 
 def projects_index(locale: str) -> str:
@@ -89,8 +104,8 @@ def projects_index(locale: str) -> str:
         off = ' class="off"' if i >= PAGE_SIZE else ""
         rows.append(
             f'<li data-program="{html.escape(p["f"])}"{off}><button type="button" class="pj" data-pick="{i}" aria-controls="car">'
-            f'<span class="ix">{i + 1:02d}</span><span class="nm"><b>{html.escape(p["name"])}</b>'
-            f'<small>{html.escape(p["line"])}</small></span><span class="arr" aria-hidden="true">›</span></button></li>'
+            f'{icon_html(p, "" if locale == "en" else "../")}<span class="nm"><b>{html.escape(p["name"])}</b>'
+            f'<small>{html.escape(p["line"])}</small></span><span class="ix">{i + 1:02d}</span></button></li>'
         )
     return "\n          ".join(rows)
 
@@ -114,6 +129,7 @@ def build(locale: str, html_lang: str, out_path: Path, alternate: str) -> None:
     rendered = rendered.replace("{{PROJECTS_INDEX}}", projects_index(locale))
     rendered = rendered.replace("{{DATA_GHSTATS}}", safe_json(json.loads((SRC / "ghstats.json").read_text(encoding="utf-8"))))
     rendered = rendered.replace("{{DATA_DONATE}}", safe_json(json.loads((SRC / "donate.json").read_text(encoding="utf-8"))))
+    rendered = rendered.replace("{{ICONS}}", icons.sprite())
     rendered = rendered.replace("{{DATA_PROJECTS}}", projects_json(locale))
 
     # Locale-specific document attributes and hreflang.
